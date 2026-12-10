@@ -44,8 +44,6 @@ jobs:
 
       - name: Syntax check
         run: |
-          node --check main.js
-          node --check preload.js
           node --check renderer/js/app.js
           node --check renderer/js/typechart.js
           node --check tools/build-web.js

@@ -27,22 +27,6 @@
         <button class="ico android-only" id="btnOverlay" title="Bật / tắt overlay nổi" hidden>
           <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6 17h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M10 13.5V17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         </button>
-        <label class="opacity desktop-only" title="Độ mờ cửa sổ">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5A7.5 7.5 0 1 0 17.5 10 7.5 7.5 0 0 0 10 2.5Zm0 13.4V4.1a5.9 5.9 0 0 1 0 11.8Z" fill="currentColor"/></svg>
-          <input id="opacity" type="range" min="30" max="100" step="5" value="100" />
-        </label>
-        <button class="ico desktop-only" id="btnPin" title="Ghim trên cùng">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.6 2.2 8 6.8 4.4 7.6a1 1 0 0 0-.5 1.7l6.8 6.8a1 1 0 0 0 1.7-.5l.8-3.6 4.6-4.6-5.2-5.2Z" fill="currentColor"/><path d="M6.2 13.8 2.4 17.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </button>
-        <button class="ico desktop-only" id="btnThrough" title="Xuyên click — Ctrl+Shift+L">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="4.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m11.4 11.4 6 6M14.6 5.4l-3.2 3.2M5.4 14.6l3.2-3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        </button>
-        <button class="ico desktop-only" id="btnHide" title="Ẩn overlay — Ctrl+Shift+M">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-        <button class="ico danger desktop-only" id="btnQuit" title="Thoát app">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
       </div>
     </header>
 
@@ -54,7 +38,6 @@
         <button class="clear" id="btnClear" title="Xoá" hidden>
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
         </button>
-        <kbd class="slash">/</kbd>
       </div>
 
       <nav class="tabs" role="tablist">
@@ -85,10 +68,6 @@
             <div class="empty-ico">🔍</div>
             <p class="empty-title">Không tìm thấy move nào</p>
             <p class="empty-sub">Thử bỏ bộ lọc, hoặc nạp thêm dữ liệu.</p>
-            <div class="empty-actions">
-              <button class="btn" id="btnImport2">Nạp data JSON</button>
-              <button class="btn ghost" id="btnFolder2">Mở thư mục data</button>
-            </div>
           </div>
         </div>
 
@@ -103,10 +82,6 @@
             <div class="empty-ico">🧬</div>
             <p class="empty-title">Chưa có dữ liệu Pokémon</p>
             <p class="empty-sub">Nạp file pokemon.json để xem chỉ số và movepool.</p>
-            <div class="empty-actions">
-              <button class="btn" id="btnImport3">Nạp data JSON</button>
-              <button class="btn ghost" id="btnFolder3">Mở thư mục data</button>
-            </div>
           </div>
         </div>
         <div class="detail" id="dexDetail" hidden></div>
@@ -191,7 +166,6 @@
         <span class="dot" id="dataDot"></span>
         <span id="dataInfo">Đang tải dữ liệu…</span>
       </div>
-      <div class="hint"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>M</kbd> ẩn/hiện</div>
     </footer>
 
     <div class="toast" id="toast" hidden></div>
@@ -199,13 +173,15 @@
     <!-- ================= Picker (chọn Pokémon / move) ================= -->
     <div class="picker-overlay" id="pickerOverlay" hidden>
       <div class="picker-sheet" role="dialog" aria-modal="true">
-        <div class="picker-head">
-          <span class="picker-title" id="pickerTitle">Chọn</span>
-          <button type="button" class="picker-close" id="pickerClose" aria-label="Đóng">✕</button>
+        <div class="picker-main">
+          <div class="picker-head">
+            <span class="picker-title" id="pickerTitle">Chọn</span>
+            <button type="button" class="picker-close" id="pickerClose" aria-label="Đóng">✕</button>
+          </div>
+          <input type="search" class="picker-search" id="pickerSearch"
+            placeholder="Tìm theo tên…" autocomplete="off" spellcheck="false" />
+          <div class="picker-list" id="pickerList"></div>
         </div>
-        <input type="search" class="picker-search" id="pickerSearch"
-          placeholder="Tìm theo tên…" autocomplete="off" spellcheck="false" />
-        <div class="picker-list" id="pickerList"></div>
         <div class="vk" id="pickerKeyboard"></div>
       </div>
     </div>

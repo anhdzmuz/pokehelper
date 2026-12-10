@@ -4,18 +4,14 @@
   "version": "0.1.0",
   "description": "Overlay tra cứu move & Pokémon cho Pokémon Champions",
   "author": "Champions Dex",
-  "main": "main.js",
   "license": "MIT",
   "private": true,
   "scripts": {
-    "start": "electron .",
     "verify": "node tools/verify-data.js",
     "build:web": "node tools/build-web.js",
     "android:sync": "npm run build:web && cap sync android",
     "build:data": "node tools/build-data.js",
     "make:icon": "node tools/make-icon.js",
-    "dist": "electron-builder --win --publish never",
-    "dist:dir": "electron-builder --win --dir --publish never",
     "android:icons": "node tools/make-android-icons.js"
   },
   "devDependencies": {
@@ -23,8 +19,6 @@
     "@capacitor/cli": "^9.1.1",
     "@capacitor/core": "^9.1.1",
     "adm-zip": "^0.6.1",
-    "electron": "^45.7.0",
-    "electron-builder": "^26.18.0",
     "sharp": "^0.35.6",
     "xlsx": "^0.18.5"
   }

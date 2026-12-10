@@ -11,7 +11,6 @@
 
 (() => {
   const { TYPE_COLORS, TYPE_NAMES_VI, TYPES, effectiveness } = window.DexTypes;
-  const API = window.overlay || null;
   const ANDROID = window.Android || null;
   const androidBridge = () => window.Android || ANDROID;
   const IS_MOBILE = !!ANDROID || /Android/i.test(navigator.userAgent);
@@ -90,7 +89,6 @@
     history: [],
     meta: {},
     calc: { atkId: '', defId: '', moveId: '' },
-    ui: { opacity: 1, clickThrough: false, pinned: true },
     booted: false,
   };
 
@@ -1103,7 +1101,7 @@
       // Chặn bàn phím hệ thống: dùng bàn phím ảo bên dưới thay thế
       search.readOnly = true;
       search.setAttribute('inputmode', 'none');
-      search.placeholder = 'Gõ bằng bàn phím bên dưới…';
+      search.placeholder = 'Gõ bằng bàn phím ảo…';
       search.addEventListener('focus', () => search.blur());
     }
     buildVirtualKeyboard();
@@ -1449,30 +1447,6 @@
       if (e.target.closest('.back')) goBack();
     });
 
-    // Data buttons
-    for (const id of ['btnImport2', 'btnImport3']) {
-      $(id)?.addEventListener('click', importData);
-    }
-    for (const id of ['btnFolder2', 'btnFolder3']) {
-      $(id)?.addEventListener('click', () => API?.openDataFolder());
-    }
-
-    // Titlebar
-    $('btnPin').addEventListener('click', async () => {
-      const pinned = await API?.togglePin();
-      $('btnPin').classList.toggle('active', !!pinned);
-      toast(pinned ? 'Đã ghim trên cùng' : 'Đã bỏ ghim');
-    });
-
-    $('btnThrough').addEventListener('click', () => API?.toggleClickThrough());
-
-    $('btnHide').addEventListener('click', () => API?.hide());
-    $('btnQuit').addEventListener('click', () => API?.quit());
-
-    $('opacity').addEventListener('input', (e) => {
-      API?.setOpacity(Number(e.target.value) / 100);
-    });
-
     // Calc
     calcEls.atk.addEventListener('change', () => {
       fillMoveOptions(calcEls.move.value);
@@ -1508,11 +1482,6 @@
           focusSearch();
           return;
         }
-        if (e.key.toLowerCase() === 'o') {
-          e.preventDefault();
-          importData();
-          return;
-        }
         if (['1', '2', '3'].includes(e.key)) {
           e.preventDefault();
           showTab(['moves', 'dex', 'calc'][Number(e.key) - 1]);
@@ -1545,7 +1514,6 @@
           return;
         }
         if (inField) target.blur();
-        else API?.hide();
         return;
       }
 
@@ -1565,49 +1533,12 @@
       const t = e.target;
       if (t instanceof HTMLImageElement && t.classList.contains('mon-icon')) t.classList.add('is-hidden');
     }, true);
-
-    // Dữ liệu thay đổi từ main (watch file / import)
-    API?.onData((payload) => {
-      ingest(payload);
-      if (payload?.imported) {
-        toast(payload.imported.kind === 'moves' ? 'Đã cập nhật dữ liệu move' : 'Đã cập nhật dữ liệu Pokémon');
-      }
-    });
-
-    API?.onState((s) => {
-      const wasThrough = state.ui.clickThrough;
-      state.ui = { ...state.ui, ...s };
-      applyUiState();
-      if (s.clickThrough && !wasThrough) {
-        toast('Đang bật xuyên click — nhấn Ctrl+Shift+L để tắt', 'warn', 3200);
-      }
-    });
   }
 
   function focusSearch() {
     const s = $('search');
     s.focus();
     s.select();
-  }
-
-  function applyUiState() {
-    const app = $('app');
-    app.classList.toggle('through', !!state.ui.clickThrough);
-    $('btnThrough').classList.toggle('active', !!state.ui.clickThrough);
-    $('btnPin').classList.toggle('active', state.ui.pinned !== false);
-    if (Number.isFinite(state.ui.opacity)) {
-      $('opacity').value = String(Math.round(state.ui.opacity * 100));
-    }
-  }
-
-  async function importData() {
-    if (!API) return;
-    const res = await API.importData();
-    if (res?.ok) {
-      toast(`Đã nạp ${res.kind === 'moves' ? 'move' : 'Pokémon'} từ file`);
-    } else if (res?.error) {
-      toast(res.error, 'error', 5200);
-    }
   }
 
   /* ---------------------------------------------------------
@@ -1641,15 +1572,7 @@
     cacheCalcEls();
     wireEvents();
 
-    if (API) {
-      const [ui, data] = await Promise.all([API.getState(), API.getData()]);
-      if (ui) { state.ui = { ...state.ui, ...ui }; applyUiState(); }
-      ingest(data);
-    } else if (IS_MOBILE) {
-      await loadBundledData();
-    } else {
-      updateStatus();
-    }
+    await loadBundledData();
 
     state.booted = true;
     if (!IS_MOBILE) focusSearch();

@@ -7,6 +7,7 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.PixelFormat;
 import android.graphics.drawable.Icon;
@@ -145,11 +146,53 @@ public class OverlayService extends Service {
             PixelFormat.TRANSLUCENT
         );
         panelParams.gravity = Gravity.TOP | Gravity.START;
-        panelParams.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.94f);
-        panelParams.height = (int) (getResources().getDisplayMetrics().heightPixels * 0.64f);
-        panelParams.x = dp(8);
-        panelParams.y = (int) (getResources().getDisplayMetrics().heightPixels * 0.10f);
+        applyPanelMetrics();
         panelParams.softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE;
+    }
+
+    /** Kích thước bảng theo hướng màn hình: ngang dùng gần hết màn hình để đủ chỗ cho bàn phím ảo bên phải. */
+    private void applyPanelMetrics() {
+        if (panelParams == null) return;
+        int w = getResources().getDisplayMetrics().widthPixels;
+        int h = getResources().getDisplayMetrics().heightPixels;
+        boolean landscape = w > h;
+        if (landscape) {
+            panelParams.width = (int) (w * 0.88f);
+            panelParams.height = (int) (h * 0.92f);
+            panelParams.x = dp(8);
+            panelParams.y = (int) (h * 0.04f);
+        } else {
+            panelParams.width = (int) (w * 0.94f);
+            panelParams.height = (int) (h * 0.64f);
+            panelParams.x = dp(8);
+            panelParams.y = (int) (h * 0.10f);
+        }
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        applyPanelMetrics();
+        if (panelVisible && overlayView != null) {
+            try {
+                windowManager.updateViewLayout(overlayView, panelParams);
+            } catch (Exception ignored) {
+                // view đã bị gỡ
+            }
+        }
+        if (bubbleParams != null) {
+            int w = getResources().getDisplayMetrics().widthPixels;
+            int h = getResources().getDisplayMetrics().heightPixels;
+            bubbleParams.x = clamp(bubbleParams.x, 0, Math.max(0, w - bubbleSize));
+            bubbleParams.y = clamp(bubbleParams.y, 0, Math.max(0, h - bubbleSize));
+            if (bubbleVisible && bubbleView != null) {
+                try {
+                    windowManager.updateViewLayout(bubbleView, bubbleParams);
+                } catch (Exception ignored) {
+                    // view đã bị gỡ
+                }
+            }
+        }
     }
 
     private void showPanel() {
