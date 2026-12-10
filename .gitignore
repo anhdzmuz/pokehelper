@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build / package output
+dist/
+out/
+release/
+*.asar
+www/
+
+# Test artifacts
+shot-*.png
+*.log
+
+# Android / Gradle
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/.idea/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+*.keystore
+*.jks
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

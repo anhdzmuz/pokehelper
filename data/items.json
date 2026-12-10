@@ -1,0 +1,1610 @@
+{
+  "game": "Pokémon Champions",
+  "generatedAt": "2026-12-10T04:08:35.330Z",
+  "source": "pokemon_champions_database.xlsx",
+  "count": 178,
+  "items": [
+    {
+      "name": "Assault Vest",
+      "type": "",
+      "isNew": true,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.688,
+      "effect": "Boosts the holder's Sp. Def by 50%, but prevents it from using status moves."
+    },
+    {
+      "name": "Focus Sash",
+      "type": "",
+      "isNew": false,
+      "how": "Yours from the start",
+      "price": "Free",
+      "usage": 0.628,
+      "effect": "If the holder has full HP, it survives a hit that would knock it out with 1 HP. Consumed after use."
+    },
+    {
+      "name": "Life Orb",
+      "type": "",
+      "isNew": false,
+      "how": "1,000 VP in the shop",
+      "price": "1,000 VP",
+      "usage": 0.5870000000000001,
+      "effect": "Boosts the power of the holder's moves by 30%, but the holder loses 1/10 of its max HP after each move that deals damage."
+    },
+    {
+      "name": "Sitrus Berry",
+      "type": "",
+      "isNew": false,
+      "how": "Yours from the start",
+      "price": "Free",
+      "usage": 0.392,
+      "effect": "Restores 1/4 of the holder's max HP when its HP falls to 1/2 or less. Consumed after use."
+    },
+    {
+      "name": "Leftovers",
+      "type": "",
+      "isNew": false,
+      "how": "Yours from the start",
+      "price": "Free",
+      "usage": 0.342,
+      "effect": "Restores 1/16 of the holder's max HP at the end of every turn."
+    },
+    {
+      "name": "Choice Scarf",
+      "type": "",
+      "isNew": false,
+      "how": "Yours from the start",
+      "price": "Free",
+      "usage": 0.231,
+      "effect": "Boosts the holder's Speed by 50%, but locks it into the first move it uses until it switches out."
+    },
+    {
+      "name": "Froslassite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.205,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Raichunite Y",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.204,
+      "effect": "Yours from the start"
+    },
+    {
+      "name": "White Herb",
+      "type": "",
+      "isNew": false,
+      "how": "Yours from the start",
+      "price": "Free",
+      "usage": 0.204,
+      "effect": "Restores the holder's lowered stats to normal as soon as one drops. Consumed after use."
+    },
+    {
+      "name": "Shuca Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.176,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Choice Specs",
+      "type": "",
+      "isNew": true,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.165,
+      "effect": "Boosts the holder's Sp. Atk by 50%, but locks it into the first move it uses until it switches out."
+    },
+    {
+      "name": "Grassy Seed",
+      "type": "",
+      "isNew": false,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.148,
+      "effect": "Raises the holder's Defense by 1 stage on Grassy Terrain. Consumed after use."
+    },
+    {
+      "name": "Charizardite Y",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.146,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Floettite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.131,
+      "effect": "Deposited from Pokémon Legends: Z-A"
+    },
+    {
+      "name": "Heatranite",
+      "type": "",
+      "isNew": true,
+      "how": "",
+      "price": "",
+      "usage": 0.105,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Salamencite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.1,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Staraptite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.098,
+      "effect": "Deposited from Pokémon Legends: Z-A"
+    },
+    {
+      "name": "Choice Band",
+      "type": "",
+      "isNew": true,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.092,
+      "effect": "Boosts the holder's Attack by 50%, but locks it into the first move it uses until it switches out."
+    },
+    {
+      "name": "Dragon Fang",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.084,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Tatsugirinite",
+      "type": "",
+      "isNew": true,
+      "how": "",
+      "price": "",
+      "usage": 0.077,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Rocky Helmet",
+      "type": "",
+      "isNew": false,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.066,
+      "effect": "When a contact move hits the holder, the attacker loses 1/6 of its max HP."
+    },
+    {
+      "name": "Light Clay",
+      "type": "",
+      "isNew": false,
+      "how": "1,000 VP in the shop",
+      "price": "1,000 VP",
+      "usage": 0.059,
+      "effect": "Makes the holder's Reflect, Light Screen and Aurora Veil last 8 turns instead of 5."
+    },
+    {
+      "name": "Garchompite Z",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.05400000000000001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Miracle Seed",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.046,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Psychic Seed",
+      "type": "",
+      "isNew": false,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.046,
+      "effect": "Raises the holder's Sp. Def by 1 stage on Psychic Terrain. Consumed after use."
+    },
+    {
+      "name": "Chople Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.045,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Latiasite",
+      "type": "",
+      "isNew": true,
+      "how": "",
+      "price": "",
+      "usage": 0.04,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Mystic Water",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.04,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Fairy Feather",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.038,
+      "effect": "Boosts the power of the holder's"
+    },
+    {
+      "name": "Toxic Orb",
+      "type": "",
+      "isNew": true,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.038,
+      "effect": "Badly poisons the holder at the end of the turn."
+    },
+    {
+      "name": "Tyranitarite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.038,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Gengarite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.035,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Cameruptite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.034,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Magnet",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.031,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Occa Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.029,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Gardevoirite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.028,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Glimmoranite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.026,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Golisopite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.023,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Metagrossite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.021,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Mirror Herb",
+      "type": "",
+      "isNew": true,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.021,
+      "effect": "Copies an opponent's stat boosts once. Consumed after use."
+    },
+    {
+      "name": "Haban Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.018,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Raichunite X",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.018,
+      "effect": "Yours from the start"
+    },
+    {
+      "name": "Black Glasses",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.017,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Charcoal",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.017,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Colbur Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.017,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Swampertite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.017,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Weakness Policy",
+      "type": "",
+      "isNew": true,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.015,
+      "effect": "Raises the holder's Attack and Sp. Atk by 2 stages when it takes damage from a supereffective move. Consumed after use."
+    },
+    {
+      "name": "Latiosite",
+      "type": "",
+      "isNew": true,
+      "how": "",
+      "price": "",
+      "usage": 0.014,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Meganiumite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.013,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Metal Coat",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.013,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Damp Rock",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.011,
+      "effect": "Rain the holder starts, with a move or its Ability, lasts 3 extra turns (8 in all)."
+    },
+    {
+      "name": "Delphoxite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.011,
+      "effect": "Deposited from Pokémon Legends: Z-A"
+    },
+    {
+      "name": "Blazikenite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.009000000000000001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Sceptilite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.009000000000000001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Scovillainite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.009000000000000001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Sharp Beak",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.009000000000000001,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Wide Lens",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.009000000000000001,
+      "effect": "Boosts the accuracy of the holder’s moves by 10%."
+    },
+    {
+      "name": "Babiri Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.008,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Electric Seed",
+      "type": "",
+      "isNew": false,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.008,
+      "effect": "Raises the holder's Defense by 1 stage on Electric Terrain. Consumed after use."
+    },
+    {
+      "name": "Expert Belt",
+      "type": "",
+      "isNew": false,
+      "how": "1,000 VP in the shop",
+      "price": "1,000 VP",
+      "usage": 0.008,
+      "effect": "Boosts the power of the holder’s supereffective moves by 20%."
+    },
+    {
+      "name": "Kasib Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.008,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Venusaurite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.008,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Flame Orb",
+      "type": "",
+      "isNew": true,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.006999999999999999,
+      "effect": "Burns the holder at the end of the turn."
+    },
+    {
+      "name": "Dragoninite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.006,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Starminite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.006,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Adrenaline Orb",
+      "type": "",
+      "isNew": true,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.005,
+      "effect": "Raises the holder's Speed by 1 stage when hit by Intimidate. Consumed after use."
+    },
+    {
+      "name": "Aerodactylite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.005,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Air Balloon",
+      "type": "",
+      "isNew": false,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.005,
+      "effect": "moves, Spikes, Toxic Spikes and Sticky Web. Pops when a damaging move hits the holder. Consumed after use."
+    },
+    {
+      "name": "Blastoisinite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.005,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Eject Button",
+      "type": "",
+      "isNew": false,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.005,
+      "effect": "When a move damages the holder and it survives, the holder switches out to a Pokémon of its trainer's choice. Consumed after use."
+    },
+    {
+      "name": "Iron Ball",
+      "type": "",
+      "isNew": false,
+      "how": "1,000 VP in the shop",
+      "price": "1,000 VP",
+      "usage": 0.005,
+      "effect": "Halves the holder's Speed and grounds it, so Ground moves and entry hazards affect it."
+    },
+    {
+      "name": "Kangaskhanite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.005,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Mawilite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.005,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Mental Herb",
+      "type": "",
+      "isNew": false,
+      "how": "1,000 VP in the shop",
+      "price": "1,000 VP",
+      "usage": 0.005,
+      "effect": "Cures the holder of infatuation, Taunt, Torment, Encore, Disable or Psychic Noise's healing block as soon as one takes hold. Consumed after use."
+    },
+    {
+      "name": "Roseli Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.005,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Chandelurite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.004,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Charti Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.004,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Chesnaughtite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.004,
+      "effect": "Deposited from Pokémon Legends: Z-A"
+    },
+    {
+      "name": "Garchompite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.004,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Lucarionite Z",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.004,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Never-Melt Ice",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.004,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Passho Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.004,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Pyroarite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.004,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Rindo Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.004,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Absolite Z",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.003,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Aggronite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.003,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Baxcalibrite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.003,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Charizardite X",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.003,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Greninjite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.003,
+      "effect": "Deposited from Pokémon Legends: Z-A"
+    },
+    {
+      "name": "Altarianite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.002,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Audinite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.002,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Beedrillite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.002,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Clefablite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.002,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Excadrite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.002,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Feraligite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.002,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Glalitite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.002,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Gyaradosite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.002,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Hawluchanite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.002,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Kebia Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.002,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Lopunnite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.002,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Lucarionite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.002,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Malamarite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.002,
+      "effect": "Deposited from Pokémon Legends: Z-A"
+    },
+    {
+      "name": "Quick Claw",
+      "type": "",
+      "isNew": false,
+      "how": "Yours from the start",
+      "price": "Free",
+      "usage": 0.002,
+      "effect": "Gives the holder a 20% chance each turn to move first among moves of the same priority."
+    },
+    {
+      "name": "Scope Lens",
+      "type": "",
+      "isNew": false,
+      "how": "1,000 VP in the shop",
+      "price": "1,000 VP",
+      "usage": 0.002,
+      "effect": "Raises the holder’s critical-hit ratio by 1 stage."
+    },
+    {
+      "name": "Wise Glasses",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.002,
+      "effect": "Boosts the power of the holder’s special moves by 10%."
+    },
+    {
+      "name": "Abomasite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Ampharosite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Black Belt",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.001,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Bright Powder",
+      "type": "",
+      "isNew": false,
+      "how": "Yours from the start",
+      "price": "Free",
+      "usage": 0.001,
+      "effect": "Makes moves aimed at the holder 10% less accurate."
+    },
+    {
+      "name": "Chesto Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.001,
+      "effect": "Cures the holder of sleep. Consumed after use."
+    },
+    {
+      "name": "Chimechite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Coba Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.001,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Crabominite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Drampanite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Emboarite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Focus Band",
+      "type": "",
+      "isNew": false,
+      "how": "Yours from the start",
+      "price": "Free",
+      "usage": 0.001,
+      "effect": "Gives the holder a 10% chance to survive a hit that would knock it out with 1 HP."
+    },
+    {
+      "name": "Hard Stone",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.001,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Houndoominite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Leek",
+      "type": "",
+      "isNew": false,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.001,
+      "effect": "Raises the critical-hit ratio of Farfetch'd or Sirfetch'd by 2 stages, so they land critical hits 1 time in 2."
+    },
+    {
+      "name": "Light Ball",
+      "type": "",
+      "isNew": false,
+      "how": "1,000 VP in the shop",
+      "price": "1,000 VP",
+      "usage": 0.001,
+      "effect": "Doubles Pikachu's Attack and Sp. Atk while it holds the ball."
+    },
+    {
+      "name": "Lum Berry",
+      "type": "",
+      "isNew": false,
+      "how": "Yours from the start",
+      "price": "Free",
+      "usage": 0.001,
+      "effect": "Cures the holder of any status condition or confusion as soon as it's afflicted. Consumed after use."
+    },
+    {
+      "name": "Medichamite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Meowsticite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Muscle Band",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.001,
+      "effect": "Boosts the power of the holder’s physical moves by 10%."
+    },
+    {
+      "name": "Normal Gem",
+      "type": "",
+      "isNew": false,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": 0.001,
+      "effect": "moves by 30%, once: the first one it uses. Consumed after use."
+    },
+    {
+      "name": "Pidgeotite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Scolipite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.001,
+      "effect": "Deposited from Pokémon Legends: Z-A"
+    },
+    {
+      "name": "Scraftinite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.001,
+      "effect": "Deposited from Pokémon Legends: Z-A"
+    },
+    {
+      "name": "Shell Bell",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.001,
+      "effect": "Restores HP to the holder equal to 1/8 of the damage its moves deal."
+    },
+    {
+      "name": "Silk Scarf",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.001,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Silver Powder",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.001,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Soft Sand",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.001,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Spell Tag",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.001,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Steelixite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Victreebelite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": 0.001,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Wacan Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.001,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Yache Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": 0.001,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Zoom Lens",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": 0.001,
+      "effect": "Boosts the accuracy of the holder’s moves by 20% when it moves after the target."
+    },
+    {
+      "name": "Absolite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Alakazite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Aspear Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": null,
+      "effect": "Cures the holder of freeze. Consumed after use."
+    },
+    {
+      "name": "Banettite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Barbaracite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "Deposited from Pokémon Legends: Z-A"
+    },
+    {
+      "name": "Big Root",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": null,
+      "effect": "Increases the HP the holder recovers from draining moves, Leech Seed, Ingrain, Aqua Ring and Strength Sap by 30%."
+    },
+    {
+      "name": "Binding Band",
+      "type": "",
+      "isNew": false,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": null,
+      "effect": "Binding moves the holder uses, such as Bind or Fire Spin, deal 1/6 of the target's max HP each turn instead of 1/8."
+    },
+    {
+      "name": "Cheri Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": null,
+      "effect": "Cures the holder of paralysis. Consumed after use."
+    },
+    {
+      "name": "Chilan Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": null,
+      "effect": "attack, effective or not. Consumed after use."
+    },
+    {
+      "name": "Dragalgite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "Deposited from Pokémon Legends: Z-A"
+    },
+    {
+      "name": "Eelektrossite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Falinksite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "Deposited from Pokémon Legends: Z-A"
+    },
+    {
+      "name": "Galladite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Golurkite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Heat Rock",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": null,
+      "effect": "Harsh sunlight the holder starts, with a move or its Ability, lasts 3 extra turns (8 in all)."
+    },
+    {
+      "name": "Heracronite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Icy Rock",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": null,
+      "effect": "Snow the holder starts, with a move or its Ability, lasts 3 extra turns (8 in all)."
+    },
+    {
+      "name": "King’s Rock",
+      "type": "",
+      "isNew": false,
+      "how": "Yours from the start",
+      "price": "Free",
+      "usage": null,
+      "effect": "Gives the holder's damaging moves a 10% chance to make the target flinch."
+    },
+    {
+      "name": "Leppa Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": null,
+      "effect": "Restores 10 PP to the first of the holder's moves to run out of PP. Consumed after use."
+    },
+    {
+      "name": "Manectite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Metronome",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": null,
+      "effect": "Each use of the same move in a row gets 20% stronger, up to double power. Using a different move resets it."
+    },
+    {
+      "name": "Misty Seed",
+      "type": "",
+      "isNew": false,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": null,
+      "effect": "Raises the holder's Sp. Def by 1 stage on Misty Terrain. Consumed after use."
+    },
+    {
+      "name": "Oran Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": null,
+      "effect": "Restores 10 HP when the holder’s HP drops to 1/2 or less. Consumed after use."
+    },
+    {
+      "name": "Payapa Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": null,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Pecha Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": null,
+      "effect": "Cures the holder of poison. Consumed after use."
+    },
+    {
+      "name": "Persim Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": null,
+      "effect": "Cures the holder of confusion. Consumed after use."
+    },
+    {
+      "name": "Pinsirite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Poison Barb",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": null,
+      "effect": "Boosts the power of the holder’s"
+    },
+    {
+      "name": "Rawst Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": null,
+      "effect": "Cures the holder of burns. Consumed after use."
+    },
+    {
+      "name": "Red Card",
+      "type": "",
+      "isNew": false,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": null,
+      "effect": "When a move damages the holder and it survives, the attacker is forced out and replaced by a random Pokémon from its party. Consumed after use."
+    },
+    {
+      "name": "Sablenite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Scizorite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Sharpedonite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Shed Shell",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": null,
+      "effect": "Lets the holder switch out even when a move or Ability would trap it."
+    },
+    {
+      "name": "Skarmorite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Slowbronite",
+      "type": "",
+      "isNew": false,
+      "how": "",
+      "price": "",
+      "usage": null,
+      "effect": "2,000 VP in the shop"
+    },
+    {
+      "name": "Smooth Rock",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": null,
+      "effect": "A sandstorm the holder starts, with a move or its Ability, lasts 3 extra turns (8 in all)."
+    },
+    {
+      "name": "Tanga Berry",
+      "type": "",
+      "isNew": false,
+      "how": "400 VP in the shop",
+      "price": "400 VP",
+      "usage": null,
+      "effect": "Halves damage from the first supereffective"
+    },
+    {
+      "name": "Terrain Extender",
+      "type": "",
+      "isNew": false,
+      "how": "2,000 VP in the shop",
+      "price": "2,000 VP",
+      "usage": null,
+      "effect": "Terrain the holder starts, with a move or its Ability, lasts 8 turns instead of 5."
+    },
+    {
+      "name": "Twisted Spoon",
+      "type": "",
+      "isNew": false,
+      "how": "700 VP in the shop",
+      "price": "700 VP",
+      "usage": null,
+      "effect": "Boosts the power of the holder’s"
+    }
+  ]
+}

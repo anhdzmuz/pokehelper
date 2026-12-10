@@ -1,0 +1,35 @@
+{
+  "game": "Pokémon Champions",
+  "generatedAt": "2026-12-10T04:08:35.330Z",
+  "source": "pokemon_champions_database.xlsx",
+  "counts": {
+    "moves": 520,
+    "pokemon": 374,
+    "abilities": 228,
+    "items": 178
+  },
+  "dataQuality": {
+    "movesWithLearners": 520,
+    "movesAlwaysHit": 35,
+    "movesNoPower": 206,
+    "movesNegativePriority": 12,
+    "pokemonWithIcon": 374,
+    "unresolvedMoveNames": [],
+    "priorityInferred": [
+      "Grassy Glide +1",
+      "Trick Room -7",
+      "Avalanche -4",
+      "Beak Blast -3",
+      "Circle Throw -6",
+      "Comeuppance -5 (fallback)",
+      "Counter -5",
+      "Dragon Tail -6",
+      "Focus Punch -3",
+      "Metal Burst -5 (fallback)",
+      "Mirror Coat -5",
+      "Roar -6",
+      "Whirlwind -6"
+    ],
+    "unresolvedPokemonJson": []
+  }
+}

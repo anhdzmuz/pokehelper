@@ -1,0 +1,9 @@
+{
+  "appId": "com.championsdex.app",
+  "appName": "Champions Dex",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": true
+  }
+}

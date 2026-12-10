@@ -1,0 +1,2828 @@
+{
+  "game": "Pokémon Champions",
+  "generatedAt": "2026-12-10T04:08:35.330Z",
+  "source": "pokemon_champions_database.xlsx",
+  "count": 228,
+  "abilities": [
+    {
+      "name": "Adaptability",
+      "role": "Power",
+      "usage": 0.036,
+      "count": 7,
+      "owners": [
+        "Basculegion",
+        "Mega Glimmora",
+        "Basculegion (Female)",
+        "Porygon-Z",
+        "Mega Beedrill",
+        "Mega Lucario",
+        "Dragalge"
+      ],
+      "effect": "Increases the Same Type Attack Bonus from *1.5 to *2."
+    },
+    {
+      "name": "Aerilate",
+      "role": "Power",
+      "usage": 0.017,
+      "count": 2,
+      "owners": [
+        "Mega Salamence",
+        "Mega Pinsir"
+      ],
+      "effect": "Normal-type moves become Flying-type moves. The power of those moves is boosted a little."
+    },
+    {
+      "name": "Aftermath",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Garbodor"
+      ],
+      "effect": "Damages the attacker if it knocks out the Pokémon with a move that makes direct contact."
+    },
+    {
+      "name": "Analytic",
+      "role": "",
+      "usage": null,
+      "count": 3,
+      "owners": [
+        "Starmie",
+        "Porygon-Z",
+        "Watchog"
+      ],
+      "effect": "Boosts the power of the Pokémon's move if it is the last to act that turn."
+    },
+    {
+      "name": "Anger Point",
+      "role": "",
+      "usage": null,
+      "count": 7,
+      "owners": [
+        "Camerupt",
+        "Krookodile",
+        "Crabominable",
+        "Tauros - Paldea Aqua Breed",
+        "Paldean Tauros - Combat Breed",
+        "Tauros",
+        "Tauros - Paldea Blaze Breed"
+      ],
+      "effect": "The Pokémon is angered when it takes a critical hit, and that maxes its Attack stat."
+    },
+    {
+      "name": "Anticipation",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Hatterene",
+        "Toxicroak"
+      ],
+      "effect": "The Pokémon can sense an opposing Pokémon's dangerous moves."
+    },
+    {
+      "name": "Armor Tail",
+      "role": "Support",
+      "usage": 0.025,
+      "count": 1,
+      "owners": [
+        "Farigiraf"
+      ],
+      "effect": "The mysterious tail covering the Pokémon's head makes opponents unable to use priority moves against the Pokémon or its allies."
+    },
+    {
+      "name": "Aroma Veil",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Alcremie",
+        "Aromatisse"
+      ],
+      "effect": "Protects the Pokémon and its allies from effects that prevent the use of moves."
+    },
+    {
+      "name": "Aura Guard",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Mega Lucario Z"
+      ],
+      "effect": "Halves the damage the Pokémon takes from contact moves."
+    },
+    {
+      "name": "Battle Armor",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Perrserker",
+        "Falinks"
+      ],
+      "effect": "Hard armor protects the Pokémon from critical hits."
+    },
+    {
+      "name": "Battle Bond",
+      "role": "Stat changes",
+      "usage": 0.001,
+      "count": 1,
+      "owners": [
+        "Greninja (Battle Bond)"
+      ],
+      "effect": "When the Pokémon knocks out a target, its bond with its Trainer is strengthened, and its Attack, Sp. Atk, and Speed stats are boosted."
+    },
+    {
+      "name": "Berserk",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Drampa",
+        "Mega Drampa"
+      ],
+      "effect": "Boosts the Pokémon's Sp. Atk stat when it takes a hit that causes its HP to become half or less."
+    },
+    {
+      "name": "Big Pecks",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Pidgeot"
+      ],
+      "effect": "Prevents the Pokémon from having its Defense stat lowered."
+    },
+    {
+      "name": "Blaze",
+      "role": "Power",
+      "usage": 0.023,
+      "count": 11,
+      "owners": [
+        "Incineroar",
+        "Charizard",
+        "Blaziken",
+        "Hisuian Typhlosion",
+        "Delphox",
+        "Cinderace",
+        "Emboar",
+        "Infernape",
+        "Skeledirge",
+        "Simisear",
+        "Typhlosion"
+      ],
+      "effect": "Powers up Fire-type moves when the Pokémon's HP is low."
+    },
+    {
+      "name": "Bulletproof",
+      "role": "",
+      "usage": null,
+      "count": 3,
+      "owners": [
+        "Chesnaught",
+        "Mega Chesnaught",
+        "Kommo-o"
+      ],
+      "effect": "Protects the Pokémon from some ball and bomb moves."
+    },
+    {
+      "name": "Cheek Pouch",
+      "role": "",
+      "usage": null,
+      "count": 3,
+      "owners": [
+        "Maushold",
+        "Dedenne",
+        "Diggersby"
+      ],
+      "effect": "The Pokémon's HP is restored when it eats any Berry, in addition to the Berry's usual effect."
+    },
+    {
+      "name": "Chlorophyll",
+      "role": "Weather",
+      "usage": 0.005,
+      "count": 6,
+      "owners": [
+        "Whimsicott",
+        "Venusaur",
+        "Scovillain",
+        "Vileplume",
+        "Victreebel",
+        "Leafeon"
+      ],
+      "effect": "Boosts the Pokémon's Speed stat in harsh sunlight."
+    },
+    {
+      "name": "Clear Body",
+      "role": "Stat changes",
+      "usage": 0.011,
+      "count": 6,
+      "owners": [
+        "Metagross",
+        "Registeel",
+        "Dragapult",
+        "Regirock",
+        "Regice",
+        "Garganacl"
+      ],
+      "effect": "Prevents other Pokémon's moves or Abilities from lowering the Pokémon's stats."
+    },
+    {
+      "name": "Cloud Nine",
+      "role": "Weather",
+      "usage": 0.001,
+      "count": 2,
+      "owners": [
+        "Altaria",
+        "Drampa"
+      ],
+      "effect": "Eliminates the effects of weather."
+    },
+    {
+      "name": "Color Change",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Kecleon"
+      ],
+      "effect": "Changes type to match when hit by a damaging move."
+    },
+    {
+      "name": "Commander",
+      "role": "Support",
+      "usage": 0.01,
+      "count": 3,
+      "owners": [
+        "Tatsugiri (Curly)",
+        "Tatsugiri (Stretchy)",
+        "Tatsugiri (Droopy)"
+      ],
+      "effect": "When the Pokémon enters a battle, it goes inside the mouth of an ally Dondozo if one is on the field. The Pokémon then issues commands from there."
+    },
+    {
+      "name": "Competitive",
+      "role": "Stat changes",
+      "usage": 0.008,
+      "count": 4,
+      "owners": [
+        "Milotic",
+        "Empoleon",
+        "Meowstic (Female)",
+        "Wigglytuff"
+      ],
+      "effect": "Boosts the Pokémon's Sp. Atk stat sharply when its stats are lowered by an opposing Pokémon."
+    },
+    {
+      "name": "Compound Eyes",
+      "role": "Power",
+      "usage": 0.001,
+      "count": 1,
+      "owners": [
+        "Vivillon"
+      ],
+      "effect": "The Pokémon's compound eyes boost its accuracy."
+    },
+    {
+      "name": "Contrary",
+      "role": "Stat changes",
+      "usage": 0.017,
+      "count": 4,
+      "owners": [
+        "Mega Staraptor",
+        "Malamar",
+        "Mega Malamar",
+        "Serperior"
+      ],
+      "effect": "Reverses any stat changes affecting the Pokémon so that attempts to boost its stats instead lower them—and attempts to lower its stats will boost them."
+    },
+    {
+      "name": "Corrosion",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Glimmora",
+        "Salazzle"
+      ],
+      "effect": "The Pokémon can poison the target even if it's a Steel or Poison type."
+    },
+    {
+      "name": "Costar",
+      "role": "Support",
+      "usage": 0.001,
+      "count": 1,
+      "owners": [
+        "Flamigo"
+      ],
+      "effect": "When the Pokémon enters a battle, it copies an ally's stat changes."
+    },
+    {
+      "name": "Cud Chew",
+      "role": "",
+      "usage": null,
+      "count": 4,
+      "owners": [
+        "Farigiraf",
+        "Tauros - Paldea Aqua Breed",
+        "Paldean Tauros - Combat Breed",
+        "Tauros - Paldea Blaze Breed"
+      ],
+      "effect": "When the Pokémon eats a Berry, it will regurgitate that Berry at the end of the next turn and eat it one more time."
+    },
+    {
+      "name": "Curious Medicine",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Galarian Slowking"
+      ],
+      "effect": "When the Pokémon enters a battle, it scatters medicine from its shell, which removes all stat changes from allies."
+    },
+    {
+      "name": "Cursed Body",
+      "role": "Disruption",
+      "usage": 0.034,
+      "count": 5,
+      "owners": [
+        "Froslass",
+        "Gengar",
+        "Dragapult",
+        "Banette",
+        "Polteageist"
+      ],
+      "effect": "May disable a move that has dealt damage to the Pokémon."
+    },
+    {
+      "name": "Cute Charm",
+      "role": "",
+      "usage": null,
+      "count": 5,
+      "owners": [
+        "Milotic",
+        "Sylveon",
+        "Clefable",
+        "Lopunny",
+        "Wigglytuff"
+      ],
+      "effect": "The Pokémon may infatuate attackers that make direct contact with it."
+    },
+    {
+      "name": "Damp",
+      "role": "Immunity",
+      "usage": 0.001,
+      "count": 3,
+      "owners": [
+        "Swampert",
+        "Politoed",
+        "Bellibolt"
+      ],
+      "effect": "The Pokémon dampens its surroundings, preventing all Pokémon from using explosive moves such as Self-Destruct."
+    },
+    {
+      "name": "Defiant",
+      "role": "Stat changes",
+      "usage": 0.024,
+      "count": 6,
+      "owners": [
+        "Kingambit",
+        "Annihilape",
+        "Falinks",
+        "Farfetch’d",
+        "Mega Falinks",
+        "Passimian"
+      ],
+      "effect": "If the Pokémon has any stat lowered by an opposing Pokémon, its Attack stat will be boosted sharply."
+    },
+    {
+      "name": "Disguise",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Mimikyu"
+      ],
+      "effect": "Once per battle, the shroud that covers the Pokémon can protect it from an attack."
+    },
+    {
+      "name": "Download",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Porygon-Z"
+      ],
+      "effect": "Raises the attack stat corresponding to the opponents' weaker defense one stage upon entering battle."
+    },
+    {
+      "name": "Dragon’s Maw",
+      "role": "Power",
+      "usage": 0.044,
+      "count": 1,
+      "owners": [
+        "Regidrago"
+      ],
+      "effect": "Powers up Dragon-type moves."
+    },
+    {
+      "name": "Dragonize",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Mega Feraligatr"
+      ],
+      "effect": "The Pokémon's Normal-type moves become Dragon-type moves and their power is boosted by 20%."
+    },
+    {
+      "name": "Drizzle",
+      "role": "Weather",
+      "usage": 0.011,
+      "count": 2,
+      "owners": [
+        "Pelipper",
+        "Politoed"
+      ],
+      "effect": "The Pokémon makes it rain when it enters a battle."
+    },
+    {
+      "name": "Drought",
+      "role": "Weather",
+      "usage": 0.027,
+      "count": 3,
+      "owners": [
+        "Mega Charizard Y",
+        "Torkoal",
+        "Ninetales"
+      ],
+      "effect": "Turns the sunlight harsh when the Pokémon enters a battle."
+    },
+    {
+      "name": "Dry Skin",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Heliolisk",
+        "Toxicroak"
+      ],
+      "effect": "Restores the Pokémon's HP in rain or when it is hit by Water-type moves. Reduces HP in harsh sunlight, and increases the damage received from Fire-type moves."
+    },
+    {
+      "name": "Early Bird",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Kangaskhan",
+        "Houndoom"
+      ],
+      "effect": "The Pokémon awakens from sleep twice as fast as other Pokémon."
+    },
+    {
+      "name": "Earth Eater",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Orthworm"
+      ],
+      "effect": "If hit by a Ground-type move, the Pokémon has its HP restored instead of taking damage."
+    },
+    {
+      "name": "Eelevate",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Mega Eelektross"
+      ],
+      "effect": "The Pokémon floats off the ground, making it immune to Ground-type moves, as well as the Spikes, Toxic Spikes, and Sticky Web statuses. When the Pokémon knocks out a target with an attack, its highest stat is boosted by 1 stage."
+    },
+    {
+      "name": "Effect Spore",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Vileplume"
+      ],
+      "effect": "When the Pokémon is hit by a contact move, the attacker has a 30% chance of being poisoned, paralyzed, or put to sleep. Grass-type Pokémon are unaffected."
+    },
+    {
+      "name": "Electric Surge",
+      "role": "Terrain",
+      "usage": 0.003,
+      "count": 2,
+      "owners": [
+        "Mega Raichu X",
+        "Pincurchin"
+      ],
+      "effect": "Turns the ground into Electric Terrain when the Pokémon enters a battle."
+    },
+    {
+      "name": "Electromorphosis",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Bellibolt"
+      ],
+      "effect": "The Pokémon becomes charged when it takes damage, boosting the power of the next Electric-type move the Pokémon uses."
+    },
+    {
+      "name": "Emergency Exit",
+      "role": "Other",
+      "usage": 0.004,
+      "count": 1,
+      "owners": [
+        "Golisopod"
+      ],
+      "effect": "The Pokémon switches out of battle when its HP drops to 1/2 or less of its max."
+    },
+    {
+      "name": "Fairy Aura",
+      "role": "Power",
+      "usage": 0.022,
+      "count": 1,
+      "owners": [
+        "Mega Floette"
+      ],
+      "effect": "Powers up every Pokémon in play's Fairy-type moves by 33%"
+    },
+    {
+      "name": "Filter",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Mega Aggron",
+        "Mr. Mime"
+      ],
+      "effect": "Reduces the power of supereffective attacks that hit the Pokémon."
+    },
+    {
+      "name": "Fire Mane",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Mega Pyroar"
+      ],
+      "effect": "Boosts the power of the Pokémon's Fire-type moves by 50%."
+    },
+    {
+      "name": "Flame Body",
+      "role": "Status",
+      "usage": 0.003,
+      "count": 4,
+      "owners": [
+        "Heatran",
+        "Talonflame",
+        "Volcarona",
+        "Chandelure"
+      ],
+      "effect": "Contact with the Pokémon may burn the attacker."
+    },
+    {
+      "name": "Flash Fire",
+      "role": "Immunity",
+      "usage": 0.076,
+      "count": 10,
+      "owners": [
+        "Heatran",
+        "Armarouge",
+        "Hisuian Arcanine",
+        "Chandelure",
+        "Arcanine",
+        "Ceruledge",
+        "Ninetales",
+        "Houndoom",
+        "Flareon",
+        "Typhlosion"
+      ],
+      "effect": "Fire-type moves do not work on the Pokémon. Instead, they give the Pokémon the Fire Boost status, which stays through Mega Evolution."
+    },
+    {
+      "name": "Flower Veil",
+      "role": "Support",
+      "usage": 0.021,
+      "count": 2,
+      "owners": [
+        "Floette (Eternal)",
+        "Florges"
+      ],
+      "effect": "Ally Grass-type Pokémon are protected from status conditions and the lowering of their stats."
+    },
+    {
+      "name": "Fluffy",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Houndstone"
+      ],
+      "effect": "Halves the damage taken from moves that make direct contact, but doubles that of Fire-type moves."
+    },
+    {
+      "name": "Forecast",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Castform"
+      ],
+      "effect": "The Pokémon transforms with the weather to change its type to Water, Fire, or Ice."
+    },
+    {
+      "name": "Forewarn",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Musharna"
+      ],
+      "effect": "When it enters a battle, the Pokémon can tell one of the moves an opposing Pokémon has."
+    },
+    {
+      "name": "Friend Guard",
+      "role": "Support",
+      "usage": 0.001,
+      "count": 2,
+      "owners": [
+        "Maushold",
+        "Vivillon"
+      ],
+      "effect": "Reduces damage dealt to allies."
+    },
+    {
+      "name": "Frisk",
+      "role": "",
+      "usage": null,
+      "count": 12,
+      "owners": [
+        "Grimmsnarl",
+        "Hisuian Typhlosion",
+        "Espathra",
+        "Gourgeist (Small)",
+        "Noivern",
+        "Banette",
+        "Gourgeist",
+        "Gourgeist (Large)",
+        "Gourgeist (Super)",
+        "Trevenant",
+        "Wigglytuff",
+        "Wyrdeer"
+      ],
+      "effect": "When it enters a battle, the Pokémon can check an opposing Pokémon's held item."
+    },
+    {
+      "name": "Fur Coat",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Alolan Persian",
+        "Furfrou"
+      ],
+      "effect": "Halves the damage from physical moves."
+    },
+    {
+      "name": "Gale Wings",
+      "role": "Speed",
+      "usage": 0.003,
+      "count": 1,
+      "owners": [
+        "Talonflame"
+      ],
+      "effect": "Gives priority to the Pokémon's Flying-type moves while its HP is full."
+    },
+    {
+      "name": "Gluttony",
+      "role": "",
+      "usage": null,
+      "count": 9,
+      "owners": [
+        "Snorlax",
+        "Victreebel",
+        "Appletun",
+        "Flapple",
+        "Grumpig",
+        "Simipour",
+        "Simisage",
+        "Simisear",
+        "Swalot"
+      ],
+      "effect": "If the Pokémon is holding a Berry to be eaten when its HP is low, it will instead eat the Berry when its HP drops to half or less."
+    },
+    {
+      "name": "Good as Gold",
+      "role": "Immunity",
+      "usage": 0.025,
+      "count": 1,
+      "owners": [
+        "Gholdengo"
+      ],
+      "effect": "A body of pure, solid gold gives the Pokémon full immunity to other Pokémon's status moves."
+    },
+    {
+      "name": "Gooey",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Goodra",
+        "Hisuian Goodra"
+      ],
+      "effect": "Contact with the Pokémon lowers the attacker's Speed stat."
+    },
+    {
+      "name": "Grass Pelt",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Gogoat"
+      ],
+      "effect": "Boosts the Pokémon's Defense stat by 50% on Grassy Terrain."
+    },
+    {
+      "name": "Grassy Surge",
+      "role": "Terrain",
+      "usage": 0.11,
+      "count": 1,
+      "owners": [
+        "Rillaboom"
+      ],
+      "effect": "Turns the entire field into Grassy Terrain for 5 turns when the Pokémon enters a battle."
+    },
+    {
+      "name": "Guard Dog",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Mabosstiff"
+      ],
+      "effect": "Intimidate does not work on the Pokémon. Instead, it boosts the Pokémon's Attack stat by 1 stage. The Pokémon is also unaffected by the moves and held items of other Pokémon that would force it to switch out of battle."
+    },
+    {
+      "name": "Guts",
+      "role": "Power",
+      "usage": 0.001,
+      "count": 6,
+      "owners": [
+        "Conkeldurr",
+        "Machamp",
+        "Squawkabilly",
+        "Flareon",
+        "Heracross",
+        "Luxray"
+      ],
+      "effect": "It's so gutsy that having a status condition boosts the Pokémon's Attack stat."
+    },
+    {
+      "name": "Harvest",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Arboliva",
+        "Trevenant"
+      ],
+      "effect": "May create another Berry after one is used."
+    },
+    {
+      "name": "Healer",
+      "role": "",
+      "usage": null,
+      "count": 4,
+      "owners": [
+        "Hatterene",
+        "Audino",
+        "Mega Audino",
+        "Aromatisse"
+      ],
+      "effect": "Sometimes cures the status conditions of the Pokémon's allies."
+    },
+    {
+      "name": "Heatproof",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Sinistcha"
+      ],
+      "effect": "The Pokémon's heatproof body halves the damage taken from Fire-type moves."
+    },
+    {
+      "name": "Heavy Metal",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Aggron"
+      ],
+      "effect": "Doubles the Pokémon's weight."
+    },
+    {
+      "name": "Hospitality",
+      "role": "Support",
+      "usage": 0.006999999999999999,
+      "count": 1,
+      "owners": [
+        "Sinistcha"
+      ],
+      "effect": "When the Pokémon enters a battle, it showers its ally with hospitality, restoring a small amount of the ally's HP"
+    },
+    {
+      "name": "Huge Power",
+      "role": "Power",
+      "usage": 0.002,
+      "count": 4,
+      "owners": [
+        "Mega Starmie",
+        "Mega Mawile",
+        "Azumarill",
+        "Diggersby"
+      ],
+      "effect": "The Pokémon's Attack stat is doubled while it has this ability."
+    },
+    {
+      "name": "Hunger Switch",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Morpeko"
+      ],
+      "effect": "The Pokémon changes its form, alternating between its Full Belly Mode and Hangry Mode after the end of every turn."
+    },
+    {
+      "name": "Hustle",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Squawkabilly",
+        "Flapple"
+      ],
+      "effect": "Boosts the Pokémon's Attack stat but lowers its accuracy."
+    },
+    {
+      "name": "Hydration",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Goodra",
+        "Vaporeon"
+      ],
+      "effect": "Cures the Pokémon's status conditions in rain."
+    },
+    {
+      "name": "Hyper Cutter",
+      "role": "Stat changes",
+      "usage": 0.001,
+      "count": 4,
+      "owners": [
+        "Gliscor",
+        "Mawile",
+        "Crabominable",
+        "Pinsir"
+      ],
+      "effect": "The Pokémon's prized, mighty pincers prevent other Pokémon from lowering its Attack stat."
+    },
+    {
+      "name": "Ice Body",
+      "role": "Weather",
+      "usage": 0.001,
+      "count": 8,
+      "owners": [
+        "Regice",
+        "Baxcalibur",
+        "Glaceon",
+        "Glalie",
+        "Avalugg",
+        "Hisuian Avalugg",
+        "Mr. Rime",
+        "Vanilluxe"
+      ],
+      "effect": "The Pokémon gradually regains HP in snow."
+    },
+    {
+      "name": "Illuminate",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Starmie",
+        "Watchog"
+      ],
+      "effect": "By illuminating its surroundings, the Pokémon prevents its accuracy from being lowered."
+    },
+    {
+      "name": "Illusion",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Hisuian Zoroark",
+        "Zoroark"
+      ],
+      "effect": "The Pokémon fools opponents by entering battle disguised as the last Pokémon in its Trainer's party."
+    },
+    {
+      "name": "Immunity",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Zangoose",
+        "Snorlax"
+      ],
+      "effect": "The Pokémon's immune system prevents it from being poisoned."
+    },
+    {
+      "name": "Imposter",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Ditto"
+      ],
+      "effect": "The Pokémon transforms itself into the Pokémon it's facing."
+    },
+    {
+      "name": "Infiltrator",
+      "role": "Power",
+      "usage": 0.001,
+      "count": 10,
+      "owners": [
+        "Whimsicott",
+        "Dragapult",
+        "Chandelure",
+        "Mega Chandelure",
+        "Malamar",
+        "Meowstic",
+        "Meowstic (Female)",
+        "Noivern",
+        "Seviper",
+        "Spiritomb"
+      ],
+      "effect": "The protections and stat boosts caused by the moves Substitute, Reflect, Light Screen and Safeguard by the opponent are ignored."
+    },
+    {
+      "name": "Innards Out",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Mega Victreebel"
+      ],
+      "effect": "Damages the attacker landing the finishing hit by the amount equal to its last HP."
+    },
+    {
+      "name": "Inner Focus",
+      "role": "Stat changes",
+      "usage": 0.005,
+      "count": 12,
+      "owners": [
+        "Dragonite",
+        "Annihilape",
+        "Indeedee",
+        "Kangaskhan",
+        "Lucario",
+        "Alakazam",
+        "Mudsdale",
+        "Umbreon",
+        "Glalie",
+        "Farfetch’d",
+        "Mega Gallade",
+        "Oranguru"
+      ],
+      "effect": "The Pokémon's intense focus prevents it from flinching or being affected by Intimidate."
+    },
+    {
+      "name": "Insomnia",
+      "role": "",
+      "usage": null,
+      "count": 7,
+      "owners": [
+        "Scovillain",
+        "Gourgeist (Small)",
+        "Ariados",
+        "Banette",
+        "Gourgeist",
+        "Gourgeist (Large)",
+        "Gourgeist (Super)"
+      ],
+      "effect": "The Pokémon's insomnia prevents it from falling asleep."
+    },
+    {
+      "name": "Intimidate",
+      "role": "Stat changes",
+      "usage": 0.064,
+      "count": 22,
+      "owners": [
+        "Incineroar",
+        "Salamence",
+        "Staraptor",
+        "Hisuian Arcanine",
+        "Mawile",
+        "Gyarados",
+        "Overqwil",
+        "Scrafty",
+        "Arcanine",
+        "Krookodile",
+        "Mega Scrafty",
+        "Squawkabilly",
+        "Tauros - Paldea Aqua Breed",
+        "Arbok",
+        "Luxray",
+        "Mabosstiff",
+        "Mega Manectric",
+        "Paldean Tauros - Combat Breed",
+        "Qwilfish",
+        "Tauros",
+        "Tauros - Paldea Blaze Breed",
+        "Wyrdeer"
+      ],
+      "effect": "When the Pokémon enters a battle, it intimidates opposing Pokémon and makes them cower, lowering their Attack stats."
+    },
+    {
+      "name": "Iron Fist",
+      "role": "Power",
+      "usage": 0.002,
+      "count": 7,
+      "owners": [
+        "Pawmot",
+        "Conkeldurr",
+        "Golurk",
+        "Crabominable",
+        "Infernape",
+        "Mega Crabominable",
+        "Pangoro"
+      ],
+      "effect": "The power of punching moves is increased by 20%. This stacks with"
+    },
+    {
+      "name": "Justified",
+      "role": "Stat changes",
+      "usage": 0.01,
+      "count": 7,
+      "owners": [
+        "Terrakion",
+        "Cobalion",
+        "Lucario",
+        "Virizion",
+        "Gallade",
+        "Absol",
+        "Arcanine"
+      ],
+      "effect": "When the Pokémon is hit by a Dark-type attack, its Attack stat is boosted by its sense of justice."
+    },
+    {
+      "name": "Keen Eye",
+      "role": "",
+      "usage": null,
+      "count": 11,
+      "owners": [
+        "Pelipper",
+        "Sableye",
+        "Meowstic",
+        "Meowstic (Female)",
+        "Pidgeot",
+        "Toucannon",
+        "Farfetch’d",
+        "Lycanroc",
+        "Lycanroc (Midnight)",
+        "Skarmory",
+        "Watchog"
+      ],
+      "effect": "The Pokémon's keen eyes prevent its accuracy from being lowered."
+    },
+    {
+      "name": "Klutz",
+      "role": "",
+      "usage": null,
+      "count": 3,
+      "owners": [
+        "Audino",
+        "Golurk",
+        "Lopunny"
+      ],
+      "effect": "The Pokémon can't use any held items."
+    },
+    {
+      "name": "Leaf Guard",
+      "role": "Weather",
+      "usage": 0.001,
+      "count": 3,
+      "owners": [
+        "Meganium",
+        "Tsareena",
+        "Leafeon"
+      ],
+      "effect": "Prevents status conditions in harsh sunlight."
+    },
+    {
+      "name": "Levitate",
+      "role": "Immunity",
+      "usage": 0.032,
+      "count": 18,
+      "owners": [
+        "Latias",
+        "Mega Garchomp Z",
+        "Latios",
+        "Mega Latias",
+        "Mega Latios",
+        "Mega Delphox",
+        "Hydreigon",
+        "Flygon",
+        "Heat Rotom",
+        "Chimecho",
+        "Cryogonal",
+        "Frost Rotom",
+        "Mega Chimecho",
+        "Wash Rotom",
+        "Eelektross",
+        "Fan Rotom",
+        "Mow Rotom",
+        "Rotom"
+      ],
+      "effect": "Damage dealing Ground-type moves have no effect on this Pokémon. Cannot be trapped by Arena Trap ability. Takes no damage from Spikes."
+    },
+    {
+      "name": "Libero",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Cinderace"
+      ],
+      "effect": "Changes the Pokémon's type to the type of the move it's about to use. This works only once per time the Pokémon enters battle."
+    },
+    {
+      "name": "Light Metal",
+      "role": "",
+      "usage": null,
+      "count": 3,
+      "owners": [
+        "Metagross",
+        "Registeel",
+        "Scizor"
+      ],
+      "effect": "Halves the Pokémon's weight."
+    },
+    {
+      "name": "Lightning Rod",
+      "role": "Support",
+      "usage": 0.038,
+      "count": 6,
+      "owners": [
+        "Raichu",
+        "Mega Sceptile",
+        "Rhyperior",
+        "Manectric",
+        "Pincurchin",
+        "Pikachu"
+      ],
+      "effect": "The Pokémon draws in all Electric-type moves. Instead of taking damage from them, its Sp. Atk stat is boosted."
+    },
+    {
+      "name": "Limber",
+      "role": "",
+      "usage": null,
+      "count": 8,
+      "owners": [
+        "Toxapex",
+        "Grapploct",
+        "Hawlucha",
+        "Liepard",
+        "Lopunny",
+        "Ditto",
+        "Persian",
+        "Stunfisk"
+      ],
+      "effect": "The Pokémon's limber body prevents it from being paralyzed."
+    },
+    {
+      "name": "Liquid Ooze",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Swalot"
+      ],
+      "effect": "When the Pokémon is hit by an HP-absorbing move, the attacker does not restore HP but instead takes damage equal to the amount of HP it would have restored."
+    },
+    {
+      "name": "Liquid Voice",
+      "role": "Power",
+      "usage": 0.038,
+      "count": 1,
+      "owners": [
+        "Primarina"
+      ],
+      "effect": "Sound-based moves become Water-type moves."
+    },
+    {
+      "name": "Long Reach",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Decidueye"
+      ],
+      "effect": "The Pokémon uses its moves without making contact with the target."
+    },
+    {
+      "name": "Magic Bounce",
+      "role": "Immunity",
+      "usage": 0.001,
+      "count": 5,
+      "owners": [
+        "Hatterene",
+        "Mega Clefable",
+        "Espeon",
+        "Mega Absol",
+        "Mega Sableye"
+      ],
+      "effect": "Reflects non-attacking moves used on the Pokémon back to the attacking Pokémon"
+    },
+    {
+      "name": "Magic Guard",
+      "role": "",
+      "usage": null,
+      "count": 3,
+      "owners": [
+        "Clefable",
+        "Alakazam",
+        "Reuniclus"
+      ],
+      "effect": "The Pokémon only takes damage from attacks."
+    },
+    {
+      "name": "Magician",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Delphox",
+        "Klefki"
+      ],
+      "effect": "The Pokémon steals the held item from any target it hits with a move."
+    },
+    {
+      "name": "Magma Armor",
+      "role": "Status",
+      "usage": 0.001,
+      "count": 1,
+      "owners": [
+        "Camerupt"
+      ],
+      "effect": "The Pokémon’s hot magma coating prevents it from being frozen."
+    },
+    {
+      "name": "Marvel Scale",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Milotic"
+      ],
+      "effect": "The Pokémon's marvelous scales boost its Defense stat if it has a status condition."
+    },
+    {
+      "name": "Mega Launcher",
+      "role": "Power",
+      "usage": 0.001,
+      "count": 2,
+      "owners": [
+        "Mega Blastoise",
+        "Clawitzer"
+      ],
+      "effect": "Powers up pulse moves."
+    },
+    {
+      "name": "Mega Sol",
+      "role": "Weather",
+      "usage": 0.002,
+      "count": 1,
+      "owners": [
+        "Mega Meganium"
+      ],
+      "effect": "Even when the sunlight has not turned harsh, the Pokémon can use its moves as if the weather were harsh sunlight."
+    },
+    {
+      "name": "Merciless",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Toxapex"
+      ],
+      "effect": "The Pokémon's attacks become critical hits if the target is poisoned."
+    },
+    {
+      "name": "Mimicry",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Galarian Stunfisk"
+      ],
+      "effect": "Changes the Pokémon’s type depending on the terrain."
+    },
+    {
+      "name": "Minus",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Manectric",
+        "Toxtricity (Low Key)"
+      ],
+      "effect": "Boosts the Sp. Atk stat of the Pokémon if an ally with the Plus or Minus Ability is also in battle."
+    },
+    {
+      "name": "Mirror Armor",
+      "role": "Stat changes",
+      "usage": 0.001,
+      "count": 1,
+      "owners": [
+        "Corviknight"
+      ],
+      "effect": "Bounces back only the stat-lowering effects that the Pokémon receives."
+    },
+    {
+      "name": "Mold Breaker",
+      "role": "Power",
+      "usage": 0.001,
+      "count": 11,
+      "owners": [
+        "Basculegion",
+        "Excadrill",
+        "Basculegion (Female)",
+        "Tinkaton",
+        "Hawlucha",
+        "Mega Gyarados",
+        "Mega Ampharos",
+        "Mega Emboar",
+        "Rampardos",
+        "Pangoro",
+        "Pinsir"
+      ],
+      "effect": "The Pokémon's moves are not affected by foe’s abilities during battle"
+    },
+    {
+      "name": "Moody",
+      "role": "Stat changes",
+      "usage": 0.001,
+      "count": 2,
+      "owners": [
+        "Scovillain",
+        "Glalie"
+      ],
+      "effect": "Every turn, one of the Pokémon's stats will be boosted sharply but another stat will be lowered."
+    },
+    {
+      "name": "Motor Drive",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Emolga"
+      ],
+      "effect": "The Pokémon takes no damage when hit by Electric-type moves. Instead, its Speed stat is boosted."
+    },
+    {
+      "name": "Moxie",
+      "role": "",
+      "usage": null,
+      "count": 8,
+      "owners": [
+        "Salamence",
+        "Pyroar",
+        "Gyarados",
+        "Scrafty",
+        "Krookodile",
+        "Heracross",
+        "Pinsir",
+        "Quaquaval"
+      ],
+      "effect": "When the Pokémon knocks out a target, it shows moxie, which boosts its Attack stat."
+    },
+    {
+      "name": "Multiscale",
+      "role": "Bulk",
+      "usage": 0.001,
+      "count": 2,
+      "owners": [
+        "Dragonite",
+        "Mega Dragonite"
+      ],
+      "effect": "Reduces damage afflicted to the Pokémon by 50% if at maximum HP"
+    },
+    {
+      "name": "Mummy",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Cofagrigus"
+      ],
+      "effect": "Contact with the Pokémon changes the attacker’s Ability to Mummy."
+    },
+    {
+      "name": "Natural Cure",
+      "role": "Status",
+      "usage": 0.001,
+      "count": 5,
+      "owners": [
+        "Pawmot",
+        "Starmie",
+        "Altaria",
+        "Roserade",
+        "Trevenant"
+      ],
+      "effect": "The Pokémon's status conditions are cured when it switches out."
+    },
+    {
+      "name": "No Guard",
+      "role": "Power",
+      "usage": 0.035,
+      "count": 6,
+      "owners": [
+        "Mega Raichu Y",
+        "Golurk",
+        "Mega Hawlucha",
+        "Machamp",
+        "Mega Pidgeot",
+        "Lycanroc (Midnight)"
+      ],
+      "effect": "The accuracy of all moves known by this Pokémon and all Pokémon targeting this Pokémon raises to 100%"
+    },
+    {
+      "name": "Oblivious",
+      "role": "Status",
+      "usage": 0.003,
+      "count": 5,
+      "owners": [
+        "Dondozo",
+        "Mamoswine",
+        "Salazzle",
+        "Slowbro",
+        "Slowking"
+      ],
+      "effect": "The Pokémon is oblivious, keeping it from being infatuated, falling for taunts, or being affected by Intimidate."
+    },
+    {
+      "name": "Opportunist",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Espathra"
+      ],
+      "effect": "If an opponent's stat is boosted, the Pokémon seizes the opportunity to boost the same stat for itself."
+    },
+    {
+      "name": "Overcoat",
+      "role": "",
+      "usage": null,
+      "count": 3,
+      "owners": [
+        "Kommo-o",
+        "Reuniclus",
+        "Forretress"
+      ],
+      "effect": "The Pokémon takes no damage from sandstorms. It is also protected from the effects of powders and spores."
+    },
+    {
+      "name": "Overgrow",
+      "role": "Power",
+      "usage": 0.004,
+      "count": 11,
+      "owners": [
+        "Rillaboom",
+        "Venusaur",
+        "Meganium",
+        "Sceptile",
+        "Meowscarada",
+        "Chesnaught",
+        "Torterra",
+        "Hisuian Decidueye",
+        "Serperior",
+        "Decidueye",
+        "Simisage"
+      ],
+      "effect": "Powers up Grass-type moves when the Pokémon's HP is low."
+    },
+    {
+      "name": "Own Tempo",
+      "role": "",
+      "usage": null,
+      "count": 9,
+      "owners": [
+        "Indeedee (Female)",
+        "Tinkaton",
+        "Mudsdale",
+        "Galarian Slowbro",
+        "Avalugg",
+        "Galarian Slowking",
+        "Grumpig",
+        "Slowbro",
+        "Slowking"
+      ],
+      "effect": "The Pokémon sticks to its own tempo, preventing it from becoming confused or being affected by Intimidate."
+    },
+    {
+      "name": "Parental Bond",
+      "role": "Power",
+      "usage": 0.001,
+      "count": 1,
+      "owners": [
+        "Mega Kangaskhan"
+      ],
+      "effect": "Parent and child each attacks."
+    },
+    {
+      "name": "Pickpocket",
+      "role": "",
+      "usage": null,
+      "count": 4,
+      "owners": [
+        "Grimmsnarl",
+        "Tinkaton",
+        "Weavile",
+        "Barbaracle"
+      ],
+      "effect": "The Pokémon steals the held item from attackers that made direct contact with it."
+    },
+    {
+      "name": "Pickup",
+      "role": "",
+      "usage": null,
+      "count": 6,
+      "owners": [
+        "Gourgeist (Small)",
+        "Dedenne",
+        "Diggersby",
+        "Gourgeist",
+        "Gourgeist (Large)",
+        "Gourgeist (Super)"
+      ],
+      "effect": "The Pokémon may pick up an item another Pokémon used during a battle. It may pick up items outside of battle, too."
+    },
+    {
+      "name": "Piercing Drill",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Mega Excadrill"
+      ],
+      "effect": "When the Pokémon uses contact moves, it can hit even targets that are protecting themselves, dealing 1/4 of the damage that the move would otherwise deal. Everything aside from the target's protective effects is still triggered."
+    },
+    {
+      "name": "Pixilate",
+      "role": "Power",
+      "usage": 0.013,
+      "count": 3,
+      "owners": [
+        "Sylveon",
+        "Mega Gardevoir",
+        "Mega Altaria"
+      ],
+      "effect": "Normal-type moves become Fairy-type moves. The power of those moves is boosted a little."
+    },
+    {
+      "name": "Plus",
+      "role": "",
+      "usage": null,
+      "count": 3,
+      "owners": [
+        "Ampharos",
+        "Dedenne",
+        "Toxtricity"
+      ],
+      "effect": "Boosts the Sp. Atk stat of the Pokémon if an ally with the Plus or Minus Ability is also in battle."
+    },
+    {
+      "name": "Poison Heal",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Gliscor"
+      ],
+      "effect": "If poisoned, the Pokémon has its HP restored instead of taking damage."
+    },
+    {
+      "name": "Poison Point",
+      "role": "",
+      "usage": null,
+      "count": 5,
+      "owners": [
+        "Overqwil",
+        "Scolipede",
+        "Dragalge",
+        "Qwilfish",
+        "Roserade"
+      ],
+      "effect": "Contact with the Pokémon may poison the attacker."
+    },
+    {
+      "name": "Poison Touch",
+      "role": "Status",
+      "usage": 0.003,
+      "count": 4,
+      "owners": [
+        "Sneasler",
+        "Grafaiai",
+        "Dragalge",
+        "Toxicroak"
+      ],
+      "effect": "May poison a target when the Pokémon makes contact."
+    },
+    {
+      "name": "Prankster",
+      "role": "Speed",
+      "usage": 0.053,
+      "count": 8,
+      "owners": [
+        "Whimsicott",
+        "Grimmsnarl",
+        "Sableye",
+        "Grafaiai",
+        "Klefki",
+        "Liepard",
+        "Meowstic",
+        "Mega Banette"
+      ],
+      "effect": "Increases the priority of the Pokémon's status moves by 1 stage. However, the Pokémon's status moves no longer work against Dark-type Pokémon."
+    },
+    {
+      "name": "Pressure",
+      "role": "Disruption",
+      "usage": 0.001,
+      "count": 7,
+      "owners": [
+        "Sneasler",
+        "Kingambit",
+        "Aerodactyl",
+        "Corviknight",
+        "Absol",
+        "Spiritomb",
+        "Weavile"
+      ],
+      "effect": "Puts other Pokémon under pressure, causing them to expend more PP to use their moves."
+    },
+    {
+      "name": "Protean",
+      "role": "Power",
+      "usage": 0.001,
+      "count": 4,
+      "owners": [
+        "Greninja",
+        "Meowscarada",
+        "Mega Greninja",
+        "Kecleon"
+      ],
+      "effect": "Before the Pokémon uses a move, it becomes a pure Pokémon of that type. This only works once per switch in."
+    },
+    {
+      "name": "Psychic Surge",
+      "role": "Terrain",
+      "usage": 0.014,
+      "count": 2,
+      "owners": [
+        "Indeedee (Female)",
+        "Indeedee"
+      ],
+      "effect": "Turns the entire field into Psychic Terrain for 5 turns when the Pokémon enters a battle."
+    },
+    {
+      "name": "Punk Rock",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Toxtricity (Low Key)",
+        "Toxtricity"
+      ],
+      "effect": "Boosts the power of the Pokémon's sound-based moves by 30% and halves the damage the Pokémon takes from sound-based moves."
+    },
+    {
+      "name": "Pure Power",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Medicham",
+        "Mega Medicham"
+      ],
+      "effect": "Using its pure power, the Pokémon doubles its Attack stat."
+    },
+    {
+      "name": "Purifying Salt",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Garganacl"
+      ],
+      "effect": "The Pokémon's pure salt protects it from status conditions and halves the damage taken from Ghost-type moves."
+    },
+    {
+      "name": "Queenly Majesty",
+      "role": "Support",
+      "usage": 0.001,
+      "count": 1,
+      "owners": [
+        "Tsareena"
+      ],
+      "effect": "Opponents are unable to use priority moves against the Pokémon or its allies."
+    },
+    {
+      "name": "Quick Draw",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Galarian Slowbro"
+      ],
+      "effect": "Enables the Pokémon to move first occasionally."
+    },
+    {
+      "name": "Quick Feet",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Jolteon"
+      ],
+      "effect": "Boosts the Speed stat if the Pokémon has a status condition."
+    },
+    {
+      "name": "Rain Dish",
+      "role": "Weather",
+      "usage": 0.001,
+      "count": 2,
+      "owners": [
+        "Pelipper",
+        "Blastoise"
+      ],
+      "effect": "The Pokémon gradually regains HP in rain."
+    },
+    {
+      "name": "Rattled",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Alolan Persian"
+      ],
+      "effect": "When the Pokémon takes damage from a Dark-, Ghost-, or Bug-type move or when it is on the receiving end of Intimidate, its Speed stat is boosted by 1 stage."
+    },
+    {
+      "name": "Receiver",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Passimian"
+      ],
+      "effect": "The Pokémon copies the Ability of a defeated ally."
+    },
+    {
+      "name": "Reckless",
+      "role": "",
+      "usage": null,
+      "count": 3,
+      "owners": [
+        "Staraptor",
+        "Rhyperior",
+        "Emboar"
+      ],
+      "effect": "Powers up moves that have recoil damage."
+    },
+    {
+      "name": "Refrigerate",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Mega Glalie",
+        "Aurorus"
+      ],
+      "effect": "Normal-type moves become Ice-type moves. The power of those moves is boosted a little."
+    },
+    {
+      "name": "Regenerator",
+      "role": "Bulk",
+      "usage": 0.002,
+      "count": 9,
+      "owners": [
+        "Toxapex",
+        "Audino",
+        "Galarian Slowbro",
+        "Reuniclus",
+        "Galarian Slowking",
+        "Hydrapple",
+        "Mega Dragalge",
+        "Slowbro",
+        "Slowking"
+      ],
+      "effect": "The Pokémon has a little of its HP restored when withdrawn from battle."
+    },
+    {
+      "name": "Ripen",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Appletun",
+        "Flapple"
+      ],
+      "effect": "Ripens Berries and doubles their effect."
+    },
+    {
+      "name": "Rivalry",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Pyroar",
+        "Luxray"
+      ],
+      "effect": "The Pokémon's competitive spirit makes it deal more damage to Pokémon of the same gender, but less damage to Pokémon of the opposite gender."
+    },
+    {
+      "name": "Rock Head",
+      "role": "Bulk",
+      "usage": 0.003,
+      "count": 5,
+      "owners": [
+        "Hisuian Arcanine",
+        "Aerodactyl",
+        "Aggron",
+        "Steelix",
+        "Tyrantrum"
+      ],
+      "effect": "Protects the Pokémon from recoil damage."
+    },
+    {
+      "name": "Rough Skin",
+      "role": "Disruption",
+      "usage": 0.031,
+      "count": 2,
+      "owners": [
+        "Garchomp",
+        "Sharpedo"
+      ],
+      "effect": "The Pokémon's rough skin damages attackers that make direct contact with it."
+    },
+    {
+      "name": "Run Away",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Thievul"
+      ],
+      "effect": "Enables the Pokémon to ignore any effects that would usually prevent it from switching out of battle and being replaced by another party Pokémon."
+    },
+    {
+      "name": "Sand Force",
+      "role": "Weather",
+      "usage": 0.001,
+      "count": 4,
+      "owners": [
+        "Excadrill",
+        "Mega Garchomp",
+        "Hippowdon",
+        "Mega Steelix"
+      ],
+      "effect": "Boosts the power of Rock-, Ground-, and Steel-type moves in a sandstorm."
+    },
+    {
+      "name": "Sand Rush",
+      "role": "Weather",
+      "usage": 0.006,
+      "count": 3,
+      "owners": [
+        "Excadrill",
+        "Houndstone",
+        "Lycanroc"
+      ],
+      "effect": "Boosts the Pokémon's Speed stat in a sandstorm."
+    },
+    {
+      "name": "Sand Spit",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Sandaconda"
+      ],
+      "effect": "The Pokémon creates a sandstorm when it's hit by an attack."
+    },
+    {
+      "name": "Sand Stream",
+      "role": "Weather",
+      "usage": 0.008,
+      "count": 3,
+      "owners": [
+        "Tyranitar",
+        "Mega Tyranitar",
+        "Hippowdon"
+      ],
+      "effect": "The Pokémon summons a sandstorm when it enters a battle."
+    },
+    {
+      "name": "Sand Veil",
+      "role": "",
+      "usage": null,
+      "count": 6,
+      "owners": [
+        "Garchomp",
+        "Gliscor",
+        "Heliolisk",
+        "Orthworm",
+        "Sandaconda",
+        "Stunfisk"
+      ],
+      "effect": "Boosts the Pokémon's evasiveness by 25% in a sandstorm. The Pokémon takes no damage from sandstorms."
+    },
+    {
+      "name": "Sap Sipper",
+      "role": "",
+      "usage": null,
+      "count": 7,
+      "owners": [
+        "Farigiraf",
+        "Drampa",
+        "Goodra",
+        "Azumarill",
+        "Hisuian Goodra",
+        "Gogoat",
+        "Wyrdeer"
+      ],
+      "effect": "The Pokémon takes no damage when hit by Grass-type moves. Instead, its Attack stat is boosted."
+    },
+    {
+      "name": "Scrappy",
+      "role": "Power",
+      "usage": 0.004,
+      "count": 6,
+      "owners": [
+        "Flamigo",
+        "Kangaskhan",
+        "Mega Lopunny",
+        "Hisuian Decidueye",
+        "Sirfetch’d",
+        "Pangoro"
+      ],
+      "effect": "The Pokémon can hit Ghost-type Pokémon with Normal- and Fighting-type moves. It is also unaffected by Intimidate."
+    },
+    {
+      "name": "Screen Cleaner",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Mr. Rime"
+      ],
+      "effect": "When the Pokémon enters a battle, the effects of Light Screen, Reflect, and Aurora Veil are nullified for both opposing and ally Pokémon."
+    },
+    {
+      "name": "Seed Sower",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Arboliva"
+      ],
+      "effect": "Turns the entire field into Grassy Terrain for 5 turns when the Pokémon takes damage from moves."
+    },
+    {
+      "name": "Shadow Tag",
+      "role": "Disruption",
+      "usage": 0.006,
+      "count": 1,
+      "owners": [
+        "Mega Gengar"
+      ],
+      "effect": "The Pokémon steps on the opposing Pokémon's shadows to prevent them from fleeing or switching out."
+    },
+    {
+      "name": "Sharpness",
+      "role": "Power",
+      "usage": 0.001,
+      "count": 4,
+      "owners": [
+        "Gallade",
+        "Mega Absol Z",
+        "Hisuian Samurott",
+        "Kleavor"
+      ],
+      "effect": "Powers up slicing moves."
+    },
+    {
+      "name": "Shed Skin",
+      "role": "",
+      "usage": null,
+      "count": 4,
+      "owners": [
+        "Scrafty",
+        "Seviper",
+        "Arbok",
+        "Sandaconda"
+      ],
+      "effect": "The Pokémon may cure its own status conditions by shedding its skin."
+    },
+    {
+      "name": "Sheer Force",
+      "role": "Power",
+      "usage": 0.006,
+      "count": 9,
+      "owners": [
+        "Mega Camerupt",
+        "Conkeldurr",
+        "Mawile",
+        "Feraligatr",
+        "Kleavor",
+        "Rampardos",
+        "Steelix",
+        "Toucannon",
+        "Tauros"
+      ],
+      "effect": "Removes any additional effects from the Pokémon's moves, but increases the moves' power."
+    },
+    {
+      "name": "Shell Armor",
+      "role": "",
+      "usage": null,
+      "count": 6,
+      "owners": [
+        "Torkoal",
+        "Torterra",
+        "Hisuian Goodra",
+        "Mega Scolipede",
+        "Mega Slowbro",
+        "Samurott"
+      ],
+      "effect": "A hard shell protects the Pokémon from critical hits."
+    },
+    {
+      "name": "Shield Dust",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Vivillon"
+      ],
+      "effect": "Protective dust shields the Pokémon from the additional effects of moves."
+    },
+    {
+      "name": "Skill Link",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Toucannon",
+        "Mega Heracross"
+      ],
+      "effect": "Maximizes the number of times multistrike moves hit."
+    },
+    {
+      "name": "Slow Start",
+      "role": "Other",
+      "usage": 0.002,
+      "count": 1,
+      "owners": [
+        "Regigigas"
+      ],
+      "effect": "For five turns, the Pokémon's Attack and Speed stats are halved."
+    },
+    {
+      "name": "Slush Rush",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Beartic"
+      ],
+      "effect": "Boosts the Pokémon's Speed stat in snow."
+    },
+    {
+      "name": "Sniper",
+      "role": "",
+      "usage": null,
+      "count": 4,
+      "owners": [
+        "Beedrill",
+        "Inteleon",
+        "Ariados",
+        "Barbaracle"
+      ],
+      "effect": "If the Pokémon's attack lands a critical hit, the attack is powered up even further."
+    },
+    {
+      "name": "Snow Cloak",
+      "role": "Weather",
+      "usage": 0.004,
+      "count": 5,
+      "owners": [
+        "Froslass",
+        "Alolan Ninetales",
+        "Mamoswine",
+        "Glaceon",
+        "Beartic"
+      ],
+      "effect": "Boosts the Pokémon's evasiveness in snow."
+    },
+    {
+      "name": "Snow Warning",
+      "role": "Weather",
+      "usage": 0.042,
+      "count": 6,
+      "owners": [
+        "Mega Froslass",
+        "Alolan Ninetales",
+        "Abomasnow",
+        "Aurorus",
+        "Mega Abomasnow",
+        "Vanilluxe"
+      ],
+      "effect": "Snowstorm blows when the Pokémon enters battle. As of X & Y, this lasts 5 turns."
+    },
+    {
+      "name": "Solar Power",
+      "role": "Weather",
+      "usage": 0.004,
+      "count": 3,
+      "owners": [
+        "Charizard",
+        "Heliolisk",
+        "Mega Houndoom"
+      ],
+      "effect": "In harsh sunlight, the Pokémon's Sp. Atk stat is boosted, but its HP decreases every turn."
+    },
+    {
+      "name": "Solid Rock",
+      "role": "Bulk",
+      "usage": 0.005,
+      "count": 2,
+      "owners": [
+        "Camerupt",
+        "Rhyperior"
+      ],
+      "effect": "Reduces the power of supereffective attacks that hit the Pokémon."
+    },
+    {
+      "name": "Soundproof",
+      "role": "",
+      "usage": null,
+      "count": 4,
+      "owners": [
+        "Kommo-o",
+        "Abomasnow",
+        "Mr. Mime",
+        "Bastiodon"
+      ],
+      "effect": "Soundproofing gives the Pokémon full immunity to all sound-based moves."
+    },
+    {
+      "name": "Special Order",
+      "role": "Stat changes",
+      "usage": 0.013,
+      "count": 3,
+      "owners": [
+        "Tatsugiri (Curly Mega)",
+        "Tatsugiri (Stretchy Mega)",
+        "Tatsugiri (Droopy Mega)"
+      ],
+      "effect": "When the Pokémon enters a battle, its Sp. Atk stat is boosted by 1 stage."
+    },
+    {
+      "name": "Speed Boost",
+      "role": "Speed",
+      "usage": 0.002,
+      "count": 5,
+      "owners": [
+        "Blaziken",
+        "Mega Blaziken",
+        "Espathra",
+        "Scolipede",
+        "Sharpedo"
+      ],
+      "effect": "Boosts the Pokémon's Speed stat by 1 stage at the end of every turn. The Speed stat will not be boosted on the turn that the Pokémon switches into battle."
+    },
+    {
+      "name": "Spicy Spray",
+      "role": "Status",
+      "usage": 0.001,
+      "count": 1,
+      "owners": [
+        "Mega Scovillain"
+      ],
+      "effect": "When the Pokémon takes damage from a move, it burns the attacker."
+    },
+    {
+      "name": "Stakeout",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Mabosstiff",
+        "Thievul"
+      ],
+      "effect": "Doubles the power of the Pokémon's moves when it attacks targets that have just switched into battle."
+    },
+    {
+      "name": "Stall",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Sableye"
+      ],
+      "effect": "The Pokémon is always the last to use its moves."
+    },
+    {
+      "name": "Stalwart",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Archaludon",
+        "Mega Skarmory"
+      ],
+      "effect": "Ignores the effects of opposing Pokémon's Abilities and moves that draw in moves."
+    },
+    {
+      "name": "Stamina",
+      "role": "Stat changes",
+      "usage": 0.008,
+      "count": 2,
+      "owners": [
+        "Archaludon",
+        "Mudsdale"
+      ],
+      "effect": "Boosts the Defense stat when the Pokémon is hit by an attack."
+    },
+    {
+      "name": "Stance Change",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Aegislash"
+      ],
+      "effect": "The Pokémon changes its form to Blade Forme when it uses an attack move and changes to Shield Forme when it uses King’s Shield."
+    },
+    {
+      "name": "Static",
+      "role": "",
+      "usage": null,
+      "count": 7,
+      "owners": [
+        "Raichu",
+        "Ampharos",
+        "Bellibolt",
+        "Emolga",
+        "Manectric",
+        "Pikachu",
+        "Stunfisk"
+      ],
+      "effect": "The Pokémon is charged with static electricity and may paralyze attackers that make direct contact with it."
+    },
+    {
+      "name": "Steadfast",
+      "role": "",
+      "usage": null,
+      "count": 5,
+      "owners": [
+        "Lucario",
+        "Gallade",
+        "Machamp",
+        "Sirfetch’d",
+        "Lycanroc"
+      ],
+      "effect": "The Pokémon's determination boosts its Speed stat every time it flinches."
+    },
+    {
+      "name": "Steely Spirit",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Perrserker"
+      ],
+      "effect": "Boosts the power of the Steel-type moves of the Pokémon and its allies by 50%."
+    },
+    {
+      "name": "Stench",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Garbodor"
+      ],
+      "effect": "By releasing a stench when attacking, the Pokémon may cause the target to flinch."
+    },
+    {
+      "name": "Sticky Hold",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Hydrapple",
+        "Swalot"
+      ],
+      "effect": "The Pokémon's held items cling to its sticky body and cannot be removed by other Pokémon."
+    },
+    {
+      "name": "Storm Drain",
+      "role": "Support",
+      "usage": 0.005,
+      "count": 3,
+      "owners": [
+        "Tatsugiri (Curly)",
+        "Tatsugiri (Stretchy)",
+        "Tatsugiri (Droopy)"
+      ],
+      "effect": "The Pokémon draws in all Water-type moves. Instead of taking damage from them, its Sp. Atk stat is boosted."
+    },
+    {
+      "name": "Strong Jaw",
+      "role": "",
+      "usage": null,
+      "count": 3,
+      "owners": [
+        "Hisuian Avalugg",
+        "Mega Sharpedo",
+        "Tyrantrum"
+      ],
+      "effect": "The Pokémon's strong jaw boosts the power of its biting moves."
+    },
+    {
+      "name": "Sturdy",
+      "role": "",
+      "usage": null,
+      "count": 10,
+      "owners": [
+        "Archaludon",
+        "Regirock",
+        "Aggron",
+        "Steelix",
+        "Avalugg",
+        "Bastiodon",
+        "Forretress",
+        "Garganacl",
+        "Hisuian Avalugg",
+        "Skarmory"
+      ],
+      "effect": "The Pokémon cannot be knocked out by a single hit as long as its HP is full. One-hit KO moves will also fail to knock it out."
+    },
+    {
+      "name": "Suction Cups",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Malamar"
+      ],
+      "effect": "The Pokémon uses suction cups to stay in one spot. This protects it from moves and items that would force it to switch out."
+    },
+    {
+      "name": "Super Luck",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Absol"
+      ],
+      "effect": "The Pokémon is so lucky that the critical-hit ratios of its moves are boosted."
+    },
+    {
+      "name": "Supersweet Syrup",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Hydrapple"
+      ],
+      "effect": "Lowers the evasion of opposing Pokémon by 1 stage when first sent into battle"
+    },
+    {
+      "name": "Supreme Overlord",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Kingambit"
+      ],
+      "effect": "When the Pokémon enters a battle, its Attack and Sp. Atk stats are slightly boosted for each of the allies in its party that have already been defeated."
+    },
+    {
+      "name": "Surge Surfer",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Alolan Raichu"
+      ],
+      "effect": "Doubles the Pokémon's Speed stat on Electric Terrain."
+    },
+    {
+      "name": "Swarm",
+      "role": "",
+      "usage": null,
+      "count": 7,
+      "owners": [
+        "Volcarona",
+        "Beedrill",
+        "Kleavor",
+        "Scizor",
+        "Scolipede",
+        "Ariados",
+        "Heracross"
+      ],
+      "effect": "Powers up Bug-type moves when the Pokémon's HP is low."
+    },
+    {
+      "name": "Sweet Veil",
+      "role": "",
+      "usage": null,
+      "count": 3,
+      "owners": [
+        "Tsareena",
+        "Alcremie",
+        "Slurpuff"
+      ],
+      "effect": "Prevents the Pokémon and its allies from falling asleep."
+    },
+    {
+      "name": "Swift Swim",
+      "role": "Weather",
+      "usage": 0.006,
+      "count": 6,
+      "owners": [
+        "Basculegion",
+        "Mega Swampert",
+        "Basculegion (Female)",
+        "Overqwil",
+        "Beartic",
+        "Qwilfish"
+      ],
+      "effect": "Boosts the Pokémon's Speed stat in rain."
+    },
+    {
+      "name": "Symbiosis",
+      "role": "",
+      "usage": null,
+      "count": 3,
+      "owners": [
+        "Floette (Eternal)",
+        "Florges",
+        "Oranguru"
+      ],
+      "effect": "The Pokémon passes its held item to an ally that has used up an item."
+    },
+    {
+      "name": "Synchronize",
+      "role": "Status",
+      "usage": 0.001,
+      "count": 7,
+      "owners": [
+        "Indeedee (Female)",
+        "Gardevoir",
+        "Indeedee",
+        "Alakazam",
+        "Umbreon",
+        "Espeon",
+        "Musharna"
+      ],
+      "effect": "If the Pokémon is burned, paralyzed, or poisoned by another Pokémon, that Pokémon will be inflicted with the same status condition."
+    },
+    {
+      "name": "Tangled Feet",
+      "role": "",
+      "usage": null,
+      "count": 3,
+      "owners": [
+        "Flamigo",
+        "Pidgeot",
+        "Mr. Rime"
+      ],
+      "effect": "Boosts the Pokémon's evasiveness if it is confused."
+    },
+    {
+      "name": "Technician",
+      "role": "Power",
+      "usage": 0.001,
+      "count": 10,
+      "owners": [
+        "Maushold",
+        "Grapploct",
+        "Alolan Persian",
+        "Mr. Mime",
+        "Scizor",
+        "Toxtricity (Low Key)",
+        "Mega Scizor",
+        "Persian",
+        "Roserade",
+        "Toxtricity"
+      ],
+      "effect": "Powers up weak moves so the Pokémon can deal more damage with them."
+    },
+    {
+      "name": "Telepathy",
+      "role": "",
+      "usage": null,
+      "count": 5,
+      "owners": [
+        "Gardevoir",
+        "Medicham",
+        "Noivern",
+        "Musharna",
+        "Oranguru"
+      ],
+      "effect": "The Pokémon anticipates and dodges the attacks of its allies."
+    },
+    {
+      "name": "Thermal Exchange",
+      "role": "Stat changes",
+      "usage": 0.001,
+      "count": 2,
+      "owners": [
+        "Baxcalibur",
+        "Mega Baxcalibur"
+      ],
+      "effect": "When the Pokémon takes damage from a Fire-type move, its Attack stat is boosted by 1 stage. The Pokémon cannot be burned."
+    },
+    {
+      "name": "Thick Fat",
+      "role": "Bulk",
+      "usage": 0.002,
+      "count": 6,
+      "owners": [
+        "Mamoswine",
+        "Mega Venusaur",
+        "Snorlax",
+        "Azumarill",
+        "Appletun",
+        "Grumpig"
+      ],
+      "effect": "The Pokémon is protected by a layer of thick fat, which halves the damage taken from Fire- and Ice-type moves."
+    },
+    {
+      "name": "Torrent",
+      "role": "Power",
+      "usage": 0.003,
+      "count": 11,
+      "owners": [
+        "Primarina",
+        "Swampert",
+        "Blastoise",
+        "Greninja",
+        "Feraligatr",
+        "Empoleon",
+        "Hisuian Samurott",
+        "Inteleon",
+        "Quaquaval",
+        "Samurott",
+        "Simipour"
+      ],
+      "effect": "Powers up Water-type moves when the Pokémon's HP is low."
+    },
+    {
+      "name": "Tough Claws",
+      "role": "Power",
+      "usage": 0.009000000000000001,
+      "count": 8,
+      "owners": [
+        "Mega Golisopod",
+        "Mega Metagross",
+        "Mega Aerodactyl",
+        "Mega Charizard X",
+        "Lycanroc (Dusk)",
+        "Perrserker",
+        "Barbaracle",
+        "Mega Barbaracle"
+      ],
+      "effect": "Powers up moves that make direct contact."
+    },
+    {
+      "name": "Toxic Boost",
+      "role": "Power",
+      "usage": 0.005,
+      "count": 1,
+      "owners": [
+        "Zangoose"
+      ],
+      "effect": "Doubles the power of the Pokémon's physical moves if the Pokémon is poisoned or badly poisoned."
+    },
+    {
+      "name": "Toxic Debris",
+      "role": "Disruption",
+      "usage": 0.006999999999999999,
+      "count": 1,
+      "owners": [
+        "Glimmora"
+      ],
+      "effect": "Scatters poison spikes at the feet of the opposing team when the Pokémon takes damage from physical moves."
+    },
+    {
+      "name": "Trace",
+      "role": "Other",
+      "usage": 0.003,
+      "count": 3,
+      "owners": [
+        "Gardevoir",
+        "Mega Meowstic",
+        "Mega Alakazam"
+      ],
+      "effect": "Ability becomes the same as that of the opponent. Switching this Pokémon out of battle restores its original ability. In a Double Battle, a random opponent’s ability will be copied."
+    },
+    {
+      "name": "Transistor",
+      "role": "Power",
+      "usage": 0.034,
+      "count": 1,
+      "owners": [
+        "Regieleki"
+      ],
+      "effect": "Powers up Electric-type moves."
+    },
+    {
+      "name": "Unaware",
+      "role": "Stat changes",
+      "usage": 0.009000000000000001,
+      "count": 3,
+      "owners": [
+        "Dondozo",
+        "Clefable",
+        "Skeledirge"
+      ],
+      "effect": "When attacking, the Pokémon ignores the target's stat changes."
+    },
+    {
+      "name": "Unburden",
+      "role": "Speed",
+      "usage": 0.058,
+      "count": 7,
+      "owners": [
+        "Sneasler",
+        "Sceptile",
+        "Grafaiai",
+        "Hawlucha",
+        "Liepard",
+        "Slurpuff",
+        "Thievul"
+      ],
+      "effect": "Boosts the Speed stat if the Pokémon's held item is used or lost."
+    },
+    {
+      "name": "Unnerve",
+      "role": "Disruption",
+      "usage": 0.002,
+      "count": 7,
+      "owners": [
+        "Tyranitar",
+        "Aerodactyl",
+        "Corviknight",
+        "Pyroar",
+        "Houndoom",
+        "Arbok",
+        "Persian"
+      ],
+      "effect": "Unnerves opposing Pokémon and makes them unable to eat Berries."
+    },
+    {
+      "name": "Unseen Fist",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Mega Golurk"
+      ],
+      "effect": "The Pokémon can deal damage with moves that make physical contact, even if the target is protected."
+    },
+    {
+      "name": "Vital Spirit",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Annihilape",
+        "Lycanroc (Midnight)"
+      ],
+      "effect": "The Pokémon is full of vitality, and that prevents it from falling asleep."
+    },
+    {
+      "name": "Volt Absorb",
+      "role": "",
+      "usage": null,
+      "count": 2,
+      "owners": [
+        "Pawmot",
+        "Jolteon"
+      ],
+      "effect": "If hit by an Electric-type move, the Pokémon has its HP restored instead of taking damage."
+    },
+    {
+      "name": "Wandering Spirit",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Runerigus"
+      ],
+      "effect": "The Pokémon exchanges Abilities with a Pokémon that hits it with a move that makes direct contact."
+    },
+    {
+      "name": "Water Absorb",
+      "role": "",
+      "usage": null,
+      "count": 3,
+      "owners": [
+        "Politoed",
+        "Araquanid",
+        "Vaporeon"
+      ],
+      "effect": "If hit by a Water-type move, the Pokémon has its HP restored instead of taking damage."
+    },
+    {
+      "name": "Water Bubble",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Araquanid"
+      ],
+      "effect": "Lowers the power of Fire-type moves that hit the Pokémon and prevents it from being burned."
+    },
+    {
+      "name": "Water Compaction",
+      "role": "Stat changes",
+      "usage": 0.018,
+      "count": 1,
+      "owners": [
+        "Mega Heatran"
+      ],
+      "effect": "Boosts the Defense stat sharply when the Pokémon is hit by a Water-type move."
+    },
+    {
+      "name": "Water Veil",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Dondozo"
+      ],
+      "effect": "Prevents burns."
+    },
+    {
+      "name": "Weak Armor",
+      "role": "Stat changes",
+      "usage": 0.002,
+      "count": 6,
+      "owners": [
+        "Armarouge",
+        "Ceruledge",
+        "Garbodor",
+        "Polteageist",
+        "Skarmory",
+        "Vanilluxe"
+      ],
+      "effect": "The Pokémon's Defense stat is lowered when it takes damage from physical moves, but its Speed stat is sharply boosted."
+    },
+    {
+      "name": "White Smoke",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Torkoal"
+      ],
+      "effect": "The Pokémon is protected by its white smoke, which prevents other Pokémon from lowering its stats."
+    },
+    {
+      "name": "Zero to Hero",
+      "role": "",
+      "usage": null,
+      "count": 1,
+      "owners": [
+        "Palafin"
+      ],
+      "effect": "The Pokémon transforms into its Hero Form when it switches out."
+    }
+  ]
+}

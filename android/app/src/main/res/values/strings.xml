@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Champions Dex</string>
+    <string name="title_activity_main">Champions Dex</string>
+    <string name="package_name">com.championsdex.app</string>
+    <string name="custom_url_scheme">com.championsdex.app</string>
+</resources>
