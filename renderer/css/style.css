@@ -945,3 +945,40 @@ body.is-mobile .detail { padding-bottom: env(safe-area-inset-bottom, 0px); }
 body.is-embed .titlebar { display: none; }
 body.is-embed .app { border-top: 0; }
 
+/* ================= Hiệu năng WebView =================
+   Cửa sổ overlay trong suốt + backdrop blur rất tốn GPU trên Android
+   (dễ bị tụt ~30fps khi cuộn). Dùng nền đặc, bỏ blur/shadow/animation. */
+
+body.is-mobile,
+body.is-embed { -webkit-tap-highlight-color: transparent; }
+
+body.is-mobile .app,
+body.is-embed .app {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: linear-gradient(165deg, #121826 0%, #090b12 100%);
+  box-shadow: none;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.is-mobile .app::after,
+body.is-embed .app::after { display: none; }
+
+body.is-mobile .tab,
+body.is-mobile .chip,
+body.is-mobile .pill,
+body.is-mobile .row,
+body.is-mobile .ico,
+body.is-embed .tab,
+body.is-embed .chip,
+body.is-embed .pill,
+body.is-embed .row,
+body.is-embed .ico { transition: none; }
+
+body.is-mobile .detail,
+body.is-embed .detail { animation: none; }
+
+body.is-mobile .row,
+body.is-embed .row { contain: layout paint; }
+
+

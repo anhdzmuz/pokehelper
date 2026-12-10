@@ -428,7 +428,7 @@
      Render: danh sách move
      --------------------------------------------------------- */
 
-  const MAX_ROWS = 400;
+  const MAX_ROWS = IS_MOBILE ? 220 : 400;
 
   function typeBadge(type) {
     const t = String(type || '').toLowerCase();
@@ -1126,6 +1126,8 @@
      Sự kiện
      --------------------------------------------------------- */
 
+  let queryTimer = 0;
+
   function wireEvents() {
     // Android / mobile: ẩn nút desktop, hiện nút overlay nổi
     if (IS_MOBILE) document.body.classList.add('is-mobile');
@@ -1149,21 +1151,32 @@
       }
     }
 
-    // Tìm kiếm
+    // Tìm kiếm (debounce trên mobile: gõ nhanh không phải render lại 500 row mỗi phím)
     const search = $('search');
-    search.addEventListener('input', (e) => setQuery(e.target.value));
+    const flushQuery = () => {
+      clearTimeout(queryTimer);
+      setQuery(search.value);
+    };
+    search.addEventListener('input', (e) => {
+      const value = e.target.value;
+      clearTimeout(queryTimer);
+      queryTimer = setTimeout(() => setQuery(value), IS_MOBILE ? 90 : 30);
+    });
     search.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
+        flushQuery();
         search.blur();
         moveCursor(1);
       } else if (e.key === 'Enter') {
         e.preventDefault();
+        flushQuery();
         activateCursor();
       }
     });
 
     $('btnClear').addEventListener('click', () => {
+      clearTimeout(queryTimer);
       search.value = '';
       setQuery('');
       search.focus();
@@ -1339,6 +1352,7 @@
         }
         if (state.query) {
           e.preventDefault();
+          clearTimeout(queryTimer);
           $('search').value = '';
           setQuery('');
           return;

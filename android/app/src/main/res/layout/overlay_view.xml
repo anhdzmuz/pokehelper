@@ -29,15 +29,26 @@
             android:singleLine="true" />
 
         <TextView
+            android:id="@+id/overlay_min"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:gravity="center"
+            android:text="—"
+            android:textColor="#A3ADC4"
+            android:textSize="14sp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Ẩn bảng tra cứu (vẫn giữ bong bóng)" />
+
+        <TextView
             android:id="@+id/overlay_close"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
             android:gravity="center"
             android:text="✕"
             android:textColor="#A3ADC4"
-            android:textSize="16sp"
+            android:textSize="15sp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Đóng overlay" />
+            android:contentDescription="Tắt overlay" />
     </LinearLayout>
 
     <WebView

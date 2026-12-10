@@ -9,23 +9,36 @@ import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.graphics.Color;
 import android.graphics.PixelFormat;
+import android.graphics.drawable.Icon;
 import android.os.Build;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.WindowManager;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewClientCompat;
 
-/** Cửa sổ nổi (overlay) trên game, dùng TYPE_APPLICATION_OVERLAY. */
+/**
+ * Overlay tra cứu trên game.
+ *
+ * Gồm 2 cửa sổ:
+ *  - "bong bóng" (bubble) nhỏ, luôn nổi trên game, chạm để mở/đóng bảng tra cứu,
+ *    kéo để di chuyển, giữ lâu để tắt hẳn overlay.
+ *  - "bảng" (panel) chứa WebView; nút − ẩn bảng (bong bóng hiện lại), nút ✕ tắt overlay.
+ */
 public class OverlayService extends Service {
 
     public static final String CHANNEL_ID = "champions_overlay";
@@ -35,10 +48,18 @@ public class OverlayService extends Service {
     private static final String START_URL = "https://appassets.androidplatform.net/public/index.html?embed=1";
 
     private WindowManager windowManager;
-    private WindowManager.LayoutParams params;
+    private WebViewAssetLoader assetLoader;
+
+    private WindowManager.LayoutParams panelParams;
+    private WindowManager.LayoutParams bubbleParams;
+
     private View overlayView;
     private WebView webView;
-    private WebViewAssetLoader assetLoader;
+    private View bubbleView;
+
+    private boolean panelVisible = false;
+    private boolean bubbleVisible = false;
+    private int bubbleSize;
 
     @Override
     public void onCreate() {
@@ -48,6 +69,8 @@ public class OverlayService extends Service {
             .addPathHandler("/", new WebViewAssetLoader.AssetsPathHandler(this))
             .build();
         createChannel();
+        buildPanel();
+        buildBubble();
     }
 
     @Override
@@ -58,10 +81,7 @@ public class OverlayService extends Service {
         }
 
         startInForeground();
-
-        if (overlayView == null) {
-            showOverlay();
-        }
+        showPanel();
         return START_STICKY;
     }
 
@@ -80,13 +100,15 @@ public class OverlayService extends Service {
     @Override
     public void onDestroy() {
         isRunning = false;
-        if (overlayView != null) {
+        if (panelVisible && overlayView != null) {
             try {
                 windowManager.removeView(overlayView);
             } catch (Exception ignored) {
                 // view đã bị gỡ
             }
+            panelVisible = false;
         }
+        hideBubble();
         if (webView != null) {
             webView.destroy();
             webView = null;
@@ -96,43 +118,61 @@ public class OverlayService extends Service {
         super.onDestroy();
     }
 
-    /* ------------------------------------------------------ */
+    /* ==================== bảng tra cứu ==================== */
 
-    private void showOverlay() {
+    private void buildPanel() {
         LayoutInflater inflater = LayoutInflater.from(this);
         overlayView = inflater.inflate(R.layout.overlay_view, null);
 
         webView = overlayView.findViewById(R.id.overlay_web);
         setupWebView();
 
+        TextView min = overlayView.findViewById(R.id.overlay_min);
+        if (min != null) min.setOnClickListener(v -> hidePanel());
         TextView close = overlayView.findViewById(R.id.overlay_close);
-        close.setOnClickListener(v -> stopSelf());
+        if (close != null) close.setOnClickListener(v -> stopOverlay());
 
         View header = overlayView.findViewById(R.id.overlay_header);
         setupDrag(header);
 
-        int width = (int) (getResources().getDisplayMetrics().widthPixels * 0.94f);
-        int height = (int) (getResources().getDisplayMetrics().heightPixels * 0.64f);
-
-        params = new WindowManager.LayoutParams(
-            width,
-            height,
+        panelParams = new WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
-                | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+                | WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,
             PixelFormat.TRANSLUCENT
         );
-        params.gravity = Gravity.TOP | Gravity.START;
-        params.x = (int) (getResources().getDisplayMetrics().density * 8);
-        params.y = (int) (getResources().getDisplayMetrics().heightPixels * 0.10f);
-        params.softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE;
+        panelParams.gravity = Gravity.TOP | Gravity.START;
+        panelParams.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.94f);
+        panelParams.height = (int) (getResources().getDisplayMetrics().heightPixels * 0.64f);
+        panelParams.x = dp(8);
+        panelParams.y = (int) (getResources().getDisplayMetrics().heightPixels * 0.10f);
+        panelParams.softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE;
+    }
 
+    private void showPanel() {
+        if (panelVisible) return;
         try {
-            windowManager.addView(overlayView, params);
-            isRunning = true;
+            hideBubble();
+            windowManager.addView(overlayView, panelParams);
+            panelVisible = true;
         } catch (Exception ignored) {
-            stopSelf();
+            // thiếu quyền overlay → thử hiện bong bóng để người dùng biết
+            showBubble();
         }
+    }
+
+    private void hidePanel() {
+        if (!panelVisible) return;
+        try {
+            windowManager.removeView(overlayView);
+        } catch (Exception ignored) {
+            // view đã bị gỡ
+        }
+        panelVisible = false;
+        showBubble();
     }
 
     private void setupWebView() {
@@ -145,6 +185,10 @@ public class OverlayService extends Service {
 
         webView.setBackgroundColor(Color.TRANSPARENT);
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+
+        // Overlay chạy khi app ở nền → giữ renderer ưu tiên cao, tránh bị bóp xuống ~30fps
+        webView.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
+        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
 
         webView.setWebViewClient(new WebViewClientCompat() {
             @Override
@@ -175,15 +219,15 @@ public class OverlayService extends Service {
                     case MotionEvent.ACTION_DOWN:
                         startX = event.getRawX();
                         startY = event.getRawY();
-                        startParamX = params.x;
-                        startParamY = params.y;
+                        startParamX = panelParams.x;
+                        startParamY = panelParams.y;
                         return true;
                     case MotionEvent.ACTION_MOVE:
-                        int maxX = getResources().getDisplayMetrics().widthPixels - params.width;
-                        int maxY = getResources().getDisplayMetrics().heightPixels - params.height;
-                        params.x = clamp(startParamX + (int) (event.getRawX() - startX), 0, Math.max(0, maxX));
-                        params.y = clamp(startParamY + (int) (event.getRawY() - startY), 0, Math.max(0, maxY));
-                        windowManager.updateViewLayout(overlayView, params);
+                        int maxX = getResources().getDisplayMetrics().widthPixels - panelParams.width;
+                        int maxY = getResources().getDisplayMetrics().heightPixels - panelParams.height;
+                        panelParams.x = clamp(startParamX + (int) (event.getRawX() - startX), 0, Math.max(0, maxX));
+                        panelParams.y = clamp(startParamY + (int) (event.getRawY() - startY), 0, Math.max(0, maxY));
+                        windowManager.updateViewLayout(overlayView, panelParams);
                         return true;
                     default:
                         return false;
@@ -192,11 +236,131 @@ public class OverlayService extends Service {
         });
     }
 
+    /* ==================== bong bóng nổi ==================== */
+
+    private void buildBubble() {
+        bubbleSize = dp(54);
+
+        ImageView bubble = new ImageView(this);
+        bubble.setImageResource(R.mipmap.ic_launcher_round);
+        bubble.setBackgroundResource(R.drawable.bubble_bg);
+        int pad = dp(4);
+        bubble.setPadding(pad, pad, pad, pad);
+        bubble.setContentDescription("Champions Dex — chạm để mở/đóng bảng tra cứu");
+
+        bubbleParams = new WindowManager.LayoutParams(
+            bubbleSize,
+            bubbleSize,
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+                | WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,
+            PixelFormat.TRANSLUCENT
+        );
+        bubbleParams.gravity = Gravity.TOP | Gravity.START;
+
+        int screenW = getResources().getDisplayMetrics().widthPixels;
+        int screenH = getResources().getDisplayMetrics().heightPixels;
+        bubbleParams.x = screenW - bubbleSize - dp(8);
+        bubbleParams.y = (int) (screenH * 0.70f);
+
+        setupBubbleTouch(bubble);
+        bubbleView = bubble;
+    }
+
+    private void showBubble() {
+        if (bubbleVisible || bubbleView == null) return;
+        try {
+            windowManager.addView(bubbleView, bubbleParams);
+            bubbleVisible = true;
+        } catch (Exception ignored) {
+            // mất quyền overlay
+        }
+    }
+
+    private void hideBubble() {
+        if (!bubbleVisible || bubbleView == null) return;
+        try {
+            windowManager.removeView(bubbleView);
+        } catch (Exception ignored) {
+            // đã bị gỡ
+        }
+        bubbleVisible = false;
+    }
+
+    private void setupBubbleTouch(View bubble) {
+        final ViewConfiguration vc = ViewConfiguration.get(this);
+        final Handler handler = new Handler(Looper.getMainLooper());
+
+        bubble.setOnTouchListener(new View.OnTouchListener() {
+            private float downX;
+            private float downY;
+            private int startX;
+            private int startY;
+            private boolean dragging;
+            private boolean longPressed;
+            private final int slop = vc.getScaledTouchSlop();
+            private final Runnable longPress = () -> {
+                longPressed = true;
+                stopOverlay();
+            };
+
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                switch (event.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        downX = event.getRawX();
+                        downY = event.getRawY();
+                        startX = bubbleParams.x;
+                        startY = bubbleParams.y;
+                        dragging = false;
+                        longPressed = false;
+                        v.animate().scaleX(0.9f).scaleY(0.9f).setDuration(90).start();
+                        handler.postDelayed(longPress, 650);
+                        return true;
+
+                    case MotionEvent.ACTION_MOVE:
+                        float dx = event.getRawX() - downX;
+                        float dy = event.getRawY() - downY;
+                        if (!dragging && Math.hypot(dx, dy) > slop) {
+                            dragging = true;
+                            handler.removeCallbacks(longPress);
+                        }
+                        if (dragging) {
+                            int screenW = getResources().getDisplayMetrics().widthPixels;
+                            int screenH = getResources().getDisplayMetrics().heightPixels;
+                            bubbleParams.x = clamp(startX + (int) dx, 0, Math.max(0, screenW - bubbleSize));
+                            bubbleParams.y = clamp(startY + (int) dy, 0, Math.max(0, screenH - bubbleSize));
+                            windowManager.updateViewLayout(v, bubbleParams);
+                        }
+                        return true;
+
+                    default:
+                        handler.removeCallbacks(longPress);
+                        v.animate().scaleX(1f).scaleY(1f).setDuration(90).start();
+                        if (!dragging && !longPressed) {
+                            showPanel();
+                        }
+                        return true;
+                }
+            }
+        });
+    }
+
+    /* ==================== tiện ích ==================== */
+
+    private void stopOverlay() {
+        Toast.makeText(this, "Đã tắt overlay", Toast.LENGTH_SHORT).show();
+        stopSelf();
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
     private static int clamp(int value, int min, int max) {
         return Math.max(min, Math.min(max, value));
     }
-
-    /* ------------------------------------------------------ */
 
     private void createChannel() {
         NotificationChannel channel = new NotificationChannel(
@@ -215,12 +379,22 @@ public class OverlayService extends Service {
             this, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
+        Intent hide = new Intent(this, OverlayService.class).setAction(ACTION_HIDE);
+        PendingIntent hideIntent = PendingIntent.getService(
+            this, 1, hide, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
         Notification notification = new Notification.Builder(this, CHANNEL_ID)
             .setContentTitle("Champions Dex")
-            .setContentText("Overlay đang chạy — bấm để mở app")
+            .setContentText("Chạm bong bóng để mở tra cứu · giữ lâu để tắt")
             .setSmallIcon(R.mipmap.ic_launcher)
             .setOngoing(true)
             .setContentIntent(pending)
+            .addAction(new Notification.Action.Builder(
+                Icon.createWithResource(this, R.mipmap.ic_launcher),
+                "Tắt overlay",
+                hideIntent
+            ).build())
             .build();
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {

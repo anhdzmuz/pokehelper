@@ -81,6 +81,6 @@ public class MainActivity extends BridgeActivity {
         }
 
         startForegroundService(new Intent(this, OverlayService.class));
-        Toast.makeText(this, "Đã bật overlay — kéo thanh tiêu đề để di chuyển", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Đã bật overlay — bấm − để thu nhỏ thành bong bóng", Toast.LENGTH_SHORT).show();
     }
 }

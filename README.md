@@ -133,9 +133,12 @@ mà không cần thoát game.
 
 Tính năng riêng trên Android:
 
-- Nút **Overlay** trên thanh tiêu đề → bật cửa sổ nổi, kéo thanh tiêu đề để di chuyển, ✕ để đóng.
+- Nút **Overlay** trên thanh tiêu đề app → bật **bong bóng nổi** trên game.
+- **Bong bóng** (icon tròn, viền vàng): chạm để mở/đóng bảng tra cứu, kéo để di chuyển,
+  **giữ lâu để tắt hẳn** overlay. Bong bóng không chiếm focus nên vẫn chơi game bình thường.
+- Thanh tiêu đề bảng tra cứu: **−** ẩn bảng (bong bóng hiện lại), **✕** tắt overlay.
 - Overlay không chặn cảm ứng ra ngoài (`FLAG_NOT_TOUCH_MODAL`) nên vẫn bấm được game xung quanh.
-- Thông báo foreground để Android không kill overlay.
+- Thông báo foreground (có nút **Tắt overlay**) để Android không kill overlay.
 - Dữ liệu nhúng sẵn trong APK, không cần mạng.
 
 Cài đặt / build:
@@ -152,12 +155,14 @@ Yêu cầu máy build: **JDK 21**, **Android SDK** (platform 37, build-tools 36)
 dùng GitHub Actions (bên dưới) để lấy APK.
 
 Trên điện thoại: mở app → bấm nút Overlay → cấp quyền **“Hiển thị trên ứng dụng khác”** → bấm lại.
+Bảng tra cứu mở ra; bấm **−** để thu nhỏ thành bong bóng ở mép phải màn hình.
 Android tối thiểu 8.0 (API 26).
 
 Mẹo khi dùng overlay trên điện thoại:
 
-- Kéo **thanh tiêu đề** của cửa sổ nổi để di chuyển, bấm **✕** để đóng.
-- Nếu overlay biến mất khi chuyển app: vào Cài đặt → Ứng dụng → Champions Dex → Pin/Battery →
+- **Bong bóng**: chạm để mở bảng, kéo để đổi vị trí, **giữ lâu để tắt** overlay.
+- Bảng tra cứu: kéo **thanh tiêu đề** để di chuyển, **−** để ẩn (bong bóng hiện lại), **✕** để tắt.
+- Không thấy bong bóng/biến mất khi chuyển app: vào Cài đặt → Ứng dụng → Champions Dex → Pin/Battery →
   chọn **Không hạn chế** (một số máy Xiaomi/Oppo/Vivo cần bật thêm “Hiển thị popup khi chạy nền”).
 - Android 13+ nên cho phép **thông báo** để luôn thấy thông báo foreground (giữ overlay không bị kill).
 - Bàn phím ảo có thể che phần dưới cửa sổ nổi — kéo cửa sổ lên cao hơn trước khi gõ tìm kiếm.
@@ -184,14 +189,15 @@ Không có → chỉ build `-debug.apk` (vẫn cài được).
 
 ## Build tự động trên GitHub Actions
 
-Workflow [`.github/workflows/build.yml`](.github/workflows/build.yml) có 2 job build trên runner riêng:
+Workflow [`.github/workflows/build.yml`](.github/workflows/build.yml) chỉ build **APK Android**
+(bản Windows build thủ công trên máy, xem mục dưới):
 
 | Sự kiện | Việc xảy ra |
 | --- | --- |
-| Push `main` / `master` | Windows: installer + portable. Android: APK. Upload 2 artifact |
+| Push `main` / `master` | Build APK → upload artifact `champions-dex-android` |
 | Pull request | Chỉ check cú pháp + `npm run verify` (không build) |
-| Push tag `v*` | Build cả hai + **tự tạo GitHub Release** kèm `.exe` và `.apk` |
-| Bấm tay | Build cả hai + upload artifact |
+| Push tag `v*` | Build APK + **tự tạo GitHub Release** kèm file `.apk` |
+| Bấm tay (workflow_dispatch) | Build APK + upload artifact |
 
 Tạo bản release:
 
@@ -202,7 +208,7 @@ git tag v0.1.1
 git push origin v0.1.1
 ```
 
-File nằm ở tab **Actions → chọn lần chạy → Artifacts** (`champions-dex-windows`, `champions-dex-android`),
+APK nằm ở tab **Actions → chọn lần chạy → Artifacts** (`champions-dex-android`),
 hoặc tab **Releases** nếu push tag.
 
 Đẩy project lên GitHub lần đầu:
