@@ -165,6 +165,9 @@ Mẹo khi dùng overlay trên điện thoại:
 
 - **Bong bóng**: chạm để mở bảng, kéo để đổi vị trí, **giữ lâu để tắt** overlay.
 - Bảng tra cứu: kéo **thanh tiêu đề** để di chuyển, **−** để ẩn (bong bóng hiện lại), **✕** để tắt.
+- Chọn Pokémon/move: bấm ô chọn → **bàn phím ảo chỉ có chữ cái** (không số, không ký tự lạ) hiện ngay
+  trong khung chọn, không cần bật bàn phím hệ thống; **⌫** xoá, **dấu cách** chèn khoảng trắng,
+  **Xong** chọn kết quả đầu tiên.
 - Không thấy bong bóng/biến mất khi chuyển app: vào Cài đặt → Ứng dụng → Champions Dex → Pin/Battery →
   chọn **Không hạn chế** (một số máy Xiaomi/Oppo/Vivo cần bật thêm “Hiển thị popup khi chạy nền”).
 - Android 13+ nên cho phép **thông báo** để luôn thấy thông báo foreground (giữ overlay không bị kill).

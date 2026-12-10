@@ -1075,7 +1075,7 @@
     requestAnimationFrame(() => {
       const active = $('.picker-item.active', $('pickerList'));
       if (active) active.scrollIntoView({ block: 'center' });
-      input?.focus();
+      if (!IS_MOBILE) input?.focus();
     });
   }
 
@@ -1098,6 +1098,16 @@
     const overlay = $('pickerOverlay');
     if (!overlay) return;
 
+    const search = $('pickerSearch');
+    if (IS_MOBILE && search) {
+      // Chặn bàn phím hệ thống: dùng bàn phím ảo bên dưới thay thế
+      search.readOnly = true;
+      search.setAttribute('inputmode', 'none');
+      search.placeholder = 'Gõ bằng bàn phím bên dưới…';
+      search.addEventListener('focus', () => search.blur());
+    }
+    buildVirtualKeyboard();
+
     $$('.picker-btn').forEach((btn) => {
       btn.addEventListener('click', () => openPicker(btn.dataset.picker));
     });
@@ -1117,6 +1127,60 @@
       const item = e.target.closest('.picker-item');
       if (item) choosePicker(item.dataset.value);
     });
+  }
+
+  /* Bàn phím ảo: chỉ chữ cái + dấu cách + xoá + Xong */
+  const VK_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+
+  function buildVirtualKeyboard() {
+    const kb = $('pickerKeyboard');
+    if (!kb || kb.dataset.ready === '1') return;
+
+    const rows = [
+      VK_ROWS[0].split('').map((c) => ({ label: c, action: 'char' })),
+      VK_ROWS[1].split('').map((c) => ({ label: c, action: 'char' })),
+      [
+        ...VK_ROWS[2].split('').map((c) => ({ label: c, action: 'char' })),
+        { label: '⌫', action: 'back', cls: 'mod' },
+      ],
+      [
+        { label: 'dấu cách', action: 'space', cls: 'mod space' },
+        { label: 'Xong', action: 'done', cls: 'mod done' },
+      ],
+    ];
+
+    kb.innerHTML = rows.map((row) => `<div class="vk-row">${row.map((k) => (
+      `<button type="button" class="vk-key ${k.cls || ''}" data-vk="${k.action}" data-char="${k.action === 'char' ? esc(k.label) : ''}">${esc(k.label)}</button>`
+    )).join('')}</div>`).join('');
+    kb.dataset.ready = '1';
+
+    kb.addEventListener('click', (e) => {
+      const key = e.target.closest('.vk-key');
+      if (!key) return;
+      const action = key.dataset.vk;
+      if (action === 'char') vkType(key.dataset.char);
+      else if (action === 'space') vkType(' ');
+      else if (action === 'back') vkBackspace();
+      else if (action === 'done') {
+        const first = $('.picker-item', $('pickerList'));
+        if (first) choosePicker(first.dataset.value);
+        else closePicker();
+      }
+    });
+  }
+
+  function vkType(ch) {
+    const input = $('pickerSearch');
+    if (!input) return;
+    input.value = (input.value + ch).slice(0, 40);
+    renderPickerList(input.value);
+  }
+
+  function vkBackspace() {
+    const input = $('pickerSearch');
+    if (!input) return;
+    input.value = input.value.slice(0, -1);
+    renderPickerList(input.value);
   }
 
   function syncCalcStats(fillValues = true) {
