@@ -1001,6 +1001,122 @@
     calcEls.move.innerHTML = html;
     if (preferId && state.moveIndex.has(preferId)) calcEls.move.value = preferId;
     else if (known.length) calcEls.move.value = known[0].id;
+    syncPickerLabels();
+  }
+
+  /* ---------------------------------------------------------
+     Picker chọn Pokémon / move (thay popup <select> trên Android)
+     --------------------------------------------------------- */
+
+  let pickerKind = null;
+
+  function calcSelectFor(kind) {
+    if (kind === 'atk') return calcEls.atk;
+    if (kind === 'def') return calcEls.def;
+    return calcEls.move;
+  }
+
+  function syncPickerLabels() {
+    for (const kind of ['atk', 'def', 'move']) {
+      const sel = calcSelectFor(kind);
+      const btn = $(kind === 'atk' ? 'pickAtk' : kind === 'def' ? 'pickDef' : 'pickMove');
+      if (!sel || !btn) continue;
+      const text = $('.picker-text', btn);
+      const opt = sel.selectedOptions && sel.selectedOptions[0];
+      if (text) text.textContent = opt ? opt.textContent.trim() : '— Chọn —';
+    }
+  }
+
+  function renderPickerList(filter = '') {
+    const listEl = $('pickerList');
+    const sel = calcSelectFor(pickerKind);
+    if (!listEl || !sel) return;
+
+    const q = fold(filter);
+    const current = sel.value;
+    const rows = [];
+    let total = 0;
+    const MAX_PICK = 260;
+    for (const opt of sel.options) {
+      if (q && !fold(opt.textContent).includes(q)) continue;
+      total += 1;
+      if (rows.length < MAX_PICK) rows.push(opt);
+    }
+
+    if (!rows.length) {
+      listEl.innerHTML = '<div class="picker-empty">Không tìm thấy — thử tên khác</div>';
+      return;
+    }
+
+    const html = rows.map((opt) => {
+      const active = opt.value === current ? ' active' : '';
+      return `<button type="button" class="picker-item${active}" data-value="${esc(opt.value)}">${esc(opt.textContent.trim())}</button>`;
+    }).join('');
+    const more = total > rows.length
+      ? `<div class="picker-empty">Hiển thị ${rows.length}/${total} — gõ để tìm nhanh hơn</div>`
+      : '';
+    listEl.innerHTML = html + more;
+  }
+
+  function openPicker(kind) {
+    const sel = calcSelectFor(kind);
+    const overlay = $('pickerOverlay');
+    if (!sel || !overlay) return;
+
+    pickerKind = kind;
+    $('pickerTitle').textContent = kind === 'move'
+      ? 'Chọn move'
+      : (kind === 'atk' ? 'Pokémon tấn công' : 'Pokémon phòng thủ');
+    const input = $('pickerSearch');
+    if (input) input.value = '';
+    renderPickerList('');
+    overlay.hidden = false;
+
+    requestAnimationFrame(() => {
+      const active = $('.picker-item.active', $('pickerList'));
+      if (active) active.scrollIntoView({ block: 'center' });
+      input?.focus();
+    });
+  }
+
+  function closePicker() {
+    const overlay = $('pickerOverlay');
+    if (overlay) overlay.hidden = true;
+    pickerKind = null;
+  }
+
+  function choosePicker(value) {
+    const sel = calcSelectFor(pickerKind);
+    if (!sel) return;
+    sel.value = value;
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    syncPickerLabels();
+    closePicker();
+  }
+
+  function setupPickers() {
+    const overlay = $('pickerOverlay');
+    if (!overlay) return;
+
+    $$('.picker-btn').forEach((btn) => {
+      btn.addEventListener('click', () => openPicker(btn.dataset.picker));
+    });
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closePicker();
+    });
+    $('pickerClose')?.addEventListener('click', closePicker);
+    $('pickerSearch')?.addEventListener('input', (e) => renderPickerList(e.target.value));
+    $('pickerSearch')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const first = $('.picker-item', $('pickerList'));
+        if (first) choosePicker(first.dataset.value);
+      }
+    });
+    $('pickerList')?.addEventListener('click', (e) => {
+      const item = e.target.closest('.picker-item');
+      if (item) choosePicker(item.dataset.value);
+    });
   }
 
   function syncCalcStats(fillValues = true) {
@@ -1089,7 +1205,7 @@
     let mod = eff;
     if (stabOn) mod *= 1.5;
     if (crit) mod *= 1.5;
-    if (screen) mod *= 0.5;
+    if (screen) mod *= 2 / 3;
     if (burn) mod *= 0.5;
     mod *= weatherMul;
 
@@ -1129,6 +1245,8 @@
   let queryTimer = 0;
 
   function wireEvents() {
+    setupPickers();
+
     // Android / mobile: ẩn nút desktop, hiện nút overlay nổi
     if (IS_MOBILE) document.body.classList.add('is-mobile');
     if (IS_EMBED) document.body.classList.add('is-embed');
@@ -1345,6 +1463,11 @@
       }
 
       if (e.key === 'Escape') {
+        if (pickerKind) {
+          e.preventDefault();
+          closePicker();
+          return;
+        }
         if (state.view === 'detail') {
           e.preventDefault();
           goBack();

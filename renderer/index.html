@@ -116,20 +116,29 @@
       <section class="view" id="view-calc" hidden>
         <div class="calc">
           <div class="calc-grid two">
-            <label class="field">
+            <div class="field">
               <span>Pokémon tấn công</span>
-              <select id="calcAtk"></select>
-            </label>
-            <label class="field">
+              <button type="button" class="picker-btn" id="pickAtk" data-picker="atk">
+                <span class="picker-text">— Chọn —</span><span class="picker-caret">▾</span>
+              </button>
+              <select id="calcAtk" class="picker-native" tabindex="-1" aria-hidden="true"></select>
+            </div>
+            <div class="field">
               <span>Pokémon phòng thủ</span>
-              <select id="calcDef"></select>
-            </label>
+              <button type="button" class="picker-btn" id="pickDef" data-picker="def">
+                <span class="picker-text">— Chọn —</span><span class="picker-caret">▾</span>
+              </button>
+              <select id="calcDef" class="picker-native" tabindex="-1" aria-hidden="true"></select>
+            </div>
           </div>
 
-          <label class="field">
+          <div class="field">
             <span>Move</span>
-            <select id="calcMove"></select>
-          </label>
+            <button type="button" class="picker-btn" id="pickMove" data-picker="move">
+              <span class="picker-text">— Chọn move —</span><span class="picker-caret">▾</span>
+            </button>
+            <select id="calcMove" class="picker-native" tabindex="-1" aria-hidden="true"></select>
+          </div>
 
           <div class="calc-grid three">
             <label class="field"><span>Level</span><input id="calcLevel" type="number" value="50" min="1" max="100" /></label>
@@ -151,7 +160,7 @@
 
           <div class="toggles">
             <label class="toggle"><input type="checkbox" id="calcCrit" /><span>Chí mạng ×1.5</span></label>
-            <label class="toggle"><input type="checkbox" id="calcScreen" /><span>Song chắn ×0.5</span></label>
+            <label class="toggle"><input type="checkbox" id="calcScreen" /><span>Song chắn ×0.67</span></label>
             <label class="toggle"><input type="checkbox" id="calcBurn" /><span>Bỏng (đòn vật lý) ×0.5</span></label>
             <label class="toggle"><input type="checkbox" id="calcStab" checked /><span>STAB ×1.5</span></label>
           </div>
@@ -186,6 +195,19 @@
     </footer>
 
     <div class="toast" id="toast" hidden></div>
+
+    <!-- ================= Picker (chọn Pokémon / move) ================= -->
+    <div class="picker-overlay" id="pickerOverlay" hidden>
+      <div class="picker-sheet" role="dialog" aria-modal="true">
+        <div class="picker-head">
+          <span class="picker-title" id="pickerTitle">Chọn</span>
+          <button type="button" class="picker-close" id="pickerClose" aria-label="Đóng">✕</button>
+        </div>
+        <input type="search" class="picker-search" id="pickerSearch"
+          placeholder="Tìm theo tên…" autocomplete="off" spellcheck="false" />
+        <div class="picker-list" id="pickerList"></div>
+      </div>
+    </div>
   </div>
 
   <script src="js/typechart.js"></script>

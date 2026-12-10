@@ -100,6 +100,9 @@ Tạo lại icon app: `npm run make:icon`.
 - Chưa tính item, ability, stat stage (có thể sửa tay chỉ số Atk/SpA, Def/SpD, HP).
 - Move có power thay đổi/cố định (Grass Knot, Low Kick, Seismic Toss…) hiển thị **VAR** thay vì số.
 - Move `∞` accuracy nghĩa là luôn trúng.
+- **Song chắn** giảm 1/3 sát thương (hệ số ×2/3), theo cơ chế của Champions — không phải ×0.5 như Gen IX.
+- Ô chọn Pokémon / move dùng **bảng chọn nội bộ** (có ô tìm kiếm) để hoạt động cả trong cửa sổ overlay Android,
+  nơi popup `<select>` mặc định không hiện.
 
 ## Cấu trúc project
 

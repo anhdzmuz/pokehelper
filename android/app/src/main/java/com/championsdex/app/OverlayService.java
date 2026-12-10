@@ -242,9 +242,10 @@ public class OverlayService extends Service {
         bubbleSize = dp(54);
 
         ImageView bubble = new ImageView(this);
-        bubble.setImageResource(R.mipmap.ic_launcher_round);
+        bubble.setImageResource(R.drawable.bubble_ball);
+        bubble.setScaleType(ImageView.ScaleType.FIT_CENTER);
         bubble.setBackgroundResource(R.drawable.bubble_bg);
-        int pad = dp(4);
+        int pad = dp(11);
         bubble.setPadding(pad, pad, pad, pad);
         bubble.setContentDescription("Champions Dex — chạm để mở/đóng bảng tra cứu");
 
