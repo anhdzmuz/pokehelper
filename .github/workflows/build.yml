@@ -1,4 +1,4 @@
-name: Build
+name: Build APK
 
 on:
   push:
@@ -16,71 +16,6 @@ permissions:
   contents: write
 
 jobs:
-  windows:
-    name: Windows build
-    runs-on: windows-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: Cache Electron binaries
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~\AppData\Local\electron\Cache
-            ~\AppData\Local\electron-builder\Cache
-          key: electron-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Syntax check
-        run: |
-          node --check main.js
-          node --check preload.js
-          node --check renderer/js/app.js
-          node --check renderer/js/typechart.js
-          node --check tools/build-data.js
-          node --check tools/build-web.js
-          node --check tools/verify-data.js
-          node --check tools/make-android-icons.js
-
-      - name: Verify data
-        run: npm run verify
-
-      - name: Check tag matches package version
-        if: startsWith(github.ref, 'refs/tags/v')
-        shell: bash
-        run: |
-          tag="${GITHUB_REF_NAME#v}"
-          ver=$(node -p "require('./package.json').version")
-          if [ "$tag" != "$ver" ]; then
-            echo "::error::Tag $tag không khớp version $ver trong package.json"
-            exit 1
-          fi
-
-      - name: Build Windows installers
-        if: github.event_name != 'pull_request'
-        run: npm run dist
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Upload Windows artifacts
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
-        with:
-          name: champions-dex-windows
-          path: release/*.exe
-          if-no-files-found: error
-          retention-days: 14
-
   android:
     name: Android APK
     runs-on: ubuntu-latest
@@ -107,6 +42,25 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Syntax check
+        run: |
+          node --check main.js
+          node --check preload.js
+          node --check renderer/js/app.js
+          node --check renderer/js/typechart.js
+          node --check tools/build-web.js
+          node --check tools/verify-data.js
+
+      - name: Check tag matches package version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          ver=$(node -p "require('./package.json').version")
+          if [ "$tag" != "$ver" ]; then
+            echo "::error::Tag $tag không khớp version $ver trong package.json"
+            exit 1
+          fi
+
       - name: Verify data
         run: npm run verify
 
@@ -122,11 +76,6 @@ jobs:
           yes | sdkmanager --licenses >/dev/null 2>&1
           sdkmanager "platform-tools" "platforms;android-37" "build-tools;36.0.0" >/dev/null 2>&1
           echo "SDK sẵn sàng (AGP tự tải thêm nếu thiếu)"
-
-      - name: Check Android SDK
-        run: |
-          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
-          ls "$ANDROID_SDK_ROOT/platforms" || true
 
       - name: Cache Gradle
         uses: actions/cache@v4
@@ -180,7 +129,7 @@ jobs:
   release:
     name: Publish release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [windows, android]
+    needs: [android]
     runs-on: ubuntu-latest
 
     steps:
@@ -192,7 +141,5 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            dist/**/*.exe
-            dist/**/*.apk
+          files: dist/**/*.apk
           generate_release_notes: true
