@@ -18,9 +18,16 @@ while (versionParts.size() < 3) {
 }
 def computedVersionCode = versionParts[0] * 10000 + versionParts[1] * 100 + versionParts[2]
 
-// Ký release nếu CI truyền keystore qua biến môi trường; ngược lại build debug
-def keystorePath = System.getenv('ANDROID_KEYSTORE_PATH')
-def hasKeystore = keystorePath != null && !keystorePath.trim().isEmpty() && file(keystorePath).exists()
+// Khóa ký CỐ ĐỊNH nằm trong repo (android/keystore.properties + keystore/).
+// Mọi bản build — máy local hay GitHub Actions — đều dùng cùng một khóa,
+// nên cài bản mới sẽ là "cập nhật" thay vì bắt gỡ app.
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+def fixedStoreFile = keystoreProps['storeFile'] ? rootProject.file(keystoreProps['storeFile']) : null
+def hasFixedKeystore = fixedStoreFile != null && fixedStoreFile.exists()
 
 android {
     namespace = "com.championsdex.app"
@@ -39,21 +46,34 @@ android {
     }
 
     signingConfigs {
+        debug {
+            if (hasFixedKeystore) {
+                storeFile fixedStoreFile
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
         release {
-            if (hasKeystore) {
-                storeFile file(keystorePath)
-                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
-                keyAlias System.getenv('ANDROID_KEY_ALIAS')
-                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+            if (hasFixedKeystore) {
+                storeFile fixedStoreFile
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
             }
         }
     }
 
     buildTypes {
+        debug {
+            if (hasFixedKeystore) {
+                signingConfig signingConfigs.debug
+            }
+        }
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            if (hasKeystore) {
+            if (hasFixedKeystore) {
                 signingConfig signingConfigs.release
             }
         }

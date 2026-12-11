@@ -20,9 +20,6 @@ jobs:
     name: Android APK
     runs-on: ubuntu-latest
 
-    env:
-      KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -83,9 +80,8 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties') }}
 
-      - name: Decode keystore
-        if: env.KEYSTORE_B64 != ''
-        run: echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+      - name: Check signing keystore
+        run: test -f android/keystore/champions-dex.jks && test -f android/keystore.properties
 
       - name: Build debug APK
         working-directory: android
@@ -93,15 +89,10 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - name: Build release APK (có keystore)
-        if: env.KEYSTORE_B64 != ''
-        working-directory: android
-        env:
-          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/release.keystore
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew assembleRelease --no-daemon
+      - name: Show APK signature
+        run: |
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$apksigner" verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | head -5
 
       - name: Collect APKs
         run: |
@@ -109,9 +100,6 @@ jobs:
           ver=$(node -p "require('./package.json').version")
           if [ -f android/app/build/outputs/apk/debug/app-debug.apk ]; then
             cp android/app/build/outputs/apk/debug/app-debug.apk "apk/Champions-Dex-${ver}-debug.apk"
-          fi
-          if [ -f android/app/build/outputs/apk/release/app-release.apk ]; then
-            cp android/app/build/outputs/apk/release/app-release.apk "apk/Champions-Dex-${ver}.apk"
           fi
           ls -lh apk
           test -n "$(ls -A apk)"

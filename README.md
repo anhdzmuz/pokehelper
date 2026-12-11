@@ -41,6 +41,9 @@ Trên điện thoại: mở app → bấm nút Overlay → cấp quyền **“Hi
 Bảng tra cứu mở ra; bấm **−** để thu nhỏ thành bong bóng ở mép phải màn hình.
 Android tối thiểu 8.0 (API 26).
 
+Cập nhật: tải APK mới rồi cài đè (Android hiện **Cập nhật**); không cần gỡ app.
+Chỉ lần đầu chuyển từ bản 0.1.0 (khóa ký tạm) mới phải gỡ một lần.
+
 ## Dùng overlay trên điện thoại
 
 - **Bong bóng**: chạm để mở bảng, kéo để đổi vị trí, **giữ lâu để tắt** overlay.
@@ -59,25 +62,20 @@ Android tối thiểu 8.0 (API 26).
   chọn **Không hạn chế** (một số máy Xiaomi/Oppo/Vivo cần bật thêm “Hiển thị popup khi chạy nền”).
 - Android 13+ nên cho phép **thông báo** để luôn thấy thông báo foreground (giữ overlay không bị kill).
 
-## Ký bản release (tuỳ chọn)
+## Chữ ký &amp; cập nhật APK
 
-Tạo keystore rồi thêm 4 secrets vào repo GitHub:
+APK được ký bằng một **khóa cố định** nằm trong repo (`android/keystore.properties` +
+`android/keystore/champions-dex.jks`), dùng chung cho cả build trên máy và trên GitHub Actions:
 
-```bash
-keytool -genkeypair -v -keystore release.keystore -alias champions \
-  -keyalg RSA -keysize 2048 -validity 10000
-base64 -w0 release.keystore    # dán vào secret ANDROID_KEYSTORE_BASE64 (Windows: [Convert]::ToBase64String(...))
-```
+- Có bản mới → tải APK → **cài đè**. Android hiện **“Cập nhật”**, không bắt gỡ app.
+- `versionCode` tự tính từ `version` trong `package.json` (`0.1.1` → `10001`), nên bản sau luôn
+  lớn hơn hoặc bằng bản trước khi bạn tăng version.
+- **Một lần duy nhất**: nếu đang cài bản cũ ký bằng khóa debug tạm (bản 0.1.0 trở về trước),
+  lần này vẫn phải **gỡ app 1 lần**. Từ 0.1.1 trở đi cài đè bình thường.
+- Không đổi `applicationId` (`com.championsdex.app`) — đổi là không cập nhật được nữa.
 
-| Secret | Nội dung |
-| --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | file keystore mã hoá base64 |
-| `ANDROID_KEYSTORE_PASSWORD` | mật khẩu keystore |
-| `ANDROID_KEY_ALIAS` | alias (vd `champions`) |
-| `ANDROID_KEY_PASSWORD` | mật khẩu key |
-
-Có đủ secrets → workflow build thêm `Champions-Dex-<version>.apk` (release, đã ký).
-Không có → chỉ build `-debug.apk` (vẫn cài được).
+⚠️ Repo public nên khóa ký cũng công khai. Chỉ phù hợp app cá nhân (không đăng nhập, không thanh toán).
+Muốn giấu khóa: chuyển `keystore.properties` + file `.jks` sang GitHub Secrets rồi bỏ khỏi repo.
 
 ## Build tự động trên GitHub Actions
 

@@ -23,6 +23,8 @@ android/app/src/main/assets/capacitor.config.json
 android/app/src/main/assets/capacitor.plugins.json
 *.keystore
 *.jks
+# Ngoại lệ: khóa ký cố định của app (bắt buộc để cài đè / cập nhật được)
+!android/keystore/*.jks
 
 # OS / editor
 .DS_Store
