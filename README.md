@@ -19,6 +19,8 @@ kèm **bong bóng nổi trên game** để tra cứu mà không cần thoát gam
 - **Overlay nổi** — bong bóng tròn trên game, chạm để mở/đóng bảng tra cứu, kéo để di chuyển.
 - **Bàn phím ảo cho mọi ô cần gõ** — ô tìm kiếm và cả 5 ô số trong Calc (Level, số lần đánh, Atk/SpA, Def/SpD, HP);
   có hàng số, không cần bật bàn phím hệ thống.
+- **Giao diện sáng / tối** — nút ☀/☾ trên thanh công cụ, lưu lựa chọn cho lần mở sau.
+- **Độ mờ bảng overlay** — thanh kéo trong overlay để nhìn xuyên qua game, lưu lại giữa các lần mở.
 - **Dữ liệu nhúng sẵn** trong APK, không cần mạng.
 
 ## Cài đặt / build APK
@@ -48,6 +50,8 @@ Android tối thiểu 8.0 (API 26).
   không cần bật bàn phím hệ thống; **⌫** xoá, **dấu cách** chèn khoảng trắng, **Xong** chọn kết quả đầu tiên.
 - Ô tìm kiếm và các ô số trong tab Tính sát thương cũng dùng **bàn phím ảo** (bàn phím hệ thống bị chặn),
   nên gõ được cả chữ lẫn số ngay trên overlay.
+- **Công cụ nhanh** (ngay dưới thanh tiêu đề): nút **☀/☾** đổi giao diện sáng/tối; thanh kéo **độ mờ**
+  chỉnh cả bảng overlay trong suốt để thấy game phía sau (30%–100%). Cả hai được lưu lại.
 - **Xoay ngang**: bảng tra cứu tự mở rộng gần hết màn hình, bàn phím ảo chuyển thành một ô riêng
   bên phải, danh sách bên trái để không bị che.
 - Thông báo foreground (có nút **Tắt overlay**) để Android không kill overlay.
@@ -105,7 +109,8 @@ APK chỉ chứa `www/` (renderer + data + icons).
 
 - Chỉ số tự điền theo **Champions**: **32 SP** (tối đa) vào Atk/SpA hoặc Def/SpD phù hợp, nature **+10%**;
   HP nhận 32 SP (HP không có nature). Công thức: HP = base + SP + 75; stat khác = (base + SP + 20) × nature.
-- **Thời tiết**: nắng ×1.5 cho Fire / ×0.5 cho Water; mưa ngược lại.
+- **Thời tiết**: nắng ×1.5 cho Fire / ×0.5 cho Water; mưa ngược lại; **tuyết** tăng Def của Pokémon hệ Ice
+  ×1.5 với đòn vật lý (Gen IX), nên giảm sát thương vật lý vào hệ Ice.
 - **Sàn (terrain)**: move cùng hệ được ×1.3 — Sân Điện (Electric), Sân Cỏ (Grass), Sân Tâm linh (Psychic),
   Sân Sương mù (Fairy).
 - Chưa tính item, ability, stat stage (có thể sửa tay chỉ số Atk/SpA, Def/SpD, HP).

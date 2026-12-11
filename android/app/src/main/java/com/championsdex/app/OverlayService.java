@@ -169,6 +169,45 @@ public class OverlayService extends Service {
         }
     }
 
+    /* ==================== tuỳ chọn hiển thị (JS bridge) ==================== */
+
+    /** Độ mờ của cả cửa sổ bảng overlay (0.3 – 1.0). */
+    void applyOverlayOpacity(float value) {
+        if (panelParams == null) return;
+        panelParams.alpha = Math.min(1f, Math.max(0.3f, value));
+        if (panelVisible && overlayView != null) {
+            try {
+                windowManager.updateViewLayout(overlayView, panelParams);
+            } catch (Exception ignored) {
+                // view đã bị gỡ
+            }
+        }
+    }
+
+    /** Đổi màu thanh tiêu đề + nền khung theo giao diện sáng/tối của web. */
+    void applyOverlayTheme(boolean light) {
+        if (overlayView == null) return;
+        View header = overlayView.findViewById(R.id.overlay_header);
+        if (header != null) {
+            header.setBackgroundColor(light ? 0xFFF2F5FB : 0xF2141926);
+        }
+        TextView title = overlayView.findViewById(R.id.overlay_title);
+        if (title != null) {
+            title.setTextColor(light ? 0xFFB07D00 : 0xFFFFCB3D);
+        }
+        int actionColor = light ? 0xFF5A6577 : 0xFFA3ADC4;
+        TextView min = overlayView.findViewById(R.id.overlay_min);
+        TextView close = overlayView.findViewById(R.id.overlay_close);
+        if (min != null) min.setTextColor(actionColor);
+        if (close != null) close.setTextColor(actionColor);
+        try {
+            overlayView.setBackgroundResource(
+                light ? R.drawable.overlay_bg_light : R.drawable.overlay_bg);
+        } catch (Exception ignored) {
+            // giữ nền cũ nếu thiếu drawable
+        }
+    }
+
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
@@ -225,6 +264,8 @@ public class OverlayService extends Service {
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setMediaPlaybackRequiresUserGesture(true);
+
+        webView.addJavascriptInterface(new OverlayBridge(this), "AndroidOverlay");
 
         webView.setBackgroundColor(Color.TRANSPARENT);
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);

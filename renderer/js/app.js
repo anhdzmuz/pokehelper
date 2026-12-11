@@ -51,6 +51,75 @@
     return Number.isFinite(n) ? n : null;
   };
 
+  /* ---------------------------------------------------------
+     Tuỳ chọn giao diện: sáng/tối + độ mờ bảng overlay
+     --------------------------------------------------------- */
+
+  const PREF_THEME = 'cd-theme';
+  const PREF_OPACITY = 'cd-opacity';
+  const overlayBridge = () => window.AndroidOverlay || null;
+
+  function readPref(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+
+  function writePref(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* bỏ qua */ }
+  }
+
+  function applyTheme(light, persist = true) {
+    document.body.classList.toggle('theme-light', light);
+    const btn = $('btnTheme');
+    if (btn) {
+      btn.setAttribute('aria-pressed', light ? 'true' : 'false');
+      btn.title = light ? 'Chuyển giao diện tối' : 'Chuyển giao diện sáng';
+    }
+    const bridge = overlayBridge();
+    if (bridge && bridge.setTheme) {
+      try { bridge.setTheme(light); } catch { /* bỏ qua */ }
+    }
+    const main = androidBridge();
+    if (main && main.setTheme) {
+      try { main.setTheme(light); } catch { /* bỏ qua */ }
+    }
+    if (persist) writePref(PREF_THEME, light ? 'light' : 'dark');
+  }
+
+  function applyAppOpacity(value, persist = true) {
+    const v = clamp(Number(value) || 1, 0.3, 1);
+    const slider = $('appOpacity');
+    const label = $('appOpacityVal');
+    if (slider) slider.value = String(Math.round(v * 100));
+    if (label) label.textContent = `${Math.round(v * 100)}%`;
+    const bridge = overlayBridge();
+    if (bridge && bridge.setOpacity) {
+      try { bridge.setOpacity(v); } catch { /* bỏ qua */ }
+    } else if (IS_EMBED) {
+      const app = $('app');
+      if (app) app.style.opacity = v >= 0.995 ? '' : String(v);
+    }
+    if (persist) writePref(PREF_OPACITY, String(v));
+  }
+
+  function setupQuickTools() {
+    $('btnTheme')?.addEventListener('click', () => {
+      applyTheme(!document.body.classList.contains('theme-light'));
+    });
+    const slider = $('appOpacity');
+    if (slider) {
+      const onInput = (e) => applyAppOpacity(Number(e.target.value) / 100);
+      slider.addEventListener('input', onInput);
+      slider.addEventListener('change', onInput);
+    }
+
+    applyTheme(readPref(PREF_THEME) === 'light', false);
+    const savedOpacity = readPref(PREF_OPACITY);
+    if (savedOpacity) applyAppOpacity(Number(savedOpacity), false);
+  }
+
+  // Áp dụng sớm để không bị nháy màu khi mở app
+  applyTheme(readPref(PREF_THEME) === 'light', false);
+
   const CAT_LABEL = { physical: 'Vật lý', special: 'Đặc biệt', status: 'Trạng thái', unknown: 'Chưa rõ' };
   const CAT_SHORT = { physical: 'PHYS', special: 'SPEC', status: 'STATUS', unknown: '—' };
 
@@ -1446,7 +1515,19 @@
     } else if (weather === 'rain') {
       if (move.type === 'water') { weatherMul = 1.5; weatherNote = ' · mưa'; }
       else if (move.type === 'fire') { weatherMul = 0.5; weatherNote = ' · mưa'; }
+    } else if (weather === 'snow') {
+      // Gen IX: tuyết tăng Def của Pokémon hệ Ice ×1.5 (chỉ đòn vật lý)
+      if (move.category === 'physical' && (defender?.types || []).includes('ice')) {
+        weatherNote = ' · tuyết (Def Ice ×1.5)';
+      } else {
+        weatherNote = ' · tuyết';
+      }
     }
+
+    // Tuyết: Def hiệu dụng của Pokémon hệ Ice ×1.5 với đòn vật lý
+    const defUsed = (weather === 'snow' && move.category === 'physical' && (defender?.types || []).includes('ice'))
+      ? Math.floor(def * 1.5)
+      : def;
 
     const terrain = calcEls.terrain?.value || 'none';
     const terrainInfo = TERRAIN_INFO[terrain] || null;
@@ -1458,7 +1539,7 @@
     }
 
     const base = Math.floor(
-      (Math.floor((2 * level) / 5 + 2) * move.power * atk) / def / 50,
+      (Math.floor((2 * level) / 5 + 2) * move.power * atk) / defUsed / 50,
     ) + 2;
 
     let mod = eff;
@@ -1507,6 +1588,7 @@
     setupPickers();
     setupAppKeyboard();
     setupVirtualInputs();
+    setupQuickTools();
 
     // Android / mobile: ẩn nút desktop, hiện nút overlay nổi
     if (IS_MOBILE) document.body.classList.add('is-mobile');

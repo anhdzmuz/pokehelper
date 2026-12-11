@@ -59,6 +59,16 @@ public class MainActivity extends BridgeActivity {
         }
     }
 
+    /** Đổi màu thanh trạng thái/điều hướng theo giao diện sáng/tối của web. */
+    void applyTheme(boolean light) {
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+            .setAppearanceLightStatusBars(light);
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+            .setAppearanceLightNavigationBars(light);
+        getWindow().getDecorView().setBackgroundColor(
+            light ? Color.parseColor("#EEF2F9") : Color.parseColor("#080A11"));
+    }
+
     /** Bật / tắt cửa sổ nổi. Gọi từ web qua window.Android.toggleOverlay(). */
     void toggleOverlay() {
         if (OverlayService.isRunning) {

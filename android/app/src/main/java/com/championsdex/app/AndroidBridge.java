@@ -26,4 +26,9 @@ public class AndroidBridge {
         activity.runOnUiThread(() -> activity.stopService(
             new android.content.Intent(activity, OverlayService.class)));
     }
+
+    @JavascriptInterface
+    public void setTheme(boolean light) {
+        activity.runOnUiThread(() -> activity.applyTheme(light));
+    }
 }
