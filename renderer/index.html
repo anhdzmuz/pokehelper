@@ -10,6 +10,7 @@
 </head>
 <body>
   <div class="app" id="app">
+    <div class="app-main" id="appMain">
 
     <!-- ================= Thanh tiêu đề (kéo cửa sổ) ================= -->
     <header class="titlebar" id="titlebar">
@@ -117,14 +118,32 @@
 
           <div class="calc-grid three">
             <label class="field"><span>Level</span><input id="calcLevel" type="number" value="50" min="1" max="100" /></label>
-            <label class="field"><span>Thời tiết</span>
-              <select id="calcWeather">
+            <div class="field">
+              <span>Thời tiết</span>
+              <button type="button" class="picker-btn" id="pickWeather" data-picker="weather">
+                <span class="picker-text">Bình thường</span><span class="picker-caret">▾</span>
+              </button>
+              <select id="calcWeather" class="picker-native" tabindex="-1" aria-hidden="true">
                 <option value="none">Bình thường</option>
                 <option value="sun">Nắng</option>
                 <option value="rain">Mưa</option>
               </select>
-            </label>
+            </div>
             <label class="field"><span>Số lần đánh</span><input id="calcHits" type="number" value="1" min="1" max="10" /></label>
+          </div>
+
+          <div class="field">
+            <span>Sân (terrain)</span>
+            <button type="button" class="picker-btn" id="pickTerrain" data-picker="terrain">
+              <span class="picker-text">Không có</span><span class="picker-caret">▾</span>
+            </button>
+            <select id="calcTerrain" class="picker-native" tabindex="-1" aria-hidden="true">
+              <option value="none">Không có</option>
+              <option value="electric">Sân Điện</option>
+              <option value="grassy">Sân Cỏ</option>
+              <option value="psychic">Sân Tâm linh</option>
+              <option value="misty">Sân Sương mù</option>
+            </select>
           </div>
 
           <div class="calc-grid three">
@@ -153,8 +172,9 @@
           </div>
 
           <p class="calc-note">
-            Chỉ số được điền tự động (IV 31 · EV 0 · nature trung tính) — bạn có thể sửa tay.
-            Công thức theo chuẩn Gen IX, chưa tính item / ability / stat stage.
+            Chỉ số tự động: <b>32 SP</b> vào Atk/SpA (hoặc Def/SpD) phù hợp, nature <b>+10%</b>; HP 32 SP.
+            Công thức Champions: HP = base + SP + 75; stat khác = (base + SP + 20) × nature.
+            Chưa tính item / ability / stat stage — bạn có thể sửa tay.
           </p>
         </div>
       </section>
@@ -167,6 +187,9 @@
         <span id="dataInfo">Đang tải dữ liệu…</span>
       </div>
     </footer>
+    </div>
+
+    <div class="kb" id="appKeyboard" hidden></div>
 
     <div class="toast" id="toast" hidden></div>
 

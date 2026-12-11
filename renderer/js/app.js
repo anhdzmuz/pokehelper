@@ -800,6 +800,7 @@
   function showTab(tab, reset = true) {
     state.tab = tab;
     if (reset) {
+      hideAppKeyboard();
       state.view = 'list';
       state.currentMoveId = null;
       state.currentMonId = null;
@@ -926,7 +927,7 @@
   function cacheCalcEls() {
     Object.assign(calcEls, {
       atk: $('calcAtk'), def: $('calcDef'), move: $('calcMove'),
-      level: $('calcLevel'), weather: $('calcWeather'), hits: $('calcHits'),
+      level: $('calcLevel'), weather: $('calcWeather'), terrain: $('calcTerrain'), hits: $('calcHits'),
       atkStat: $('calcAtkStat'), defStat: $('calcDefStat'), hp: $('calcHp'),
       crit: $('calcCrit'), screen: $('calcScreen'), burn: $('calcBurn'), stab: $('calcStab'),
       lblAtk: $('lblAtkStat'), lblDef: $('lblDefStat'),
@@ -935,10 +936,17 @@
     });
   }
 
-  function statAtLevel(base, level, isHp = false) {
+  /* Công thức Champions (Lv.50): HP = base + SP + 75; stat khác = (base + SP + 20) × nature.
+     Tối đa 32 SP mỗi chỉ số (66 SP tổng) · nature ×1.1 cho chỉ số mạnh.
+     Dùng công thức chung để vẫn tôn trọng ô Level, ở Lv.50 cho kết quả trùng công thức trên. */
+  const CALC_SP = 32;
+  const NATURE_BOOST = 1.1;
+
+  function statAtLevel(base, level, isHp = false, sp = 0, nature = 1) {
     if (!base) return 0;
     const core = Math.floor(((2 * base + 31) * level) / 100);
-    return isHp ? core + level + 10 : core + 5;
+    if (isHp) return core + level + 10 + sp;
+    return Math.floor((core + 5 + sp) * nature);
   }
 
   function selectedMon(select) {
@@ -1011,13 +1019,20 @@
   function calcSelectFor(kind) {
     if (kind === 'atk') return calcEls.atk;
     if (kind === 'def') return calcEls.def;
+    if (kind === 'weather') return calcEls.weather;
+    if (kind === 'terrain') return calcEls.terrain;
     return calcEls.move;
   }
 
+  const PICKER_BTN = {
+    atk: 'pickAtk', def: 'pickDef', move: 'pickMove',
+    weather: 'pickWeather', terrain: 'pickTerrain',
+  };
+
   function syncPickerLabels() {
-    for (const kind of ['atk', 'def', 'move']) {
+    for (const kind of ['atk', 'def', 'move', 'weather', 'terrain']) {
       const sel = calcSelectFor(kind);
-      const btn = $(kind === 'atk' ? 'pickAtk' : kind === 'def' ? 'pickDef' : 'pickMove');
+      const btn = $(PICKER_BTN[kind]);
       if (!sel || !btn) continue;
       const text = $('.picker-text', btn);
       const opt = sel.selectedOptions && sel.selectedOptions[0];
@@ -1062,9 +1077,12 @@
     if (!sel || !overlay) return;
 
     pickerKind = kind;
-    $('pickerTitle').textContent = kind === 'move'
-      ? 'Chọn move'
-      : (kind === 'atk' ? 'Pokémon tấn công' : 'Pokémon phòng thủ');
+    const title = {
+      atk: 'Pokémon tấn công', def: 'Pokémon phòng thủ', move: 'Chọn move',
+      weather: 'Thời tiết', terrain: 'Sân (terrain)',
+    }[kind] || 'Chọn';
+    $('pickerTitle').textContent = title;
+    hideAppKeyboard();
     const input = $('pickerSearch');
     if (input) input.value = '';
     renderPickerList('');
@@ -1127,29 +1145,53 @@
     });
   }
 
-  /* Bàn phím ảo: chỉ chữ cái + dấu cách + xoá + Xong */
-  const VK_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+  /* Bàn phím ảo: chữ cái + số + dấu cách + xoá + Xong */
+  const VK_ROWS = ['1234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+
+  function vkKeyHTML(k) {
+    const key = typeof k === 'string' ? { label: k, action: 'char' } : k;
+    const ch = key.action === 'char' ? (key.char || key.label) : '';
+    return `<button type="button" class="vk-key ${key.cls || ''}" data-vk="${key.action}" data-char="${esc(ch)}">${esc(key.label)}</button>`;
+  }
+
+  function vkRowHTML(row, cls = '') {
+    return `<div class="vk-row ${cls}">${row.map(vkKeyHTML).join('')}</div>`;
+  }
+
+  function vkTextRowsHTML() {
+    return [
+      vkRowHTML(VK_ROWS[0].split('')),
+      vkRowHTML(VK_ROWS[1].split('')),
+      vkRowHTML(VK_ROWS[2].split('')),
+      vkRowHTML([
+        ...VK_ROWS[3].split(''),
+        { label: '⌫', action: 'back', cls: 'mod' },
+      ]),
+      vkRowHTML([
+        { label: 'dấu cách', action: 'space', cls: 'mod space' },
+        { label: 'Xong', action: 'done', cls: 'mod done' },
+      ]),
+    ].join('');
+  }
+
+  function vkNumberRowsHTML() {
+    return [
+      vkRowHTML(['1', '2', '3'], 'num'),
+      vkRowHTML(['4', '5', '6'], 'num'),
+      vkRowHTML(['7', '8', '9'], 'num'),
+      vkRowHTML([
+        { label: '⌫', action: 'back', cls: 'mod' },
+        { label: '0', action: 'char' },
+        { label: 'Xong', action: 'done', cls: 'mod done' },
+      ], 'num'),
+    ].join('');
+  }
 
   function buildVirtualKeyboard() {
     const kb = $('pickerKeyboard');
     if (!kb || kb.dataset.ready === '1') return;
 
-    const rows = [
-      VK_ROWS[0].split('').map((c) => ({ label: c, action: 'char' })),
-      VK_ROWS[1].split('').map((c) => ({ label: c, action: 'char' })),
-      [
-        ...VK_ROWS[2].split('').map((c) => ({ label: c, action: 'char' })),
-        { label: '⌫', action: 'back', cls: 'mod' },
-      ],
-      [
-        { label: 'dấu cách', action: 'space', cls: 'mod space' },
-        { label: 'Xong', action: 'done', cls: 'mod done' },
-      ],
-    ];
-
-    kb.innerHTML = rows.map((row) => `<div class="vk-row">${row.map((k) => (
-      `<button type="button" class="vk-key ${k.cls || ''}" data-vk="${k.action}" data-char="${k.action === 'char' ? esc(k.label) : ''}">${esc(k.label)}</button>`
-    )).join('')}</div>`).join('');
+    kb.innerHTML = vkTextRowsHTML();
     kb.dataset.ready = '1';
 
     kb.addEventListener('click', (e) => {
@@ -1181,6 +1223,144 @@
     renderPickerList(input.value);
   }
 
+  /* ---------------------------------------------------------
+     Bàn phím ảo dùng chung: tìm kiếm + các ô số trong Calc
+     (mobile chặn bàn phím hệ thống, mọi thao tác gõ đều qua đây)
+     --------------------------------------------------------- */
+
+  let appKbTarget = null;
+  let appKbFresh = false;
+
+  function kbInsertText(el, text) {
+    if (!el) return;
+    const value = el.value || '';
+    let start = el.selectionStart;
+    let end = el.selectionEnd;
+    if (typeof start !== 'number' || typeof end !== 'number') {
+      start = value.length;
+      end = value.length;
+    }
+    let next = value.slice(0, start) + text + value.slice(end);
+    if (el.type === 'number') {
+      next = next.replace(/[^\d]/g, '').slice(0, 4);
+    } else if (el.maxLength > 0) {
+      next = next.slice(0, el.maxLength);
+    }
+    el.value = next;
+    if (el.type !== 'number') {
+      const pos = Math.min(next.length, start + text.length);
+      try { el.setSelectionRange(pos, pos); } catch { /* bỏ qua */ }
+    }
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function kbBackspace(el) {
+    if (!el) return;
+    const value = el.value || '';
+    let start = el.selectionStart;
+    let end = el.selectionEnd;
+    if (typeof start !== 'number' || typeof end !== 'number') {
+      start = value.length;
+      end = value.length;
+    }
+    if (start === end && start > 0) start -= 1;
+    el.value = value.slice(0, start) + value.slice(end);
+    if (el.type !== 'number') {
+      try { el.setSelectionRange(start, start); } catch { /* bỏ qua */ }
+    }
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function openAppKeyboard(input, mode = 'text') {
+    const kb = $('appKeyboard');
+    if (!kb || !input) return;
+    const wasHidden = kb.hidden;
+    if (appKbTarget && appKbTarget !== input) appKbTarget.classList.remove('kb-active');
+    const switching = appKbTarget !== input;
+    appKbTarget = input;
+    const sign = mode === 'number' ? 'number' : 'text';
+    if (kb.dataset.mode !== sign) {
+      kb.innerHTML = sign === 'number' ? vkNumberRowsHTML() : vkTextRowsHTML();
+      kb.dataset.mode = sign;
+    }
+    kb.hidden = false;
+    // Ô số: lần gõ đầu tiên thay thế giá trị cũ (giống select-all trên mobile)
+    appKbFresh = sign === 'number' && (switching || wasHidden);
+    input.classList.add('kb-active');
+    const len = (input.value || '').length;
+    try { input.setSelectionRange(len, len); } catch { /* ô số không hỗ trợ */ }
+  }
+
+  function hideAppKeyboard() {
+    const kb = $('appKeyboard');
+    if (kb) kb.hidden = true;
+    if (appKbTarget) {
+      appKbTarget.classList.remove('kb-active');
+      try { appKbTarget.blur(); } catch { /* bỏ qua */ }
+    }
+    appKbTarget = null;
+    appKbFresh = false;
+  }
+
+  function setupAppKeyboard() {
+    const kb = $('appKeyboard');
+    if (!kb || kb.dataset.ready === '1') return;
+    kb.dataset.ready = '1';
+
+    kb.addEventListener('click', (e) => {
+      const key = e.target.closest('.vk-key');
+      if (!key || !appKbTarget) return;
+      const action = key.dataset.vk;
+      if (action === 'char' || action === 'space') {
+        if (appKbFresh && appKbTarget.type === 'number') {
+          appKbTarget.value = '';
+        }
+        appKbFresh = false;
+        kbInsertText(appKbTarget, action === 'space' ? ' ' : key.dataset.char);
+      } else if (action === 'back') {
+        if (appKbFresh) {
+          appKbTarget.value = '';
+          appKbFresh = false;
+          appKbTarget.dispatchEvent(new Event('input', { bubbles: true }));
+        } else {
+          kbBackspace(appKbTarget);
+        }
+      } else if (action === 'done') {
+        const target = appKbTarget;
+        if (target.type === 'number') {
+          target.dispatchEvent(new Event('change', { bubbles: true }));
+        } else if (target === $('search')) {
+          clearTimeout(queryTimer);
+          setQuery(target.value);
+        }
+        target.blur();
+        hideAppKeyboard();
+      }
+    });
+  }
+
+  /* Trên mobile: mọi ô cần gõ đều readonly + inputmode=none,
+     chạm vào là mở bàn phím ảo thay cho bàn phím hệ thống. */
+  function setupVirtualInputs() {
+    if (!IS_MOBILE) return;
+    const search = $('search');
+    if (search) {
+      search.readOnly = true;
+      search.setAttribute('inputmode', 'none');
+      const open = () => openAppKeyboard(search, 'text');
+      search.addEventListener('focus', open);
+      search.addEventListener('click', open);
+    }
+    for (const el of [calcEls.level, calcEls.hits, calcEls.atkStat, calcEls.defStat, calcEls.hp]) {
+      if (!el) continue;
+      el.readOnly = true;
+      el.setAttribute('inputmode', 'none');
+      const open = () => openAppKeyboard(el, 'number');
+      el.addEventListener('focus', open);
+      el.addEventListener('click', open);
+    }
+  }
+
   function syncCalcStats(fillValues = true) {
     const attacker = selectedMon(calcEls.atk);
     const defender = selectedMon(calcEls.def);
@@ -1196,15 +1376,23 @@
     if (fillValues) {
       if (attacker) {
         const base = useAtk ? attacker.baseStats.atk : attacker.baseStats.spa;
-        calcEls.atkStat.value = statAtLevel(base, level);
+        calcEls.atkStat.value = statAtLevel(base, level, false, CALC_SP, NATURE_BOOST);
       }
       if (defender) {
         const base = useDef ? defender.baseStats.def : defender.baseStats.spd;
-        calcEls.defStat.value = statAtLevel(base, level);
-        calcEls.hp.value = statAtLevel(defender.baseStats.hp, level, true);
+        calcEls.defStat.value = statAtLevel(base, level, false, CALC_SP, NATURE_BOOST);
+        calcEls.hp.value = statAtLevel(defender.baseStats.hp, level, true, CALC_SP);
       }
     }
   }
+
+  /* Sân (terrain) Gen IX: move cùng hệ được ×1.3. */
+  const TERRAIN_INFO = {
+    electric: { type: 'electric', label: 'sàn Điện' },
+    grassy: { type: 'grass', label: 'sàn Cỏ' },
+    psychic: { type: 'psychic', label: 'sàn Tâm linh' },
+    misty: { type: 'fairy', label: 'sàn Sương mù' },
+  };
 
   function runCalc() {
     if (!calcEls.outDmg) return;
@@ -1260,6 +1448,15 @@
       else if (move.type === 'fire') { weatherMul = 0.5; weatherNote = ' · mưa'; }
     }
 
+    const terrain = calcEls.terrain?.value || 'none';
+    const terrainInfo = TERRAIN_INFO[terrain] || null;
+    let terrainMul = 1;
+    let terrainNote = '';
+    if (terrainInfo && move.type === terrainInfo.type) {
+      terrainMul = 1.3;
+      terrainNote = ` · ${terrainInfo.label}`;
+    }
+
     const base = Math.floor(
       (Math.floor((2 * level) / 5 + 2) * move.power * atk) / def / 50,
     ) + 2;
@@ -1269,7 +1466,7 @@
     if (crit) mod *= 1.5;
     if (screen) mod *= 2 / 3;
     if (burn) mod *= 0.5;
-    mod *= weatherMul;
+    mod *= weatherMul * terrainMul;
 
     const dmgMax = Math.max(1, Math.floor(base * mod));
     const dmgMin = Math.max(1, Math.floor(dmgMax * 0.85));
@@ -1279,7 +1476,7 @@
     const pctMax = (totalMax / hp) * 100;
 
     calcEls.outDmg.textContent = hits > 1 ? `${totalMin}–${totalMax}` : (dmgMin === dmgMax ? `${dmgMax}` : `${dmgMin}–${dmgMax}`);
-    calcEls.outSub.textContent = `${attacker?.name || 'Attacker'} → ${defender?.name || 'Defender'} · ${move.name}${hits > 1 ? ` ×${hits}` : ''}${weatherNote}`;
+    calcEls.outSub.textContent = `${attacker?.name || 'Attacker'} → ${defender?.name || 'Defender'} · ${move.name}${hits > 1 ? ` ×${hits}` : ''}${weatherNote}${terrainNote}`;
     calcEls.outPct.textContent = `${Math.round(pctMin)}–${Math.round(pctMax)}%`;
     calcEls.hpFill.style.width = `${clamp(pctMax, 0, 100)}%`;
 
@@ -1308,6 +1505,8 @@
 
   function wireEvents() {
     setupPickers();
+    setupAppKeyboard();
+    setupVirtualInputs();
 
     // Android / mobile: ẩn nút desktop, hiện nút overlay nổi
     if (IS_MOBILE) document.body.classList.add('is-mobile');
@@ -1461,12 +1660,15 @@
       syncCalcStats(true);
       runCalc();
     });
-    for (const el of [calcEls.level, calcEls.weather, calcEls.hits, calcEls.atkStat, calcEls.defStat, calcEls.hp]) {
+    for (const el of [calcEls.level, calcEls.weather, calcEls.terrain, calcEls.hits, calcEls.atkStat, calcEls.defStat, calcEls.hp]) {
       el.addEventListener('input', runCalc);
       el.addEventListener('change', runCalc);
     }
     for (const el of [calcEls.crit, calcEls.screen, calcEls.burn, calcEls.stab]) {
       el.addEventListener('change', runCalc);
+    }
+    for (const el of [calcEls.weather, calcEls.terrain]) {
+      el.addEventListener('change', syncPickerLabels);
     }
 
     // Phím tắt toàn cục trong app
@@ -1496,6 +1698,12 @@
       }
 
       if (e.key === 'Escape') {
+        const kbEl = $('appKeyboard');
+        if (kbEl && !kbEl.hidden) {
+          e.preventDefault();
+          hideAppKeyboard();
+          return;
+        }
         if (pickerKind) {
           e.preventDefault();
           closePicker();

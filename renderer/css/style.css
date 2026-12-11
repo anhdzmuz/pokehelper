@@ -88,6 +88,36 @@ button { cursor: pointer; }
   opacity: 0.6;
 }
 
+/* Phần nội dung chính (titlebar + views + statusbar).
+   Bàn phím ảo là sibling để có thể tách thành cột phải khi xoay ngang. */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Bàn phím ảo dùng chung (tìm kiếm, ô số trong Calc) */
+.kb {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line-strong);
+  background: #0b0f19;
+}
+.kb .vk-row { margin-bottom: 0; }
+
+.kb-active {
+  border-color: rgba(255, 203, 61, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(255, 203, 61, 0.12);
+}
+
 /* ================= Titlebar ================= */
 
 .titlebar {
@@ -1128,7 +1158,22 @@ body.is-embed .picker-item { padding: 11px 10px; font-size: 13.5px; }
 
 /* ================= Màn hình ngang (landscape) =================
    Bàn phím ảo chuyển thành một ô riêng bên phải, danh sách bên trái. */
-@media (orientation: landscape) and (max-height: 640px) {
+@media (orientation: landscape) {
+  .app { flex-direction: row; }
+
+  .kb {
+    flex: 0 0 clamp(210px, 46%, 380px);
+    width: clamp(210px, 46%, 380px);
+    justify-content: center;
+    border-top: 0;
+    border-left: 1px solid var(--line-strong);
+    padding: 6px 6px calc(6px + env(safe-area-inset-right, 0px));
+  }
+  .kb .vk-row { gap: 4px; margin-bottom: 5px; }
+  .kb .vk-key { height: 36px; font-size: 13px; border-radius: 6px; }
+  .kb .vk-key.mod { min-width: 38px; padding: 0 8px; font-size: 11px; }
+  .kb .vk-key.space { flex: 1 1 90px; font-size: 10px; }
+
   .picker-overlay { align-items: stretch; }
 
   body.is-mobile .picker-sheet,

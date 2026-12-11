@@ -14,10 +14,11 @@ kèm **bong bóng nổi trên game** để tra cứu mà không cần thoát gam
 - **Moves (520)** — tìm không dấu, lọc theo 18 hệ + 3 nhóm (Vật lý / Đặc biệt / Trạng thái),
   xem Power, Accuracy, PP, Priority, Target, Tag, Usage và danh sách Pokémon học được.
 - **Pokédex (374)** — icon sprite gốc, hệ, base stats + BST, ability kèm mô tả, movepool đầy đủ.
-- **Tính sát thương** — công thức chuẩn Gen IX, tự điền chỉ số Lv.50 (IV 31 · EV 0 · nature trung tính),
-  có STAB / chí mạng / song chắn / bỏng / thời tiết / số lần đánh.
+- **Tính sát thương** — công thức Champions (Lv.50), tự điền **32 SP** vào Atk/SpA (hoặc Def/SpD) phù hợp,
+  nature **+10%**, HP 32 SP; có STAB / chí mạng / song chắn / bỏng / thời tiết / **sàn (terrain)** / số lần đánh.
 - **Overlay nổi** — bong bóng tròn trên game, chạm để mở/đóng bảng tra cứu, kéo để di chuyển.
-- **Bàn phím ảo** — chỉ chữ cái, hiện ngay trong khung chọn Pokémon/move, không cần bàn phím hệ thống.
+- **Bàn phím ảo cho mọi ô cần gõ** — ô tìm kiếm và cả 5 ô số trong Calc (Level, số lần đánh, Atk/SpA, Def/SpD, HP);
+  có hàng số, không cần bật bàn phím hệ thống.
 - **Dữ liệu nhúng sẵn** trong APK, không cần mạng.
 
 ## Cài đặt / build APK
@@ -43,9 +44,10 @@ Android tối thiểu 8.0 (API 26).
 - **Bong bóng**: chạm để mở bảng, kéo để đổi vị trí, **giữ lâu để tắt** overlay.
 - Bảng tra cứu: kéo **thanh tiêu đề** để di chuyển, **−** để ẩn (bong bóng hiện lại), **✕** để tắt.
 - Overlay không chặn cảm ứng ra ngoài (`FLAG_NOT_TOUCH_MODAL`) nên vẫn bấm được game xung quanh.
-- Chọn Pokémon/move: bấm ô chọn → **bàn phím ảo chỉ có chữ cái** (không số, không ký tự lạ) hiện ngay
-  trong khung chọn, không cần bật bàn phím hệ thống; **⌫** xoá, **dấu cách** chèn khoảng trắng,
-  **Xong** chọn kết quả đầu tiên.
+- Chọn Pokémon/move/thời tiết/sàn: bấm ô chọn → **bàn phím ảo** (có hàng số) hiện ngay trong khung chọn,
+  không cần bật bàn phím hệ thống; **⌫** xoá, **dấu cách** chèn khoảng trắng, **Xong** chọn kết quả đầu tiên.
+- Ô tìm kiếm và các ô số trong tab Tính sát thương cũng dùng **bàn phím ảo** (bàn phím hệ thống bị chặn),
+  nên gõ được cả chữ lẫn số ngay trên overlay.
 - **Xoay ngang**: bảng tra cứu tự mở rộng gần hết màn hình, bàn phím ảo chuyển thành một ô riêng
   bên phải, danh sách bên trái để không bị che.
 - Thông báo foreground (có nút **Tắt overlay**) để Android không kill overlay.
@@ -101,7 +103,11 @@ APK chỉ chứa `www/` (renderer + data + icons).
 
 ## Ghi chú về tính sát thương
 
-- Mặc định **Level 50**, IV 31, EV 0, nature trung tính — đúng chuẩn ranked của Champions.
+- Chỉ số tự điền theo **Champions**: **32 SP** (tối đa) vào Atk/SpA hoặc Def/SpD phù hợp, nature **+10%**;
+  HP nhận 32 SP (HP không có nature). Công thức: HP = base + SP + 75; stat khác = (base + SP + 20) × nature.
+- **Thời tiết**: nắng ×1.5 cho Fire / ×0.5 cho Water; mưa ngược lại.
+- **Sàn (terrain)**: move cùng hệ được ×1.3 — Sân Điện (Electric), Sân Cỏ (Grass), Sân Tâm linh (Psychic),
+  Sân Sương mù (Fairy).
 - Chưa tính item, ability, stat stage (có thể sửa tay chỉ số Atk/SpA, Def/SpD, HP).
 - Move có power thay đổi/cố định (Grass Knot, Low Kick, Seismic Toss…) hiển thị **VAR** thay vì số.
 - Move `∞` accuracy nghĩa là luôn trúng.
