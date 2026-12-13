@@ -34,22 +34,22 @@
             android:layout_width="38dp"
             android:layout_height="38dp"
             android:gravity="center"
-            android:text="â€”"
+            android:text="&#8722;"
             android:textColor="#A3ADC4"
-            android:textSize="14sp"
+            android:textSize="16sp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="áº¨n báº£ng tra cá»©u (váº«n giá»¯ bong bÃ³ng)" />
+            android:contentDescription="Ẩn bảng tra cứu (vẫn giữ bong bóng)" />
 
         <TextView
             android:id="@+id/overlay_close"
             android:layout_width="38dp"
             android:layout_height="38dp"
             android:gravity="center"
-            android:text="âœ•"
+            android:text="&#10005;"
             android:textColor="#A3ADC4"
-            android:textSize="15sp"
+            android:textSize="16sp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Táº¯t overlay" />
+            android:contentDescription="Tắt overlay" />
     </LinearLayout>
 
     <WebView
