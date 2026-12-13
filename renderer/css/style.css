@@ -1328,6 +1328,8 @@ body.theme-light {
   background: #eef2f9;
 }
 body.theme-light.is-mobile { background: #eef2f9; }
+/* Overlay nổi ở theme sáng: nền do Android vẽ, web phải trong suốt */
+body.theme-light.is-embed { background: transparent; }
 
 body.theme-light .app,
 body.theme-light.is-mobile .app,
