@@ -91,13 +91,17 @@
     const label = $('appOpacityVal');
     if (slider) slider.value = String(Math.round(v * 100));
     if (label) label.textContent = `${Math.round(v * 100)}%`;
+
     const bridge = overlayBridge();
-    if (bridge && bridge.setOpacity) {
+    const native = !!(bridge && bridge.setOpacity);
+    if (native) {
       try { bridge.setOpacity(v); } catch { /* bỏ qua */ }
-    } else if (IS_EMBED) {
-      const app = $('app');
-      if (app) app.style.opacity = v >= 0.995 ? '' : String(v);
     }
+    // Có bridge: Android vẽ nền + chỉnh alpha nền (chữ/viền không đổi).
+    // Không có bridge (xem trước): tự làm mờ lớp nền web.
+    document.body.classList.toggle('native-bg', native);
+    document.documentElement.style.setProperty('--app-bg-alpha', native ? '0' : String(v));
+
     if (persist) writePref(PREF_OPACITY, String(v));
   }
 
@@ -114,7 +118,8 @@
 
     applyTheme(readPref(PREF_THEME) === 'light', false);
     const savedOpacity = readPref(PREF_OPACITY);
-    if (savedOpacity) applyAppOpacity(Number(savedOpacity), false);
+    // Luôn gọi (kể cả mặc định 100%) để bật/tắt lớp nền web đúng chế độ.
+    applyAppOpacity(savedOpacity ? Number(savedOpacity) : 1, false);
   }
 
   // Áp dụng sớm để không bị nháy màu khi mở app

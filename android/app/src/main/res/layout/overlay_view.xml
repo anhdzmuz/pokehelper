@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/overlay_root"
     android:layout_width="match_parent"
@@ -15,7 +15,7 @@
         android:gravity="center_vertical"
         android:paddingStart="12dp"
         android:paddingEnd="4dp"
-        android:background="#F2141926">
+        android:background="#F21C1D22">
 
         <TextView
             android:id="@+id/overlay_title"
@@ -34,22 +34,22 @@
             android:layout_width="38dp"
             android:layout_height="38dp"
             android:gravity="center"
-            android:text="—"
+            android:text="â€”"
             android:textColor="#A3ADC4"
             android:textSize="14sp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Ẩn bảng tra cứu (vẫn giữ bong bóng)" />
+            android:contentDescription="áº¨n báº£ng tra cá»©u (váº«n giá»¯ bong bÃ³ng)" />
 
         <TextView
             android:id="@+id/overlay_close"
             android:layout_width="38dp"
             android:layout_height="38dp"
             android:gravity="center"
-            android:text="✕"
+            android:text="âœ•"
             android:textColor="#A3ADC4"
             android:textSize="15sp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Tắt overlay" />
+            android:contentDescription="Táº¯t overlay" />
     </LinearLayout>
 
     <WebView

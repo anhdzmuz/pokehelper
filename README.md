@@ -20,7 +20,8 @@ kèm **bong bóng nổi trên game** để tra cứu mà không cần thoát gam
 - **Bàn phím ảo cho mọi ô cần gõ** — ô tìm kiếm và cả 5 ô số trong Calc (Level, số lần đánh, Atk/SpA, Def/SpD, HP);
   có hàng số, không cần bật bàn phím hệ thống.
 - **Giao diện sáng / tối** — nút ☀/☾ trên thanh công cụ, lưu lựa chọn cho lần mở sau.
-- **Độ mờ bảng overlay** — thanh kéo trong overlay để nhìn xuyên qua game, lưu lại giữa các lần mở.
+- **Độ mờ nền bảng overlay** — thanh kéo chỉ làm trong suốt **nền** (màu xám đen) để nhìn xuyên qua game;
+  chữ, icon và khung viền vẫn đậm rõ. Lưu lại giữa các lần mở.
 - **Dữ liệu nhúng sẵn** trong APK, không cần mạng.
 
 ## Cài đặt / build APK
@@ -54,7 +55,8 @@ Chỉ lần đầu chuyển từ bản 0.1.0 (khóa ký tạm) mới phải gỡ
 - Ô tìm kiếm và các ô số trong tab Tính sát thương cũng dùng **bàn phím ảo** (bàn phím hệ thống bị chặn),
   nên gõ được cả chữ lẫn số ngay trên overlay.
 - **Công cụ nhanh** (ngay dưới thanh tiêu đề): nút **☀/☾** đổi giao diện sáng/tối; thanh kéo **độ mờ**
-  chỉnh cả bảng overlay trong suốt để thấy game phía sau (30%–100%). Cả hai được lưu lại.
+  chỉnh **nền** bảng trong suốt (xám đen) để thấy game phía sau (30%–100%), không làm mờ chữ/viền.
+  Cả hai được lưu lại.
 - **Xoay ngang**: bảng tra cứu tự mở rộng gần hết màn hình, bàn phím ảo chuyển thành một ô riêng
   bên phải, danh sách bên trái để không bị che.
 - Thông báo foreground (có nút **Tắt overlay**) để Android không kill overlay.

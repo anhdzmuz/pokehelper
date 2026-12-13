@@ -10,6 +10,7 @@ import android.content.pm.ServiceInfo;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.PixelFormat;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.Icon;
 import android.os.Build;
 import android.os.Handler;
@@ -61,6 +62,8 @@ public class OverlayService extends Service {
     private boolean panelVisible = false;
     private boolean bubbleVisible = false;
     private int bubbleSize;
+    private float overlayOpacity = 1f;
+    private boolean lightTheme = false;
 
     @Override
     public void onCreate() {
@@ -171,26 +174,35 @@ public class OverlayService extends Service {
 
     /* ==================== tuỳ chọn hiển thị (JS bridge) ==================== */
 
-    /** Độ mờ của cả cửa sổ bảng overlay (0.3 – 1.0). */
+    /**
+     * Độ mờ CHỈ áp cho nền (khung nền trong suốt dần để thấy game phía sau).
+     * Chữ, icon, viền và nội dung web vẫn giữ nguyên độ đậm.
+     */
     void applyOverlayOpacity(float value) {
-        if (panelParams == null) return;
-        panelParams.alpha = Math.min(1f, Math.max(0.3f, value));
-        if (panelVisible && overlayView != null) {
-            try {
-                windowManager.updateViewLayout(overlayView, panelParams);
-            } catch (Exception ignored) {
-                // view đã bị gỡ
-            }
+        overlayOpacity = Math.min(1f, Math.max(0.3f, value));
+        if (panelParams != null) panelParams.alpha = 1f; // không làm mờ cả cửa sổ
+        if (overlayView == null) return;
+
+        int a = Math.round(overlayOpacity * 255f);
+
+        View header = overlayView.findViewById(R.id.overlay_header);
+        if (header != null) {
+            header.setBackgroundColor(lightTheme
+                ? Color.argb(a, 0xF2, 0xF5, 0xFB)
+                : Color.argb(a, 0x1C, 0x1D, 0x22));
+        }
+
+        Drawable bg = overlayView.getBackground();
+        if (bg != null) {
+            bg.mutate().setAlpha(a);
         }
     }
 
     /** Đổi màu thanh tiêu đề + nền khung theo giao diện sáng/tối của web. */
     void applyOverlayTheme(boolean light) {
+        lightTheme = light;
         if (overlayView == null) return;
-        View header = overlayView.findViewById(R.id.overlay_header);
-        if (header != null) {
-            header.setBackgroundColor(light ? 0xFFF2F5FB : 0xF2141926);
-        }
+
         TextView title = overlayView.findViewById(R.id.overlay_title);
         if (title != null) {
             title.setTextColor(light ? 0xFFB07D00 : 0xFFFFCB3D);
@@ -203,6 +215,8 @@ public class OverlayService extends Service {
         try {
             overlayView.setBackgroundResource(
                 light ? R.drawable.overlay_bg_light : R.drawable.overlay_bg);
+            // setBackgroundResource tạo drawable mới -> phải áp lại độ mờ nền
+            applyOverlayOpacity(overlayOpacity);
         } catch (Exception ignored) {
             // giữ nền cũ nếu thiếu drawable
         }

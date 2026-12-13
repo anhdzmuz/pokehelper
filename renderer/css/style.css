@@ -18,6 +18,7 @@
   --danger: #ff6b6b;
   --ok: #4ade80;
   --radius: 14px;
+  --app-bg-alpha: 1;
 
   --t-normal: #a1a19f;  --t-fire: #ff9d55;   --t-water: #4d90d5;
   --t-electric: #f7d02c; --t-grass: #63bc5a;  --t-ice: #73cec0;
@@ -63,18 +64,31 @@ button { cursor: pointer; }
 
 .app {
   position: relative;
+  isolation: isolate;
   height: 100vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   border-radius: var(--radius);
   border: 1px solid var(--line-strong);
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgba(77, 144, 213, 0.13), transparent 55%),
-    radial-gradient(110% 80% at 0% 100%, rgba(236, 143, 230, 0.07), transparent 55%),
-    linear-gradient(165deg, rgba(20, 25, 38, 0.95) 0%, rgba(9, 11, 18, 0.96) 100%);
-  backdrop-filter: blur(18px) saturate(1.15);
+  background: transparent;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Nền tách thành lớp riêng: thanh kéo độ mờ chỉ đổi opacity của lớp này,
+   nên chữ, icon và khung viền vẫn đậm rõ, chỉ nền trong suốt dần. */
+.app::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(165deg, #1a1b1f 0%, #0b0c0f 100%);
+  opacity: var(--app-bg-alpha, 1);
+  transition: opacity 0.12s ease;
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
 }
 
 .app::after {
@@ -109,7 +123,7 @@ button { cursor: pointer; }
   gap: 5px;
   padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--line-strong);
-  background: #0b0f19;
+  background: #121316;
 }
 .kb .vk-row { margin-bottom: 0; }
 
@@ -975,7 +989,11 @@ button:focus-visible { outline: 2px solid rgba(255, 203, 61, 0.6); outline-offse
 body.is-mobile .android-only { display: grid !important; }
 
 body.is-mobile {
-  background: #080a11;
+  background: #0b0c0f;
+}
+/* Overlay nổi: để WebView trong suốt, nền thật do Android vẽ (để chỉnh độ mờ nền). */
+body.is-embed {
+  background: transparent;
 }
 body.is-mobile .app {
   border-radius: 0;
@@ -997,7 +1015,11 @@ body.is-mobile .detail { padding-bottom: env(safe-area-inset-bottom, 0px); }
 
 /* Trong overlay nổi, thanh tiêu đề do Android vẽ nên ẩn titlebar web */
 body.is-embed .titlebar { display: none; }
-body.is-embed .app { border-top: 0; }
+/* Giữ khung viền của bảng khi nền trong suốt (độ mờ chỉ tác động lên nền). */
+body.is-embed .app {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 0;
+}
 
 /* ================= Hiệu năng WebView =================
    Cửa sổ overlay trong suốt + backdrop blur rất tốn GPU trên Android
@@ -1010,10 +1032,22 @@ body.is-mobile .app,
 body.is-embed .app {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: linear-gradient(165deg, #121826 0%, #090b12 100%);
+  background: transparent;
   box-shadow: none;
   border-color: rgba(255, 255, 255, 0.1);
 }
+/* Overlay: viền rõ hơn để khung vẫn thấy khi nền đã trong suốt */
+body.is-embed .app { border-color: rgba(255, 255, 255, 0.16); }
+
+body.is-mobile .app::before,
+body.is-embed .app::before {
+  background: linear-gradient(165deg, #1a1b1f 0%, #0b0c0f 100%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Có bridge native: nền do Android vẽ + chỉnh alpha, tắt lớp nền web để không chồng 2 lớp. */
+body.native-bg .app::before { opacity: 0; }
 
 body.is-mobile .app::after,
 body.is-embed .app::after { display: none; }
@@ -1176,7 +1210,7 @@ body.is-embed .vk {
   flex: none;
   padding: 6px 5px calc(8px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--line-strong);
-  background: #0b0f19;
+  background: #121316;
 }
 .vk-row {
   display: flex;
@@ -1298,12 +1332,14 @@ body.theme-light.is-mobile { background: #eef2f9; }
 body.theme-light .app,
 body.theme-light.is-mobile .app,
 body.theme-light.is-embed .app {
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: none;
+}
+body.theme-light .app::before {
   background:
     radial-gradient(120% 90% at 100% 0%, rgba(77, 144, 213, 0.12), transparent 55%),
     radial-gradient(110% 80% at 0% 100%, rgba(236, 143, 230, 0.08), transparent 55%),
     linear-gradient(165deg, #ffffff 0%, #eef2f9 100%);
-  border-color: rgba(15, 23, 42, 0.12);
-  box-shadow: none;
 }
 body.theme-light .app::after { opacity: 0.35; }
 
