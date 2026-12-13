@@ -4,7 +4,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.webkit.JavascriptInterface;
 
-/** Cầu JS -> Android cho WebView trong bảng overlay (độ mờ, giao diện sáng/tối). */
+/** Cầu JS -> Android cho WebView trong bảng overlay (độ mờ, bộ màu, cấu hình chung). */
 public class OverlayBridge {
 
     private final OverlayService service;
@@ -22,5 +22,21 @@ public class OverlayBridge {
     @JavascriptInterface
     public void setTheme(boolean light) {
         main.post(() -> service.applyOverlayTheme(light));
+    }
+
+    /** Bộ màu giao diện (JSON: light, accent, header, top, bottom). */
+    @JavascriptInterface
+    public void setSkin(String json) {
+        main.post(() -> service.applyOverlaySkin(json));
+    }
+
+    @JavascriptInterface
+    public String loadUi() {
+        return service.loadUiPrefs();
+    }
+
+    @JavascriptInterface
+    public void saveUi(String json) {
+        service.saveUiPrefs(json);
     }
 }

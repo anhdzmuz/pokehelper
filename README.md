@@ -24,6 +24,13 @@ kèm **bong bóng nổi trên game** để tra cứu mà không cần thoát gam
 - **Bàn phím ảo cho mọi ô cần gõ** — ô tìm kiếm và cả 5 ô số trong Calc (Level, số lần đánh, Atk/SpA, Def/SpD, HP);
   có hàng số, không cần bật bàn phím hệ thống.
 - **Giao diện sáng / tối** — nút ☀/☾ trên thanh công cụ, lưu lựa chọn cho lần mở sau.
+- **7 bộ màu Pokémon huyền thoại** — mở nút 🎨 “Tùy chỉnh giao diện” để đổi nhanh:
+  - **Rayquaza** xanh lục · **Mew** hồng · **Zapdos** vàng · **Kyogre** xanh dương ·
+    **Groudon** đỏ cam · **Giratina** tím · **Arceus** vàng ngà, cùng bộ **Mặc định** xám-đen.
+  - Chọn thêm **Màu chủ đạo** riêng (7 màu huyền thoại) và **Nền** (Theo bộ / Tím đậm / Đen sâu / Xanh đậm).
+  - **Chế độ**: Tối · Sáng · **Theo máy** (theo cài đặt Android) · **Theo giờ** (sáng 6h–18h).
+  - Bộ màu áp cho cả web lẫn thanh tiêu đề/nền khung overlay do Android vẽ, và được lưu chung
+    để app chính với overlay luôn cùng một giao diện.
 - **Độ mờ nền bảng overlay** — thanh kéo chỉ làm trong suốt **nền** (màu xám đen) để nhìn xuyên qua game;
   chữ, icon và khung viền vẫn đậm rõ. Lưu lại giữa các lần mở.
 - **Dữ liệu nhúng sẵn** trong APK, không cần mạng.

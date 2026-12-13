@@ -11,6 +11,7 @@ import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.PixelFormat;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.Icon;
 import android.os.Build;
 import android.os.Handler;
@@ -64,6 +65,10 @@ public class OverlayService extends Service {
     private int bubbleSize;
     private float overlayOpacity = 1f;
     private boolean lightTheme = false;
+    private int accentColor = 0xFFFFCB3D;
+    private int headerColor = 0xFF1C1D22;
+    private int panelTop = 0xFF1A1B1F;
+    private int panelBottom = 0xFF0B0C0F;
 
     @Override
     public void onCreate() {
@@ -187,9 +192,8 @@ public class OverlayService extends Service {
 
         View header = overlayView.findViewById(R.id.overlay_header);
         if (header != null) {
-            header.setBackgroundColor(lightTheme
-                ? Color.argb(a, 0xF2, 0xF5, 0xFB)
-                : Color.argb(a, 0x1C, 0x1D, 0x22));
+            header.setBackgroundColor(Color.argb(
+                a, Color.red(headerColor), Color.green(headerColor), Color.blue(headerColor)));
         }
 
         Drawable bg = overlayView.getBackground();
@@ -220,6 +224,72 @@ public class OverlayService extends Service {
         } catch (Exception ignored) {
             // giữ nền cũ nếu thiếu drawable
         }
+    }
+
+    /**
+     * Bộ màu theo Pokémon huyền thoại do web gửi sang (JSON):
+     * { light, accent, header, top, bottom }. Vẽ header + gradient nền khung.
+     */
+    void applyOverlaySkin(String json) {
+        try {
+            org.json.JSONObject o = new org.json.JSONObject(json);
+            lightTheme = o.optBoolean("light", lightTheme);
+            accentColor = parseColor(o.optString("accent", ""),
+                lightTheme ? 0xFFB07D00 : 0xFFFFCB3D);
+            headerColor = parseColor(o.optString("header", ""),
+                lightTheme ? 0xFFF2F5FB : 0xFF1C1D22);
+            panelTop = parseColor(o.optString("top", ""),
+                lightTheme ? 0xFFFFFFFF : 0xFF1A1B1F);
+            panelBottom = parseColor(o.optString("bottom", ""),
+                lightTheme ? 0xFFEEF2F9 : 0xFF0B0C0F);
+        } catch (Exception ignored) {
+            return;
+        }
+        if (overlayView == null) return;
+
+        TextView title = overlayView.findViewById(R.id.overlay_title);
+        if (title != null) title.setTextColor(accentColor);
+
+        int actionColor = lightTheme ? 0xFF5A6577 : 0xFFA3ADC4;
+        TextView min = overlayView.findViewById(R.id.overlay_min);
+        TextView close = overlayView.findViewById(R.id.overlay_close);
+        if (min != null) min.setTextColor(actionColor);
+        if (close != null) close.setTextColor(actionColor);
+
+        try {
+            GradientDrawable bg = new GradientDrawable(
+                GradientDrawable.Orientation.TL_BR, new int[]{panelTop, panelBottom});
+            bg.setCornerRadius(dp(16));
+            bg.setStroke(dp(1), lightTheme ? 0x26000000 : 0x2AFFFFFF);
+            overlayView.setBackground(bg);
+            overlayView.setClipToOutline(true);
+            // drawable mới -> áp lại độ mờ nền
+            applyOverlayOpacity(overlayOpacity);
+        } catch (Exception ignored) {
+            // giữ nền cũ nếu lỗi
+        }
+    }
+
+    private static int parseColor(String value, int fallback) {
+        if (value == null || value.isEmpty()) return fallback;
+        try {
+            return Color.parseColor(value);
+        } catch (Exception e) {
+            return fallback;
+        }
+    }
+
+    /* Cấu hình giao diện dùng chung giữa app chính và overlay. */
+
+    private static final String UI_PREFS = "champions_ui";
+
+    String loadUiPrefs() {
+        return getSharedPreferences(UI_PREFS, MODE_PRIVATE).getString("ui", "");
+    }
+
+    void saveUiPrefs(String json) {
+        if (json == null) return;
+        getSharedPreferences(UI_PREFS, MODE_PRIVATE).edit().putString("ui", json).apply();
     }
 
     @Override

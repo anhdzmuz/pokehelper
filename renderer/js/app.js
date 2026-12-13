@@ -52,12 +52,94 @@
   };
 
   /* ---------------------------------------------------------
-     Tuỳ chọn giao diện: sáng/tối + độ mờ bảng overlay
+     Tuỳ chọn giao diện
+     - 7 bộ màu theo Pokémon huyền thoại (+ bộ Champions mặc định)
+     - chế độ Tối / Sáng / Theo máy / Theo giờ
+     - màu chủ đạo và nền tách riêng
+     - độ mờ nền bảng overlay
      --------------------------------------------------------- */
 
   const PREF_THEME = 'cd-theme';
   const PREF_OPACITY = 'cd-opacity';
+  const PREF_SKIN = 'cd-skin';
+  const PREF_ACCENT = 'cd-accent';
+  const PREF_BG = 'cd-bg';
+  const PREF_MODE = 'cd-mode';
+  const PREF_UI = 'cd-ui';
   const overlayBridge = () => window.AndroidOverlay || null;
+
+  /* Một bộ giao diện gồm: accent (màu chủ đạo), top/bottom (nền),
+     header (thanh tiêu đề do Android vẽ) và dot (chấm màu trong danh sách). */
+  const SKINS = [
+    {
+      id: 'champions', name: 'Mặc định', dot: '#ffcb3d',
+      dark: { accent: '#ffcb3d', top: '#1a1b1f', bottom: '#0b0c0f', header: '#1c1d22' },
+      light: { accent: '#b07d00', top: '#ffffff', bottom: '#eef2f9', header: '#f2f5fb' },
+    },
+    {
+      id: 'rayquaza', name: 'Rayquaza', dot: '#3ddc84',
+      dark: { accent: '#3ddc84', top: '#0f2418', bottom: '#071009', header: '#12301f' },
+      light: { accent: '#0d7a44', top: '#f7fdf9', bottom: '#e6f7ee', header: '#f1fbf5' },
+    },
+    {
+      id: 'mew', name: 'Mew', dot: '#ff8ad4',
+      dark: { accent: '#ff8ad4', top: '#241026', bottom: '#100812', header: '#2c1430' },
+      light: { accent: '#b62a7c', top: '#fff7fc', bottom: '#fbe9f4', header: '#fdf2f9' },
+    },
+    {
+      id: 'zapdos', name: 'Zapdos', dot: '#ffd93b',
+      dark: { accent: '#ffd93b', top: '#231d07', bottom: '#0f0c03', header: '#2b2409' },
+      light: { accent: '#8a6a00', top: '#fffdf2', bottom: '#fbf3d8', header: '#fdf8e3' },
+    },
+    {
+      id: 'kyogre', name: 'Kyogre', dot: '#4d9fff',
+      dark: { accent: '#4d9fff', top: '#0d1c30', bottom: '#060c15', header: '#102439' },
+      light: { accent: '#1257a8', top: '#f6faff', bottom: '#e6f0fc', header: '#eef6ff' },
+    },
+    {
+      id: 'groudon', name: 'Groudon', dot: '#ff5f3d',
+      dark: { accent: '#ff5f3d', top: '#28110b', bottom: '#120705', header: '#30150d' },
+      light: { accent: '#bc3f1c', top: '#fff8f5', bottom: '#fbeae3', header: '#fdf1ec' },
+    },
+    {
+      id: 'giratina', name: 'Giratina', dot: '#a97bff',
+      dark: { accent: '#a97bff', top: '#1a1229', bottom: '#0b0715', header: '#211734' },
+      light: { accent: '#6636c4', top: '#faf8ff', bottom: '#efe9fb', header: '#f4f0ff' },
+    },
+    {
+      id: 'arceus', name: 'Arceus', dot: '#ffe08a',
+      dark: { accent: '#ffe08a', top: '#211d14', bottom: '#100e09', header: '#2a251a' },
+      light: { accent: '#8a6a12', top: '#fffdf6', bottom: '#f7efdc', header: '#fbf5e6' },
+    },
+  ];
+
+  const BG_PRESETS = [
+    { id: 'auto', name: 'Theo bộ', dot: null },
+    {
+      id: 'violet', name: 'Tím đậm', dot: '#6b4bd6',
+      dark: { top: '#1b1533', bottom: '#0c0a18', header: '#221a3d' },
+      light: { top: '#f6f3fc', bottom: '#ece6f7', header: '#f9f6fe' },
+    },
+    {
+      id: 'black', name: 'Đen sâu', dot: '#26272c',
+      dark: { top: '#121216', bottom: '#060608', header: '#191a1f' },
+      light: { top: '#f5f6f8', bottom: '#e9ebef', header: '#f2f3f5' },
+    },
+    {
+      id: 'navy', name: 'Xanh đậm', dot: '#1f4c96',
+      dark: { top: '#0e1b33', bottom: '#060b16', header: '#12233f' },
+      light: { top: '#f2f6fd', bottom: '#e5ecf9', header: '#eef4fc' },
+    },
+  ];
+
+  const MODES = [
+    { id: 'dark', label: 'Tối' },
+    { id: 'light', label: 'Sáng' },
+    { id: 'system', label: 'Theo máy' },
+    { id: 'hour', label: 'Theo giờ' },
+  ];
+
+  const ui = { skin: 'champions', accent: '', bg: 'auto', mode: 'dark' };
 
   function readPref(key) {
     try { return localStorage.getItem(key); } catch { return null; }
@@ -67,22 +149,149 @@
     try { localStorage.setItem(key, value); } catch { /* bỏ qua */ }
   }
 
-  function applyTheme(light, persist = true) {
-    document.body.classList.toggle('theme-light', light);
+  function skinById(id) {
+    return SKINS.find((s) => s.id === id) || SKINS[0];
+  }
+
+  function bgById(id) {
+    return BG_PRESETS.find((b) => b.id === id) || BG_PRESETS[0];
+  }
+
+  /* "Theo máy" đọc cài đặt hệ thống, "Theo giờ" sáng 6h–18h. */
+  function prefersLight() {
+    if (ui.mode === 'light') return true;
+    if (ui.mode === 'dark') return false;
+    if (ui.mode === 'system') {
+      try { return !!(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches); } catch { return false; }
+    }
+    const h = new Date().getHours();
+    return h >= 6 && h < 18;
+  }
+
+  function hexToRgb(hex) {
+    const h = String(hex || '').replace('#', '');
+    const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+    const n = parseInt(full, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  const withAlpha = (hex, a) => {
+    const [r, g, b] = hexToRgb(hex);
+    return `rgba(${r}, ${g}, ${b}, ${a})`;
+  };
+
+  function luminance(hex) {
+    const [r, g, b] = hexToRgb(hex).map((v) => {
+      const c = v / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  /* Bộ màu thực tế = bộ giao diện + (màu chủ đạo riêng) + (nền riêng) + chế độ sáng/tối. */
+  function resolvedPalette() {
+    const light = prefersLight();
+    const skin = skinById(ui.skin);
+    const base = light ? skin.light : skin.dark;
+    const bg = bgById(ui.bg);
+    const bgc = bg.id === 'auto' ? null : (light ? bg.light : bg.dark);
+    const accentSkin = skinById(ui.accent || ui.skin);
+    const accent = (light ? accentSkin.light : accentSkin.dark).accent;
+
+    return {
+      light,
+      accent,
+      top: bgc ? bgc.top : base.top,
+      bottom: bgc ? bgc.bottom : base.bottom,
+      header: bgc ? bgc.header : base.header,
+    };
+  }
+
+  /* Áp bộ màu lên web + gửi màu cho Android vẽ header/nền khung overlay. */
+  function paintUi() {
+    const p = resolvedPalette();
+    const body = document.body;
+    body.classList.toggle('theme-light', p.light);
+
+    const s = body.style;
+    s.setProperty('--accent', p.accent);
+    s.setProperty('--accent-soft', withAlpha(p.accent, p.light ? 0.13 : 0.15));
+    s.setProperty('--accent-fg', luminance(p.accent) > 0.33 ? '#10131a' : '#ffffff');
+    s.setProperty('--skin-a', p.top);
+    s.setProperty('--skin-b', p.bottom);
+    s.setProperty('--skin-glow', withAlpha(p.accent, p.light ? 0.1 : 0.13));
+    s.setProperty('--skin-glow2', withAlpha(p.accent, p.light ? 0.06 : 0.08));
+    s.setProperty('--sheet-bg', p.light ? '#ffffff' : p.top);
+
     const btn = $('btnTheme');
     if (btn) {
-      btn.setAttribute('aria-pressed', light ? 'true' : 'false');
-      btn.title = light ? 'Chuyển giao diện tối' : 'Chuyển giao diện sáng';
+      btn.setAttribute('aria-pressed', p.light ? 'true' : 'false');
+      btn.title = p.light ? 'Chuyển giao diện tối' : 'Chuyển giao diện sáng';
     }
-    const bridge = overlayBridge();
-    if (bridge && bridge.setTheme) {
-      try { bridge.setTheme(light); } catch { /* bỏ qua */ }
+
+    const colors = JSON.stringify({
+      light: p.light, accent: p.accent, top: p.top, bottom: p.bottom, header: p.header,
+    });
+    for (const bridge of [overlayBridge(), androidBridge()]) {
+      if (!bridge) continue;
+      try {
+        if (bridge.setSkin) bridge.setSkin(colors);
+        else if (bridge.setTheme) bridge.setTheme(p.light);
+      } catch { /* bỏ qua */ }
     }
-    const main = androidBridge();
-    if (main && main.setTheme) {
-      try { main.setTheme(light); } catch { /* bỏ qua */ }
+
+    const prefs = JSON.stringify({ skin: ui.skin, accent: ui.accent, bg: ui.bg, mode: ui.mode });
+    writePref(PREF_UI, prefs);
+    writePref(PREF_THEME, p.light ? 'light' : 'dark');
+    for (const bridge of [overlayBridge(), androidBridge()]) {
+      if (bridge && bridge.saveUi) {
+        try { bridge.saveUi(prefs); } catch { /* bỏ qua */ }
+      }
     }
-    if (persist) writePref(PREF_THEME, light ? 'light' : 'dark');
+  }
+
+  function setMode(mode, persist = true) {
+    ui.mode = MODES.some((m) => m.id === mode) ? mode : 'dark';
+    if (persist) writePref(PREF_MODE, ui.mode);
+    paintUi();
+    syncSkinSheet();
+  }
+
+  function applyTheme(light, persist = true) {
+    setMode(light ? 'light' : 'dark', persist);
+  }
+
+  /* Đọc cấu hình: localStorage của WebView hiện tại, ưu tiên bản Android lưu
+     (SharedPreferences) để app chính và overlay dùng chung một bộ màu. */
+  function loadUi() {
+    ui.skin = skinById(readPref(PREF_SKIN) || 'champions').id;
+    const savedAccent = readPref(PREF_ACCENT) || '';
+    ui.accent = savedAccent && SKINS.some((s) => s.id === savedAccent) ? savedAccent : '';
+    ui.bg = bgById(readPref(PREF_BG) || 'auto').id;
+    const savedMode = readPref(PREF_MODE);
+    ui.mode = MODES.some((m) => m.id === savedMode)
+      ? savedMode
+      : (readPref(PREF_THEME) === 'light' ? 'light' : 'dark');
+
+    let raw = '';
+    try {
+      const bridge = overlayBridge() || androidBridge();
+      if (bridge && bridge.loadUi) raw = bridge.loadUi() || '';
+    } catch { raw = ''; }
+    if (!raw) raw = readPref(PREF_UI) || '';
+
+    if (raw) {
+      try {
+        const o = JSON.parse(raw);
+        if (o && typeof o === 'object') {
+          if (o.skin && SKINS.some((s) => s.id === o.skin)) ui.skin = o.skin;
+          if (typeof o.accent === 'string'
+            && (!o.accent || SKINS.some((s) => s.id === o.accent))) ui.accent = o.accent;
+          if (o.bg && BG_PRESETS.some((b) => b.id === o.bg)) ui.bg = o.bg;
+          if (o.mode && MODES.some((m) => m.id === o.mode)) ui.mode = o.mode;
+        }
+      } catch { /* dữ liệu cũ hỏng thì bỏ qua */ }
+    }
   }
 
   function applyAppOpacity(value, persist = true) {
@@ -116,14 +325,149 @@
       slider.addEventListener('change', onInput);
     }
 
-    applyTheme(readPref(PREF_THEME) === 'light', false);
     const savedOpacity = readPref(PREF_OPACITY);
     // Luôn gọi (kể cả mặc định 100%) để bật/tắt lớp nền web đúng chế độ.
     applyAppOpacity(savedOpacity ? Number(savedOpacity) : 1, false);
   }
 
   // Áp dụng sớm để không bị nháy màu khi mở app
-  applyTheme(readPref(PREF_THEME) === 'light', false);
+  loadUi();
+  paintUi();
+
+  /* ---------------- Bảng tuỳ chỉnh giao diện ---------------- */
+
+  function buildSkinSheet() {
+    const grid = $('skinGrid');
+    if (!grid) return;
+
+    grid.innerHTML = SKINS.map((s) => `
+      <button type="button" class="skin-tile" data-skin="${s.id}" role="option" aria-selected="false">
+        <span class="skin-dot" style="--dot:${s.dot}"></span>
+        <span class="skin-name">${esc(s.name)}</span>
+      </button>`).join('');
+
+    const accents = $('accentRow');
+    if (accents) {
+      const auto = '<button type="button" class="swatch auto" data-accent="" title="Theo bộ giao diện" aria-label="Theo bộ giao diện"></button>';
+      accents.innerHTML = auto + SKINS.filter((s) => s.id !== 'champions').map((s) => (
+        `<button type="button" class="swatch" data-accent="${s.id}" style="--sw:${s.dot}" title="Màu ${esc(s.name)}" aria-label="Màu ${esc(s.name)}"></button>`
+      )).join('');
+    }
+
+    const modes = $('modeSeg');
+    if (modes) {
+      modes.innerHTML = MODES.map((m) => `<button type="button" data-mode="${m.id}">${esc(m.label)}</button>`).join('');
+    }
+
+    const bgRow = $('bgRow');
+    if (bgRow) {
+      bgRow.innerHTML = BG_PRESETS.map((b) => {
+        const a = b.dark ? b.dark.top : '#1a1b1f';
+        const c = b.dark ? b.dark.bottom : '#0b0c0f';
+        return `
+          <button type="button" class="bg-tile" data-bg="${b.id}">
+            <span class="bg-fill" style="--a:${a};--b:${c}"></span>
+            <span class="bg-name">${esc(b.name)}</span>
+          </button>`;
+      }).join('');
+    }
+
+    syncSkinSheet();
+  }
+
+  function syncSkinSheet() {
+    $$('#skinGrid [data-skin]').forEach((el) => {
+      const on = el.dataset.skin === ui.skin;
+      el.classList.toggle('active', on);
+      el.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('#accentRow [data-accent]').forEach((el) => {
+      el.classList.toggle('active', (el.dataset.accent || '') === ui.accent);
+    });
+    $$('#modeSeg [data-mode]').forEach((el) => {
+      el.classList.toggle('active', el.dataset.mode === ui.mode);
+    });
+    $$('#bgRow [data-bg]').forEach((el) => {
+      el.classList.toggle('active', el.dataset.bg === ui.bg);
+    });
+
+    const autoFill = $('#bgRow [data-bg="auto"] .bg-fill');
+    if (autoFill) {
+      const p = resolvedPalette();
+      autoFill.style.setProperty('--a', p.top);
+      autoFill.style.setProperty('--b', p.bottom);
+    }
+  }
+
+  function setupSkinSheet() {
+    buildSkinSheet();
+
+    const overlay = $('skinOverlay');
+    const closeSheet = () => { if (overlay) overlay.hidden = true; };
+
+    $('btnSkin')?.addEventListener('click', () => {
+      if (!overlay) return;
+      syncSkinSheet();
+      overlay.hidden = false;
+    });
+    $('skinClose')?.addEventListener('click', closeSheet);
+    overlay?.addEventListener('click', (e) => { if (e.target === overlay) closeSheet(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay && !overlay.hidden) closeSheet();
+    });
+
+    $('skinGrid')?.addEventListener('click', (e) => {
+      const tile = e.target.closest('[data-skin]');
+      if (!tile) return;
+      ui.skin = skinById(tile.dataset.skin).id;
+      writePref(PREF_SKIN, ui.skin);
+      paintUi();
+      syncSkinSheet();
+    });
+
+    $('accentRow')?.addEventListener('click', (e) => {
+      const sw = e.target.closest('[data-accent]');
+      if (!sw) return;
+      const id = sw.dataset.accent || '';
+      ui.accent = id && SKINS.some((s) => s.id === id) ? id : '';
+      writePref(PREF_ACCENT, ui.accent);
+      paintUi();
+      syncSkinSheet();
+    });
+
+    $('bgRow')?.addEventListener('click', (e) => {
+      const tile = e.target.closest('[data-bg]');
+      if (!tile) return;
+      ui.bg = bgById(tile.dataset.bg).id;
+      writePref(PREF_BG, ui.bg);
+      paintUi();
+      syncSkinSheet();
+    });
+
+    $('modeSeg')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-mode]');
+      if (!btn) return;
+      setMode(btn.dataset.mode);
+    });
+
+    watchMode();
+  }
+
+  /* Chế độ "Theo máy" / "Theo giờ" tự cập nhật khi hệ thống đổi theme hoặc sang giờ khác. */
+  function watchMode() {
+    try {
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      const onChange = () => { if (ui.mode === 'system') paintUi(); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    } catch { /* trình duyệt cũ */ }
+
+    setInterval(() => {
+      if (ui.mode !== 'hour') return;
+      const want = prefersLight();
+      if (document.body.classList.contains('theme-light') !== want) paintUi();
+    }, 60000);
+  }
 
   const CAT_LABEL = { physical: 'Vật lý', special: 'Đặc biệt', status: 'Trạng thái', unknown: 'Chưa rõ' };
   const CAT_SHORT = { physical: 'PHYS', special: 'SPEC', status: 'STATUS', unknown: '—' };
@@ -1644,6 +1988,7 @@
     setupAppKeyboard();
     setupVirtualInputs();
     setupQuickTools();
+    setupSkinSheet();
 
     // Android / mobile: ẩn nút desktop, hiện nút overlay nổi
     if (IS_MOBILE) document.body.classList.add('is-mobile');

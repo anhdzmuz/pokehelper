@@ -31,4 +31,20 @@ public class AndroidBridge {
     public void setTheme(boolean light) {
         activity.runOnUiThread(() -> activity.applyTheme(light));
     }
+
+    /** Bộ màu giao diện (JSON: light, accent, header, top, bottom). */
+    @JavascriptInterface
+    public void setSkin(String json) {
+        activity.runOnUiThread(() -> activity.applySkin(json));
+    }
+
+    @JavascriptInterface
+    public String loadUi() {
+        return activity.loadUiPrefs();
+    }
+
+    @JavascriptInterface
+    public void saveUi(String json) {
+        activity.saveUiPrefs(json);
+    }
 }

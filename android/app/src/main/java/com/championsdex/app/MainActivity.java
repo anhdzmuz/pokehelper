@@ -69,6 +69,33 @@ public class MainActivity extends BridgeActivity {
             light ? Color.parseColor("#EEF2F9") : Color.parseColor("#080A11"));
     }
 
+    /** Nền cửa sổ + thanh hệ thống theo bộ màu Pokémon đang chọn. */
+    void applySkin(String json) {
+        try {
+            org.json.JSONObject o = new org.json.JSONObject(json);
+            boolean light = o.optBoolean("light", false);
+            String top = o.optString("top", light ? "#EEF2F9" : "#080A11");
+            getWindow().getDecorView().setBackgroundColor(Color.parseColor(top));
+            WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(light);
+            WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightNavigationBars(light);
+        } catch (Exception ignored) {
+            // JSON hỏng: giữ màu cũ
+        }
+    }
+
+    /* Cấu hình giao diện dùng chung giữa app chính và overlay. */
+
+    String loadUiPrefs() {
+        return getSharedPreferences("champions_ui", MODE_PRIVATE).getString("ui", "");
+    }
+
+    void saveUiPrefs(String json) {
+        if (json == null) return;
+        getSharedPreferences("champions_ui", MODE_PRIVATE).edit().putString("ui", json).apply();
+    }
+
     /** Bật / tắt cửa sổ nổi. Gọi từ web qua window.Android.toggleOverlay(). */
     void toggleOverlay() {
         if (OverlayService.isRunning) {
