@@ -519,16 +519,38 @@ kbd {
   gap: 2px;
   font-variant-numeric: tabular-nums;
 }
-.row-stats .pw { font-size: 13px; font-weight: 700; color: var(--text); }
+.row-stats .pw { font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap; }
 .row-stats .acc { font-size: 10px; color: var(--muted); }
-.row-stats .prio {
+
+/* ---------- Thang màu Power / Priority (5 mức) ---------- */
+.pw.lv0, .stat .v.lv0, .prio.lv0 { color: #55a7ff; }
+.pw.lv1, .stat .v.lv1, .prio.lv1 { color: #ffd23f; }
+.pw.lv2, .stat .v.lv2, .prio.lv2 { color: #ff9f43; }
+.pw.lv3, .stat .v.lv3, .prio.lv3 { color: #ff6fa5; }
+.pw.lv4, .stat .v.lv4, .prio.lv4 { color: #ff4136; }
+
+.prio {
+  flex: 0 0 auto;
   font-size: 9px;
   font-weight: 800;
-  color: var(--accent);
-  background: var(--accent-soft);
+  margin-left: 5px;
   padding: 0 4px;
-  border-radius: 3px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  vertical-align: middle;
+  line-height: 1.5;
 }
+.prio.lv0 { background: rgba(85, 167, 255, 0.14); }
+.prio.lv1 { background: rgba(255, 210, 63, 0.14); }
+.prio.lv2 { background: rgba(255, 159, 67, 0.16); }
+.prio.lv3 { background: rgba(255, 111, 165, 0.16); }
+.prio.lv4 { background: rgba(255, 65, 54, 0.16); }
+
+.type.prio-pill.lv0 { --c: #55a7ff; }
+.type.prio-pill.lv1 { --c: #ffd23f; }
+.type.prio-pill.lv2 { --c: #ff9f43; }
+.type.prio-pill.lv3 { --c: #ff6fa5; }
+.type.prio-pill.lv4 { --c: #ff4136; }
 
 /* ---------- Empty ---------- */
 
@@ -1378,7 +1400,17 @@ body.theme-light .chip.active { background: rgba(15, 23, 42, 0.12); color: var(-
 
 body.theme-light .row:hover { background: rgba(15, 23, 42, 0.045); }
 body.theme-light .row.focused { border-color: rgba(176, 125, 0, 0.4); background: rgba(176, 125, 0, 0.09); }
-body.theme-light .row-stats .prio { color: #8a6100; }
+body.theme-light .pw.lv0, body.theme-light .stat .v.lv0, body.theme-light .prio.lv0 { color: #0f6fd1; }
+body.theme-light .pw.lv1, body.theme-light .stat .v.lv1, body.theme-light .prio.lv1 { color: #9a6b00; }
+body.theme-light .pw.lv2, body.theme-light .stat .v.lv2, body.theme-light .prio.lv2 { color: #c46300; }
+body.theme-light .pw.lv3, body.theme-light .stat .v.lv3, body.theme-light .prio.lv3 { color: #c22b6b; }
+body.theme-light .pw.lv4, body.theme-light .stat .v.lv4, body.theme-light .prio.lv4 { color: #d32020; }
+body.theme-light .prio { background: rgba(15, 23, 42, 0.07); }
+body.theme-light .type.prio-pill.lv0 { --c: #0f6fd1; }
+body.theme-light .type.prio-pill.lv1 { --c: #9a6b00; }
+body.theme-light .type.prio-pill.lv2 { --c: #c46300; }
+body.theme-light .type.prio-pill.lv3 { --c: #c22b6b; }
+body.theme-light .type.prio-pill.lv4 { --c: #d32020; }
 
 body.theme-light .btn:hover { background: rgba(176, 125, 0, 0.22); }
 body.theme-light .btn.ghost { background: rgba(15, 23, 42, 0.05); }

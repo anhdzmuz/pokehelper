@@ -11,8 +11,12 @@ kèm **bong bóng nổi trên game** để tra cứu mà không cần thoát gam
 
 ## Tính năng
 
-- **Moves (520)** — tìm không dấu, lọc theo 18 hệ + 3 nhóm (Vật lý / Đặc biệt / Trạng thái),
+- **Moves (520)** — tìm không dấu, lọc theo 18 hệ + 4 nhóm (**Trạng thái / Vật lý / Đặc biệt / Ưu tiên**),
   xem Power, Accuracy, PP, Priority, Target, Tag, Usage và danh sách Pokémon học được.
+- **Sắp xếp move thông minh** — Vật lý & Đặc biệt: ưu tiên cao nhất trước, rồi Power cao → thấp;
+  Trạng thái: ưu tiên cao trước; tab **Ưu tiên** gom mọi chiêu có priority (kể cả âm như Trick Room).
+- **Màu Power / Priority** theo thang: 0 xanh dương · 1–50 vàng · 51–70 cam · 71–120 hồng · >120 đỏ;
+  priority +1→xanh, +2→vàng, +3→cam, +4→hồng, ≥+5 hoặc số âm → đỏ.
 - **Pokédex (374)** — icon sprite gốc, hệ, base stats + BST, ability kèm mô tả, movepool đầy đủ.
 - **Tính sát thương** — công thức Champions (Lv.50), tự điền **32 SP** vào Atk/SpA (hoặc Def/SpD) phù hợp,
   nature **+10%**, HP 32 SP; có STAB / chí mạng / song chắn / bỏng / thời tiết / **sàn (terrain)** / số lần đánh.

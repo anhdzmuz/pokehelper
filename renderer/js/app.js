@@ -469,14 +469,56 @@
   const powerLabel = (m) => (m.power === null ? (m.category === 'status' ? '—' : 'VAR') : m.power);
   const accuracyLabel = (m) => (m.alwaysHits ? '∞' : m.accuracy === null ? '—' : `${m.accuracy}%`);
 
+  /* Thang màu 150 cho Power:
+     0 = xanh dương · 1–50 = vàng · 51–70 = cam · 71–120 = hồng · >120 = đỏ */
+  function powerTone(power) {
+    if (power === null || power === undefined || Number.isNaN(Number(power))) return null;
+    const p = Number(power);
+    if (p <= 0) return 0;
+    if (p <= 50) return 1;
+    if (p <= 70) return 2;
+    if (p <= 120) return 3;
+    return 4;
+  }
+
+  /* Màu Priority: +1 xanh · +2 vàng · +3 cam · +4 hồng · ≥+5 hoặc âm (Trick Room…) = đỏ */
+  function priorityTone(priority) {
+    const p = Number(priority) || 0;
+    if (!p) return null;
+    if (p < 0) return 4;
+    if (p === 1) return 0;
+    if (p === 2) return 1;
+    if (p === 3) return 2;
+    if (p === 4) return 3;
+    return 4;
+  }
+
+  const toneClass = (tone) => (tone === null ? '' : ` lv${tone}`);
+
+  /* Sắp xếp move theo yêu cầu:
+     - Vật lý / Đặc biệt / Ưu tiên: ưu tiên cao trước, rồi Power cao → thấp.
+     - Trạng thái: ưu tiên cao trước, rồi tên A→Z. */
+  function sortMovesForCategory(list, cat) {
+    const prio = (m) => Number(m.priority) || 0;
+    const pow = (m) => (typeof m.power === 'number' ? m.power : 0);
+    if (cat === 'status') {
+      return list.sort((a, b) => prio(b) - prio(a) || a.name.localeCompare(b.name));
+    }
+    if (cat === 'physical' || cat === 'special' || cat === 'priority') {
+      return list.sort((a, b) => prio(b) - prio(a) || pow(b) - pow(a) || a.name.localeCompare(b.name));
+    }
+    return list.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
   function filterMoves() {
     const q = fold(state.query);
     let list = state.moves;
 
     if (state.type) list = list.filter((m) => m.type === state.type);
-    if (state.cat) list = list.filter((m) => m.category === state.cat);
+    if (state.cat === 'priority') list = list.filter((m) => (Number(m.priority) || 0) !== 0);
+    else if (state.cat) list = list.filter((m) => m.category === state.cat);
 
-    if (!q) return list.slice().sort((a, b) => a.name.localeCompare(b.name));
+    if (!q) return sortMovesForCategory(list.slice(), state.cat);
 
     return list
       .map((m) => ({ m, s: matchMove(m, q) }))
@@ -510,19 +552,27 @@
   }
 
   function moveRowHTML(m, idx) {
+    const pTone = powerTone(m.power);
+    const prTone = priorityTone(m.priority);
+    const powerText = powerLabel(m);
+    const powerHtml = pTone === null
+      ? `<span class="pw">${esc(powerText)}</span>`
+      : `<span class="pw${toneClass(pTone)}">Power ${esc(powerText)}</span>`;
     const stats = [
-      `<span class="pw">${esc(powerLabel(m))}</span>`,
+      powerHtml,
       `<span class="acc">${esc(accuracyLabel(m))}</span>`,
     ];
+    const prioHtml = m.priority
+      ? `<span class="prio${toneClass(prTone)}">${m.priority > 0 ? '+' : ''}${m.priority}</span>`
+      : '';
 
     return `
       <button class="row${idx === state.cursor ? ' focused' : ''}" data-id="${esc(m.id)}" data-idx="${idx}">
         <span class="row-main">
-          <span class="row-name">${esc(m.name)}${m.nameVi ? `<em>${esc(m.nameVi)}</em>` : ''}</span>
+          <span class="row-name">${esc(m.name)}${prioHtml}${m.nameVi ? `<em>${esc(m.nameVi)}</em>` : ''}</span>
           <span class="row-sub">
             ${typeBadge(m.type)}
             <span class="cat" data-cat="${esc(m.category)}">${CAT_SHORT[m.category] || '—'}</span>
-            ${m.priority ? `<span class="cat" style="color:var(--accent)">P${m.priority > 0 ? '+' : ''}${m.priority}</span>` : ''}
           </span>
         </span>
         <span class="row-stats">${stats.join('')}</span>
@@ -600,11 +650,11 @@
     }
 
     const stats = [
-      { k: 'Power', v: powerLabel(m) },
-      { k: 'Accuracy', v: accuracyLabel(m) },
-      { k: 'PP', v: m.pp === null ? '—' : m.pp },
-      { k: 'Priority', v: m.priority > 0 ? `+${m.priority}` : String(m.priority) },
-    ].map((s) => `<div class="stat"><span class="k">${s.k}</span><span class="v">${esc(s.v)}</span></div>`).join('');
+      { k: 'Power', v: powerLabel(m), tone: powerTone(m.power) },
+      { k: 'Accuracy', v: accuracyLabel(m), tone: null },
+      { k: 'PP', v: m.pp === null ? '—' : m.pp, tone: null },
+      { k: 'Priority', v: m.priority > 0 ? `+${m.priority}` : String(m.priority), tone: priorityTone(m.priority) },
+    ].map((s) => `<div class="stat"><span class="k">${s.k}</span><span class="v${toneClass(s.tone)}">${esc(s.v)}</span></div>`).join('');
 
     const metaPills = [
       m.usage > 0 ? `<span class="pill">Usage ${(m.usage * 100).toFixed(1)}%</span>` : '',
@@ -628,7 +678,7 @@
         <span class="type" style="--c:var(--text-dim);border-color:var(--line-strong);background:rgba(255,255,255,.05)">
           ${esc(CAT_LABEL[m.category] || 'Chưa rõ')}
         </span>
-        ${m.priority ? `<span class="type" style="--c:var(--accent);border-color:rgba(255,203,61,.4);background:var(--accent-soft)">PRIORITY ${m.priority > 0 ? '+' : ''}${m.priority}</span>` : ''}
+        ${m.priority ? `<span class="type prio-pill${toneClass(priorityTone(m.priority))}">PRIORITY ${m.priority > 0 ? '+' : ''}${m.priority}</span>` : ''}
         ${m.target ? `<span class="type" style="--c:var(--text-dim);border-color:var(--line);background:rgba(255,255,255,.04)">${esc(TARGET_LABEL[m.target] || m.targetLabel || pretty(m.target))}</span>` : ''}
       </div>
 
