@@ -78,37 +78,37 @@
     },
     {
       id: 'rayquaza', name: 'Rayquaza', dot: '#3ddc84',
-      dark: { accent: '#3ddc84', top: '#0f2418', bottom: '#071009', header: '#12301f' },
+      dark: { accent: '#3ddc84', top: '#112b1c', bottom: '#08130d', header: '#163626' },
       light: { accent: '#0d7a44', top: '#f7fdf9', bottom: '#e6f7ee', header: '#f1fbf5' },
     },
     {
       id: 'mew', name: 'Mew', dot: '#ff8ad4',
-      dark: { accent: '#ff8ad4', top: '#241026', bottom: '#100812', header: '#2c1430' },
+      dark: { accent: '#ff8ad4', top: '#2a142c', bottom: '#120a14', header: '#331a38' },
       light: { accent: '#b62a7c', top: '#fff7fc', bottom: '#fbe9f4', header: '#fdf2f9' },
     },
     {
       id: 'zapdos', name: 'Zapdos', dot: '#ffd93b',
-      dark: { accent: '#ffd93b', top: '#231d07', bottom: '#0f0c03', header: '#2b2409' },
+      dark: { accent: '#ffd93b', top: '#29220a', bottom: '#120f05', header: '#31290b' },
       light: { accent: '#8a6a00', top: '#fffdf2', bottom: '#fbf3d8', header: '#fdf8e3' },
     },
     {
       id: 'kyogre', name: 'Kyogre', dot: '#4d9fff',
-      dark: { accent: '#4d9fff', top: '#0d1c30', bottom: '#060c15', header: '#102439' },
+      dark: { accent: '#4d9fff', top: '#0f2136', bottom: '#070d18', header: '#15304a' },
       light: { accent: '#1257a8', top: '#f6faff', bottom: '#e6f0fc', header: '#eef6ff' },
     },
     {
       id: 'groudon', name: 'Groudon', dot: '#ff5f3d',
-      dark: { accent: '#ff5f3d', top: '#28110b', bottom: '#120705', header: '#30150d' },
+      dark: { accent: '#ff5f3d', top: '#2f140c', bottom: '#150806', header: '#39190f' },
       light: { accent: '#bc3f1c', top: '#fff8f5', bottom: '#fbeae3', header: '#fdf1ec' },
     },
     {
       id: 'giratina', name: 'Giratina', dot: '#a97bff',
-      dark: { accent: '#a97bff', top: '#1a1229', bottom: '#0b0715', header: '#211734' },
+      dark: { accent: '#a97bff', top: '#201530', bottom: '#0d0818', header: '#291c40' },
       light: { accent: '#6636c4', top: '#faf8ff', bottom: '#efe9fb', header: '#f4f0ff' },
     },
     {
       id: 'arceus', name: 'Arceus', dot: '#ffe08a',
-      dark: { accent: '#ffe08a', top: '#211d14', bottom: '#100e09', header: '#2a251a' },
+      dark: { accent: '#ffe08a', top: '#272113', bottom: '#130f0a', header: '#2e2819' },
       light: { accent: '#8a6a12', top: '#fffdf6', bottom: '#f7efdc', header: '#fbf5e6' },
     },
   ];
