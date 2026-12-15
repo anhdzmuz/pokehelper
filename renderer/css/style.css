@@ -1739,3 +1739,140 @@ body.is-embed .swatch { width: 31px; height: 31px; }
 
 body.is-mobile .cat-strip .chip,
 body.is-embed .cat-strip .chip { padding: 4px 8px; font-size: 11px; }
+
+/* ================= Picker gọn: Thời tiết / Sân =================
+   Chỉ vài lựa chọn nên ẩn ô tìm + bàn phím ảo, hiện dạng popover. */
+
+.picker-overlay.picker-simple .picker-search,
+.picker-overlay.picker-simple .vk { display: none; }
+
+.picker-overlay.picker-simple {
+  /* chừa chỗ cho thanh trạng thái dưới cùng để nó không bị cắt nửa chừng */
+  padding: 12px 0 calc(36px + env(safe-area-inset-bottom, 0px));
+}
+.picker-overlay.picker-simple .picker-sheet {
+  max-height: 62%;
+  margin: 0 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+.picker-overlay.picker-simple .picker-list { padding: 4px 8px 10px; }
+.picker-overlay.picker-simple .picker-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 12px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+.picker-overlay.picker-simple .picker-item + .picker-item { margin-top: 3px; }
+.picker-overlay.picker-simple .picker-item.active {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+}
+.picker-dot {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--c) 55%, transparent);
+}
+.picker-item.with-dot .picker-label { flex: 1; min-width: 0; }
+.picker-tick { flex: 0 0 auto; color: var(--accent); font-size: 12px; font-weight: 800; }
+
+/* Ngang: hộp chọn gọn thành hộp thoại nhỏ ở giữa thay vì kéo hết bề ngang */
+@media (orientation: landscape) {
+  .picker-overlay.picker-simple {
+    align-items: center;
+    justify-content: center;
+    padding: 12px calc(12px + env(safe-area-inset-right, 0px)) 12px 12px;
+  }
+  .picker-overlay.picker-simple .picker-sheet {
+    flex-direction: column;
+    width: min(430px, 62%);
+    height: auto;
+    max-height: 100%;
+    margin: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+  }
+  .picker-overlay.picker-simple .picker-list { padding: 2px 8px 8px; }
+  .picker-overlay.picker-simple .picker-item { padding: 10px 12px; }
+  .picker-overlay.picker-simple .picker-item + .picker-item { margin-top: 2px; }
+}
+
+/* ================= Movepool trong Pokédex: 4 nhóm + danh sách ================= */
+
+.mp-tabs { display: flex; gap: 5px; margin: 0 0 7px; }
+.mp-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 31px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color 0.13s, background 0.13s, border-color 0.13s;
+}
+.mp-tab .mp-label { overflow: hidden; text-overflow: ellipsis; }
+.mp-tab .mp-count {
+  flex: 0 0 auto;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-dim);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.mp-tab.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.mp-tab.active .mp-count { background: var(--accent); color: var(--accent-fg); }
+
+/* Máy hẹp (≤ 380dp): thu gọn để 4 nhãn vẫn nằm gọn trên một hàng */
+@media (max-width: 380px) {
+  .mp-tabs { gap: 3px; }
+  .mp-tab { gap: 3px; padding: 0 4px; font-size: 9.5px; }
+  .mp-tab .mp-count { padding: 0 3px; font-size: 8.5px; }
+}
+
+.mp-list { display: flex; flex-direction: column; gap: 2px; margin: 0 -5px; }
+.mp-list .row { padding: 8px 7px; }
+.mp-list .row:active { background: rgba(255, 255, 255, 0.06); }
+.mp-empty {
+  padding: 18px 8px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Ngang: movepool chia 2 cột cho đỡ phải cuộn dài */
+@media (orientation: landscape) {
+  .mp-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    column-gap: 8px;
+    row-gap: 3px;
+  }
+  .mp-list .row { padding: 8px; }
+  .mp-list .mp-empty { grid-column: 1 / -1; }
+}
+
+body.theme-light .picker-overlay.picker-simple .picker-item.active { background: rgba(15, 23, 42, 0.06); }
+body.theme-light .mp-tab { background: rgba(15, 23, 42, 0.04); }
+body.theme-light .mp-tab .mp-count { background: rgba(15, 23, 42, 0.08); }
+body.theme-light .mp-list .row:active { background: rgba(15, 23, 42, 0.05); }

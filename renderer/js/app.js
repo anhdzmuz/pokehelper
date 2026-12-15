@@ -498,6 +498,7 @@
     view: 'list',          // list | detail
     currentMoveId: null,
     currentMonId: null,
+    monMoveCat: 'physical',
     query: '',
     type: null,
     cat: '',
@@ -895,7 +896,7 @@
     return `<span class="type" data-type="${esc(t)}" title="${esc(vi)}">${esc(label)}</span>`;
   }
 
-  function moveRowHTML(m, idx) {
+  function moveRowHTML(m, idx, opts = {}) {
     const pTone = powerTone(m.power);
     const prTone = priorityTone(m.priority);
     const powerText = powerLabel(m);
@@ -909,9 +910,13 @@
     const prioHtml = m.priority
       ? `<span class="prio${toneClass(prTone)}">${m.priority > 0 ? '+' : ''}${m.priority}</span>`
       : '';
+    const cls = opts.act ? 'row mp-row' : `row${idx === state.cursor ? ' focused' : ''}`;
+    const attrs = opts.act
+      ? `data-act="move" data-ref="${esc(m.id)}"`
+      : `data-id="${esc(m.id)}" data-idx="${idx}"`;
 
     return `
-      <button class="row${idx === state.cursor ? ' focused' : ''}" data-id="${esc(m.id)}" data-idx="${idx}">
+      <button class="${cls}" ${attrs}>
         <span class="row-main">
           <span class="row-name">${esc(m.name)}${prioHtml}${m.nameVi ? `<em>${esc(m.nameVi)}</em>` : ''}</span>
           <span class="row-sub">
@@ -1118,6 +1123,54 @@
     return '#f87171';
   }
 
+  /* ---------- Movepool: 4 nhóm giống tab Moves ---------- */
+
+  const MON_MOVE_CATS = ['physical', 'special', 'priority', 'status'];
+  const MON_CAT_LABEL = { physical: 'Vật lý', special: 'Đặc biệt', priority: 'Ưu tiên', status: 'Trạng thái' };
+
+  function movepoolOf(p) {
+    return (p.movepool || []).map((ref) => findMove(ref)).filter(Boolean);
+  }
+
+  function movepoolCounts(pool) {
+    const counts = { physical: 0, special: 0, priority: 0, status: 0 };
+    for (const m of pool) {
+      if (m.category === 'physical') counts.physical += 1;
+      if (m.category === 'special') counts.special += 1;
+      if (m.category === 'status') counts.status += 1;
+      if ((Number(m.priority) || 0) !== 0) counts.priority += 1;
+    }
+    return counts;
+  }
+
+  function movepoolList(pool, cat) {
+    const list = cat === 'priority'
+      ? pool.filter((m) => (Number(m.priority) || 0) !== 0)
+      : pool.filter((m) => m.category === cat);
+    return sortMovesForCategory(list.slice(), cat);
+  }
+
+  function movepoolHTML(list) {
+    if (!list.length) return '<div class="mp-empty">Không có chiêu nào trong nhóm này.</div>';
+    return list.map((m, i) => moveRowHTML(m, i, { act: true })).join('');
+  }
+
+  function updateMonMovepool() {
+    const p = state.monIndex.get(state.currentMonId);
+    const listEl = $('monMovepool');
+    const tabsEl = $('monMoveTabs');
+    if (!p || !listEl) return;
+
+    listEl.innerHTML = movepoolHTML(movepoolList(movepoolOf(p), state.monMoveCat));
+    if (tabsEl) {
+      $$('.mp-tab', tabsEl).forEach((t) => {
+        const on = t.dataset.mpCat === state.monMoveCat;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+  }
+
   function renderMonDetail(id) {
     const p = state.monIndex.get(id);
     const el = $('dexDetail');
@@ -1144,21 +1197,12 @@
           </div>`).join('')}</div>`
       : '<span class="pill more">Chưa có</span>';
 
-    let movepool;
-    if (p.movepool.length) {
-      const shown = p.movepool.slice(0, 80);
-      movepool = shown.map((ref) => {
-        const mv = findMove(ref);
-        return mv
-          ? `<span class="pill link" data-act="move" data-ref="${esc(mv.id)}">${esc(mv.name)}</span>`
-          : `<span class="pill">${esc(ref)}</span>`;
-      }).join('');
-      if (p.movepool.length > shown.length) {
-        movepool += `<span class="pill more">+${p.movepool.length - shown.length}</span>`;
-      }
-    } else {
-      movepool = '<span class="pill more">Chưa có dữ liệu movepool</span>';
+    const pool = movepoolOf(p);
+    const counts = movepoolCounts(pool);
+    if (!MON_MOVE_CATS.includes(state.monMoveCat) || !counts[state.monMoveCat]) {
+      state.monMoveCat = MON_MOVE_CATS.find((c) => counts[c]) || 'physical';
     }
+    const cat = state.monMoveCat;
 
     const dexNo = p.dex ? `#${String(p.dex).padStart(3, '0')}` : '';
 
@@ -1194,8 +1238,14 @@
       ${p.notes ? `<div class="section"><h3>Ghi chú</h3><p>${esc(p.notes)}</p></div>` : ''}
 
       <div class="section">
-        <h3>Movepool (${p.movepool.length})</h3>
-        <div class="pills">${movepool}</div>
+        <h3>Movepool (${pool.length})</h3>
+        <div class="mp-tabs" id="monMoveTabs" role="tablist" aria-label="Nhóm chiêu của Pokémon">
+          ${MON_MOVE_CATS.map((c) => `
+            <button type="button" class="mp-tab${c === cat ? ' active' : ''}" data-mp-cat="${c}" role="tab" aria-selected="${c === cat}">
+              <span class="mp-label">${esc(MON_CAT_LABEL[c])}</span><span class="mp-count">${counts[c]}</span>
+            </button>`).join('')}
+        </div>
+        <div class="mp-list" id="monMovepool">${movepoolHTML(movepoolList(pool, cat))}</div>
       </div>
     `;
     el.scrollTop = 0;
@@ -1497,6 +1547,13 @@
     weather: 'pickWeather', terrain: 'pickTerrain',
   };
 
+  /* Chấm màu cho picker Thời tiết / Sân (2 picker này không cần bàn phím ảo). */
+  const PICKER_DOT = {
+    weather: { none: '#7c87a0', sun: '#ff9f43', rain: '#4d9fff', snow: '#73cec0' },
+    terrain: { none: '#7c87a0', electric: '#f7d02c', grassy: '#63bc5a', psychic: '#f95587', misty: '#ec8fe6' },
+  };
+  const SIMPLE_PICKERS = ['weather', 'terrain'];
+
   function syncPickerLabels() {
     for (const kind of ['atk', 'def', 'move', 'weather', 'terrain']) {
       const sel = calcSelectFor(kind);
@@ -1531,6 +1588,13 @@
 
     const html = rows.map((opt) => {
       const active = opt.value === current ? ' active' : '';
+      const dot = PICKER_DOT[pickerKind]?.[opt.value];
+      if (dot) {
+        const tick = opt.value === current ? '<span class="picker-tick" aria-hidden="true">✓</span>' : '';
+        return `<button type="button" class="picker-item with-dot${active}" data-value="${esc(opt.value)}">`
+          + `<span class="picker-dot" style="--c:${dot}"></span>`
+          + `<span class="picker-label">${esc(opt.textContent.trim())}</span>${tick}</button>`;
+      }
       return `<button type="button" class="picker-item${active}" data-value="${esc(opt.value)}">${esc(opt.textContent.trim())}</button>`;
     }).join('');
     const more = total > rows.length
@@ -1545,6 +1609,8 @@
     if (!sel || !overlay) return;
 
     pickerKind = kind;
+    const simple = SIMPLE_PICKERS.includes(kind);
+    overlay.classList.toggle('picker-simple', simple);
     const title = {
       atk: 'Pokémon tấn công', def: 'Pokémon phòng thủ', move: 'Chọn move',
       weather: 'Thời tiết', terrain: 'Sân (terrain)',
@@ -1552,20 +1618,27 @@
     $('pickerTitle').textContent = title;
     hideAppKeyboard();
     const input = $('pickerSearch');
-    if (input) input.value = '';
+    if (input) {
+      input.value = '';
+      // Thời tiết / Sân chỉ có vài lựa chọn: ẩn ô tìm + bàn phím ảo cho gọn.
+      input.placeholder = simple ? '' : (input.dataset.ph || 'Tìm theo tên…');
+    }
     renderPickerList('');
     overlay.hidden = false;
 
     requestAnimationFrame(() => {
       const active = $('.picker-item.active', $('pickerList'));
       if (active) active.scrollIntoView({ block: 'center' });
-      if (!IS_MOBILE) input?.focus();
+      if (!IS_MOBILE && !simple) input?.focus();
     });
   }
 
   function closePicker() {
     const overlay = $('pickerOverlay');
-    if (overlay) overlay.hidden = true;
+    if (overlay) {
+      overlay.hidden = true;
+      overlay.classList.remove('picker-simple');
+    }
     pickerKind = null;
   }
 
@@ -1590,6 +1663,7 @@
       search.placeholder = 'Gõ bằng bàn phím ảo…';
       search.addEventListener('focus', () => search.blur());
     }
+    if (search) search.dataset.ph = search.placeholder;
     buildVirtualKeyboard();
 
     $$('.picker-btn').forEach((btn) => {
@@ -2119,6 +2193,12 @@
     });
 
     $('dexDetail').addEventListener('click', (e) => {
+      const mpTab = e.target.closest('[data-mp-cat]');
+      if (mpTab) {
+        state.monMoveCat = mpTab.dataset.mpCat;
+        updateMonMovepool();
+        return;
+      }
       const act = e.target.closest('[data-act]');
       if (act) {
         if (act.dataset.act === 'back') goBack();

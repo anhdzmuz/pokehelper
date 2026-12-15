@@ -17,7 +17,9 @@ kèm **bong bóng nổi trên game** để tra cứu mà không cần thoát gam
   Trạng thái: ưu tiên cao trước; tab **Ưu tiên** gom mọi chiêu có priority (kể cả âm như Trick Room).
 - **Màu Power / Priority** theo thang: 0 xanh dương · 1–50 vàng · 51–70 cam · 71–120 hồng · >120 đỏ;
   priority +1→xanh, +2→vàng, +3→cam, +4→hồng, ≥+5 hoặc số âm → đỏ.
-- **Pokédex (374)** — icon sprite gốc, hệ, base stats + BST, ability kèm mô tả, movepool đầy đủ.
+- **Pokédex (374)** — icon sprite gốc, hệ, base stats + BST, ability kèm mô tả, movepool chia **4 nhóm
+  Vật lý / Đặc biệt / Ưu tiên / Trạng thái** kèm số lượng; bấm một nhóm là hiện danh sách chiêu y như tab Moves
+  (Power, Accuracy, màu theo thang, bấm vào để mở chi tiêu chiêu đó).
 - **Tính sát thương** — công thức Champions (Lv.50), tự điền **32 SP** vào Atk/SpA (hoặc Def/SpD) phù hợp,
   nature **+10%**, HP 32 SP; có STAB / chí mạng / song chắn / bỏng / thời tiết / **sàn (terrain)** / số lần đánh.
 - **Overlay nổi** — bong bóng tròn trên game, chạm để mở/đóng bảng tra cứu, kéo để di chuyển.
@@ -63,13 +65,15 @@ Chỉ lần đầu chuyển từ bản 0.1.0 (khóa ký tạm) mới phải gỡ
 - Overlay không chặn cảm ứng ra ngoài (`FLAG_NOT_TOUCH_MODAL`) nên vẫn bấm được game xung quanh.
 - Chọn Pokémon/move/thời tiết/sàn: bấm ô chọn → **bàn phím ảo** (có hàng số) hiện ngay trong khung chọn,
   không cần bật bàn phím hệ thống; **⌫** xoá, **dấu cách** chèn khoảng trắng, **Xong** chọn kết quả đầu tiên.
+- Riêng **Thời tiết** và **Sân (terrain)** chỉ có vài lựa chọn: khung chọn gọn lại, **không hiện ô tìm
+  và bàn phím ảo**, mỗi dòng có chấm màu và dấu ✓ ở lựa chọn đang dùng.
 - Ô tìm kiếm và các ô số trong tab Tính sát thương cũng dùng **bàn phím ảo** (bàn phím hệ thống bị chặn),
   nên gõ được cả chữ lẫn số ngay trên overlay.
 - **Công cụ nhanh** (ngay dưới thanh tiêu đề): nút **☀/☾** đổi giao diện sáng/tối; thanh kéo **độ mờ**
   chỉnh **nền** bảng trong suốt (xám đen) để thấy game phía sau (30%–100%), không làm mờ chữ/viền.
   Cả hai được lưu lại.
 - **Xoay ngang**: bảng tra cứu tự mở rộng gần hết màn hình, bàn phím ảo chuyển thành một ô riêng
-  bên phải, danh sách bên trái để không bị che.
+  bên phải, danh sách bên trái để không bị che; **movepool trong Pokédex chia 2 cột** cho đỡ phải cuộn.
 - Thông báo foreground (có nút **Tắt overlay**) để Android không kill overlay.
 - Không thấy bong bóng/biến mất khi chuyển app: vào Cài đặt → Ứng dụng → Champions Dex → Pin/Battery →
   chọn **Không hạn chế** (một số máy Xiaomi/Oppo/Vivo cần bật thêm “Hiển thị popup khi chạy nền”).
