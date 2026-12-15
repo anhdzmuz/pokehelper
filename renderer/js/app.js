@@ -1549,7 +1549,7 @@
 
   /* Chấm màu cho picker Thời tiết / Sân (2 picker này không cần bàn phím ảo). */
   const PICKER_DOT = {
-    weather: { none: '#7c87a0', sun: '#ff9f43', rain: '#4d9fff', snow: '#73cec0' },
+    weather: { none: '#7c87a0', sun: '#ff9f43', rain: '#4d9fff', snow: '#73cec0', sand: '#d9a441' },
     terrain: { none: '#7c87a0', electric: '#f7d02c', grassy: '#63bc5a', psychic: '#f95587', misty: '#ec8fe6' },
   };
   const SIMPLE_PICKERS = ['weather', 'terrain'];
@@ -1928,6 +1928,9 @@
     }
   }
 
+  /* Bão cát: SpD của Pokémon hệ Rock / Ground / Steel ×1.5 với đòn đặc biệt. */
+  const SAND_SPD_TYPES = ['rock', 'ground', 'steel'];
+
   /* Sân (terrain) Gen IX: move cùng hệ được ×1.3. */
   const TERRAIN_INFO = {
     electric: { type: 'electric', label: 'sàn Điện' },
@@ -1995,12 +1998,21 @@
       } else {
         weatherNote = ' · tuyết';
       }
+    } else if (weather === 'sand') {
+      // Bão cát: tăng SpD của Pokémon hệ Rock / Ground / Steel ×1.5 (chỉ đòn đặc biệt)
+      if (move.category === 'special' && (defender?.types || []).some((t) => SAND_SPD_TYPES.includes(t))) {
+        weatherNote = ' · bão cát (SpD Rock/Ground/Steel ×1.5)';
+      } else {
+        weatherNote = ' · bão cát';
+      }
     }
 
     // Tuyết: Def hiệu dụng của Pokémon hệ Ice ×1.5 với đòn vật lý
-    const defUsed = (weather === 'snow' && move.category === 'physical' && (defender?.types || []).includes('ice'))
-      ? Math.floor(def * 1.5)
-      : def;
+    // Bão cát: SpD hiệu dụng của Pokémon hệ Rock / Ground / Steel ×1.5 với đòn đặc biệt
+    const iceDefBoost = weather === 'snow' && move.category === 'physical' && (defender?.types || []).includes('ice');
+    const sandSpdBoost = weather === 'sand' && move.category === 'special'
+      && (defender?.types || []).some((t) => SAND_SPD_TYPES.includes(t));
+    const defUsed = (iceDefBoost || sandSpdBoost) ? Math.floor(def * 1.5) : def;
 
     const terrain = calcEls.terrain?.value || 'none';
     const terrainInfo = TERRAIN_INFO[terrain] || null;

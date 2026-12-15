@@ -1,7 +1,7 @@
 ﻿{
   "name": "champions-dex",
   "productName": "Champions Dex",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Overlay tra cá»©u move & PokÃ©mon cho PokÃ©mon Champions",
   "author": "Champions Dex",
   "license": "MIT",
@@ -23,4 +23,5 @@
     "xlsx": "^0.18.5"
   }
 }
+
 

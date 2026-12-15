@@ -125,7 +125,8 @@ APK chỉ chứa `www/` (renderer + data + icons).
 - Chỉ số tự điền theo **Champions**: **32 SP** (tối đa) vào Atk/SpA hoặc Def/SpD phù hợp, nature **+10%**;
   HP nhận 32 SP (HP không có nature). Công thức: HP = base + SP + 75; stat khác = (base + SP + 20) × nature.
 - **Thời tiết**: nắng ×1.5 cho Fire / ×0.5 cho Water; mưa ngược lại; **tuyết** tăng Def của Pokémon hệ Ice
-  ×1.5 với đòn vật lý (Gen IX), nên giảm sát thương vật lý vào hệ Ice.
+  ×1.5 với đòn vật lý (Gen IX), nên giảm sát thương vật lý vào hệ Ice; **bão cát** tăng SpD của Pokémon hệ
+  Rock / Ground / Steel ×1.5 với đòn đặc biệt, nên giảm sát thương đặc biệt vào các hệ đó.
 - **Sàn (terrain)**: move cùng hệ được ×1.3 — Sân Điện (Electric), Sân Cỏ (Grass), Sân Tâm linh (Psychic),
   Sân Sương mù (Fairy).
 - Chưa tính item, ability, stat stage (có thể sửa tay chỉ số Atk/SpA, Def/SpD, HP).
